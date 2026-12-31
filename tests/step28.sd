@@ -1,0 +1,73 @@
+import "../examples/verification/stock.sd"
+import std.model
+import std.reliability
+import std.qa
+
+// Each of two buyers may read the last item, then commit later.
+// 0/1 read, 2/3 commit and 4 is an unrelated action.
+pub struct Sale { left: int, right: int, sold: int, reference: int }
+
+impl model.Machine for Sale {
+    pub fn reset(inout self) {
+        self.left = -1
+        self.right = -1
+        self.sold = 0
+        self.reference = 1
+    }
+    pub fn enabled(self, a: int) -> bool {
+        if a == 0 { return self.left == -1 }
+        if a == 1 { return self.right == -1 }
+        if a == 2 { return self.left >= 0 }
+        if a == 3 { return self.right >= 0 }
+        return a == 4
+    }
+    pub fn step(inout self, a: int) -> str {
+        if a == 0 { self.left = 1 - self.sold }
+        if a == 1 { self.right = 1 - self.sold }
+        if a == 2 or a == 3 {
+            let observed = if a == 2 { self.left } else { self.right }
+            let current = 1 - self.sold
+            assert(observed >= 0 and current >= 0)
+            let delivered = stock.commit(observed, current)
+            if delivered < 0 or delivered > 1 { return "delivery-range" }
+            self.sold += delivered
+            if self.reference > 0 { self.reference -= 1 }
+            if a == 2 { self.left = -2 } else { self.right = -2 }
+        }
+        return ""
+    }
+    pub fn invariant(self) -> str {
+        if self.sold > 1 { return "sold-twice" }
+        if self.sold != 1 - self.reference { return "reference-stock" }
+        return ""
+    }
+}
+
+fn test_race() {
+    var sale = Sale(-1, -1, 0, 1)
+    model.check(inout sale, 5, 42, 50, 12)
+}
+
+fn test_price() {
+    qa.equal("empty", stock.charge(0, true), 0)
+    qa.equal("regular", stock.charge(1, false), 6)
+    qa.equal("discount", stock.charge(2, true), 5)
+    qa.equal("boundary", stock.charge(3, true), 8)
+}
+
+fn test_statistics() {
+    let mixed = as_Ok(reliability.estimate(5, 3, 2))
+    assert(mixed.pass_at_k > 0.899999 and mixed.pass_at_k < 0.900001)
+    assert(mixed.pass_power_k > 0.299999 and mixed.pass_power_k < 0.300001)
+    assert(as_Ok(reliability.estimate(3, 0, 3)).pass_at_k == 0.0)
+    assert(as_Ok(reliability.estimate(3, 3, 3)).pass_power_k == 1.0)
+    assert(is_Err(reliability.estimate(3, 4, 1)))
+    assert(is_Err(reliability.estimate(3, 1, 4)))
+}
+
+fn main() {
+    test_statistics()
+    test_race()
+    test_price()
+    println("step28 model OK")
+}

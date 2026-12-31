@@ -1,0 +1,4 @@
+import "stock.sd"
+
+fn test_empty() { assert(stock.charge(0, true) == 0) }
+fn main() { test_empty() }

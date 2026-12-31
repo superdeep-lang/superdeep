@@ -1,0 +1,2313 @@
+{
+  "draws": 4000,
+  "output": {
+    "http": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a",
+    "https": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a",
+    "sql": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+  },
+  "requests": 24,
+  "rounds": [
+    {
+      "order": [
+        "sql/Python",
+        "sql/Superdeep",
+        "http/Blood",
+        "http/Superdeep",
+        "sql/Blood",
+        "http/Go",
+        "https/Python",
+        "https/Go",
+        "sql/C",
+        "https/Blood",
+        "http/Python",
+        "https/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4622559,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6529550,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 7211808,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4250546,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 31835635,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 44287072,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 47566852,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 49345355,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11788122,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 11623877,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 23336911,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 11691176,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Python",
+        "https/Superdeep",
+        "http/Go",
+        "http/Superdeep",
+        "https/Blood",
+        "sql/C",
+        "https/Python",
+        "https/Go",
+        "sql/Python",
+        "sql/Superdeep",
+        "http/Blood",
+        "sql/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 5557327,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 46150893,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 21626160,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 16540801,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 68097684,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 58240548,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 63699996,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 96296814,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 15034127,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 13203065,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 30121013,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 10340581,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Go",
+        "sql/C",
+        "https/Go",
+        "https/Python",
+        "sql/Superdeep",
+        "https/Blood",
+        "https/Superdeep",
+        "sql/Blood",
+        "http/Blood",
+        "http/Superdeep",
+        "http/Python",
+        "sql/Python"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4914932,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 9247201,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 8659720,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4131287,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 36485129,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 43389511,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 44169039,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 46405920,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 12833822,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9464032,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 24270717,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 9136376,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Superdeep",
+        "http/Blood",
+        "https/Superdeep",
+        "https/Go",
+        "sql/Python",
+        "sql/C",
+        "https/Blood",
+        "sql/Blood",
+        "http/Python",
+        "https/Python",
+        "http/Go",
+        "sql/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4583966,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5681173,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5367663,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3593971,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30898579,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 51720403,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 42540581,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 39891298,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11362493,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9450718,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 26751268,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8555183,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Blood",
+        "sql/Python",
+        "http/Superdeep",
+        "https/Go",
+        "sql/C",
+        "https/Superdeep",
+        "http/Python",
+        "https/Python",
+        "https/Blood",
+        "sql/Superdeep",
+        "http/Go",
+        "http/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3797612,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5966569,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5913790,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3681842,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 31603277,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 40952271,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 48764168,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 39278719,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 9916485,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 12459159,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 22323196,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7854637,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Superdeep",
+        "https/Python",
+        "https/Blood",
+        "http/Python",
+        "http/Superdeep",
+        "sql/Blood",
+        "http/Blood",
+        "https/Superdeep",
+        "sql/Python",
+        "https/Go",
+        "sql/C",
+        "http/Go"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3602960,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6649454,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6824257,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3283335,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 31613281,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 40300017,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 41953331,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 40512691,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10791988,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8505679,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 21446857,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7522765,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Blood",
+        "http/Go",
+        "https/Python",
+        "sql/Python",
+        "http/Python",
+        "sql/Superdeep",
+        "sql/C",
+        "http/Superdeep",
+        "https/Superdeep",
+        "sql/Blood",
+        "http/Blood",
+        "https/Go"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3724397,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6378949,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6421843,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3303725,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30317497,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 45014618,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 43153351,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 40375776,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10387932,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7970791,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 20737336,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7301944,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Blood",
+        "sql/Superdeep",
+        "sql/C",
+        "https/Go",
+        "http/Superdeep",
+        "https/Python",
+        "http/Go",
+        "http/Python",
+        "http/Blood",
+        "sql/Python",
+        "sql/Blood",
+        "https/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3405558,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6042564,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5637968,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 6926530,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 32939931,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 45525901,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 48499261,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 40906432,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10942339,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 6968222,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 23840231,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7566850,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Superdeep",
+        "http/Blood",
+        "sql/C",
+        "https/Go",
+        "sql/Python",
+        "http/Python",
+        "https/Blood",
+        "https/Superdeep",
+        "sql/Blood",
+        "sql/Superdeep",
+        "http/Go",
+        "https/Python"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3561262,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5754311,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5880280,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3389189,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30575619,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 40151664,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 46579311,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 41331058,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 13135515,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9377302,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 21969591,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 11470125,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/C",
+        "https/Python",
+        "https/Blood",
+        "https/Superdeep",
+        "http/Blood",
+        "https/Go",
+        "sql/Superdeep",
+        "http/Superdeep",
+        "sql/Blood",
+        "sql/Python",
+        "http/Go",
+        "http/Python"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4065739,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 19247903,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 11164357,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 20554802,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 31209136,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 87397064,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 45651283,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 39316155,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 76183478,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8996992,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 53043838,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 44896586,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Superdeep",
+        "http/Python",
+        "https/Blood",
+        "sql/Superdeep",
+        "sql/Blood",
+        "http/Go",
+        "sql/Python",
+        "https/Python",
+        "https/Go",
+        "https/Superdeep",
+        "sql/C",
+        "http/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4496705,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6457446,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6207321,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4606730,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 33210047,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 47619456,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 46019241,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 45479000,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 15500677,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9447892,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 28894358,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8758918,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Python",
+        "http/Blood",
+        "sql/Superdeep",
+        "sql/Blood",
+        "http/Python",
+        "sql/C",
+        "https/Python",
+        "http/Go",
+        "https/Go",
+        "http/Superdeep",
+        "https/Superdeep",
+        "https/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3888593,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 7996664,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5644266,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4700782,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 37257178,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 48925250,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 49484077,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 46898950,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10329715,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8584948,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 23824919,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7236275,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Superdeep",
+        "sql/Blood",
+        "sql/Python",
+        "http/Python",
+        "http/Blood",
+        "sql/C",
+        "http/Go",
+        "https/Blood",
+        "http/Superdeep",
+        "https/Superdeep",
+        "https/Python",
+        "https/Go"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4126601,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5856745,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6590486,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3622424,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30138399,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 43597287,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 42767633,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 39083531,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 13382529,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9104958,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 20946475,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 9156524,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Blood",
+        "https/Python",
+        "http/Superdeep",
+        "http/Blood",
+        "sql/Superdeep",
+        "http/Go",
+        "https/Superdeep",
+        "sql/C",
+        "https/Go",
+        "http/Python",
+        "sql/Python",
+        "https/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3583140,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5309054,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6303997,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3419119,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 35732210,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 53000733,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 44873352,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 44283401,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10748297,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8493010,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 24332164,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8064107,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Superdeep",
+        "sql/Python",
+        "sql/C",
+        "http/Python",
+        "http/Go",
+        "https/Go",
+        "https/Blood",
+        "http/Blood",
+        "https/Python",
+        "http/Superdeep",
+        "sql/Blood",
+        "sql/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4434272,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6639243,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5599800,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 6086981,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 36571193,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 41645069,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 48338625,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 44783788,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11916334,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7522774,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 22703902,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 14603546,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Go",
+        "https/Superdeep",
+        "https/Go",
+        "sql/Blood",
+        "http/Superdeep",
+        "sql/Python",
+        "https/Python",
+        "sql/C",
+        "https/Blood",
+        "http/Blood",
+        "http/Python",
+        "sql/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3720656,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6088147,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5075504,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3772138,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30817978,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 40094668,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 49933152,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 39339516,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10856015,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7004246,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 19940747,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8005709,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Blood",
+        "https/Superdeep",
+        "http/Go",
+        "https/Go",
+        "https/Python",
+        "sql/Superdeep",
+        "http/Python",
+        "http/Blood",
+        "sql/Blood",
+        "sql/Python",
+        "sql/C",
+        "http/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4970355,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5612849,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 12197807,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3710916,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30840081,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 41925380,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 70770653,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 40683317,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 14812804,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7726606,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 27040517,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 12386801,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Superdeep",
+        "http/Go",
+        "https/Python",
+        "https/Go",
+        "sql/Python",
+        "https/Superdeep",
+        "sql/Superdeep",
+        "sql/C",
+        "http/Python",
+        "https/Blood",
+        "sql/Blood",
+        "http/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4927592,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 8551598,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 76448406,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3045398,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 64941005,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 44479291,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 42884108,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 38304959,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 26530046,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 12452148,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 21336546,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7821113,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Blood",
+        "sql/Blood",
+        "http/Go",
+        "https/Go",
+        "http/Python",
+        "sql/Python",
+        "http/Superdeep",
+        "https/Python",
+        "https/Superdeep",
+        "sql/C",
+        "sql/Superdeep",
+        "https/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4855663,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 13062894,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 7804798,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3831187,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30199049,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 46207533,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 44548264,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 42034293,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 12571087,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7862925,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 25548113,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7364748,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Go",
+        "https/Superdeep",
+        "sql/Blood",
+        "sql/Superdeep",
+        "https/Blood",
+        "http/Go",
+        "http/Python",
+        "sql/C",
+        "https/Python",
+        "http/Blood",
+        "http/Superdeep",
+        "sql/Python"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4725398,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6868492,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6201863,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4018287,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 30955134,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 48394253,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 53669601,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 43804213,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11624301,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8979575,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 22879915,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8616865,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Blood",
+        "https/Python",
+        "sql/Python",
+        "sql/C",
+        "https/Go",
+        "http/Go",
+        "https/Blood",
+        "https/Superdeep",
+        "http/Superdeep",
+        "sql/Superdeep",
+        "http/Python",
+        "http/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4777897,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5276836,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6177818,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4472759,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 33567968,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 46117658,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 44087142,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 42424448,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10070356,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 10985880,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 23623506,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 9705202,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Blood",
+        "sql/Blood",
+        "http/Blood",
+        "https/Go",
+        "http/Superdeep",
+        "sql/Python",
+        "sql/C",
+        "https/Python",
+        "https/Superdeep",
+        "http/Python",
+        "http/Go",
+        "sql/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4588443,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5460802,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 8258875,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3931158,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 36493728,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 44472438,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 45788872,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 43780029,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11813513,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7661834,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 24772443,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8400782,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Go",
+        "sql/Blood",
+        "https/Superdeep",
+        "http/Superdeep",
+        "https/Python",
+        "http/Blood",
+        "sql/C",
+        "https/Blood",
+        "sql/Superdeep",
+        "https/Go",
+        "http/Python",
+        "sql/Python"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3709483,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6930914,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 7335874,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3891196,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 32459044,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 37437721,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 48140353,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 40889720,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 12524248,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8414541,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 20901569,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7999528,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Superdeep",
+        "http/Go",
+        "sql/Superdeep",
+        "https/Go",
+        "sql/Blood",
+        "sql/Python",
+        "https/Blood",
+        "http/Superdeep",
+        "http/Python",
+        "https/Python",
+        "sql/C",
+        "http/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3711476,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5374440,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 7382894,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3335423,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 34440526,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 44772127,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 41108733,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 39353345,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11107830,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 10511816,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 21850118,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7520420,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "http/Blood",
+        "http/Superdeep",
+        "https/Go",
+        "sql/Blood",
+        "http/Python",
+        "sql/Python",
+        "sql/Superdeep",
+        "https/Python",
+        "https/Blood",
+        "sql/C",
+        "https/Superdeep",
+        "http/Go"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3580540,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5370731,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5618297,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3171547,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 31050136,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 43615247,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 42350010,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 42975197,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11143364,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9329718,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 21286022,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8476403,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/C",
+        "sql/Superdeep",
+        "sql/Python",
+        "sql/Blood",
+        "http/Blood",
+        "https/Blood",
+        "http/Go",
+        "https/Python",
+        "https/Superdeep",
+        "http/Superdeep",
+        "http/Python",
+        "https/Go"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3962803,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5469373,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6712728,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 3717816,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 36199960,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 40144983,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 42277340,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 45247695,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10703826,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 10679193,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 22475079,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8998246,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "sql/Blood",
+        "http/Go",
+        "sql/C",
+        "https/Superdeep",
+        "sql/Superdeep",
+        "sql/Python",
+        "https/Go",
+        "https/Python",
+        "https/Blood",
+        "http/Blood",
+        "http/Superdeep",
+        "http/Python"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4364907,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6268461,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 18900879,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 18108920,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 36910911,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 88506562,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 75872874,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 42573163,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11780099,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8872598,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 39392704,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8120029,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Go",
+        "http/Blood",
+        "https/Superdeep",
+        "http/Go",
+        "http/Python",
+        "sql/Python",
+        "http/Superdeep",
+        "sql/C",
+        "sql/Blood",
+        "sql/Superdeep",
+        "https/Python",
+        "https/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4583455,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 11689377,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 6253239,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 4300296,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 43281997,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 65378319,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 51920224,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 48492562,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 16068500,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 9388552,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 28088027,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 10499007,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Blood",
+        "http/Python",
+        "https/Superdeep",
+        "sql/Python",
+        "sql/Blood",
+        "sql/C",
+        "https/Python",
+        "http/Superdeep",
+        "sql/Superdeep",
+        "http/Go",
+        "https/Go",
+        "http/Blood"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4400290,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 5989584,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 8465266,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 8338136,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 33001574,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 42746504,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 48672603,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 43801185,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 12448701,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 13060448,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 28795599,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8927820,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Python",
+        "http/Python",
+        "sql/Python",
+        "http/Superdeep",
+        "sql/Superdeep",
+        "sql/Blood",
+        "sql/C",
+        "https/Blood",
+        "http/Go",
+        "http/Blood",
+        "https/Go",
+        "https/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 3575293,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 6894160,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 8338486,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 5780110,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 41414576,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 42065533,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 51274826,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 42480185,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 11434981,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 8448752,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 22713708,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 7496714,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    },
+    {
+      "order": [
+        "https/Go",
+        "sql/Python",
+        "https/Blood",
+        "http/Blood",
+        "https/Superdeep",
+        "http/Go",
+        "https/Python",
+        "sql/Superdeep",
+        "sql/C",
+        "http/Python",
+        "sql/Blood",
+        "http/Superdeep"
+      ],
+      "samples": {
+        "http/Blood": {
+          "ns": 4154631,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Go": {
+          "ns": 4778036,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Python": {
+          "ns": 5628603,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "http/Superdeep": {
+          "ns": 5532649,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Blood": {
+          "ns": 34832153,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Go": {
+          "ns": 45512637,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Python": {
+          "ns": 41301246,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "https/Superdeep": {
+          "ns": 37723010,
+          "sha256": "aadfe3985a446b704aa22782c64cbfc1713c1409020e9010bf22cf635c10733a"
+        },
+        "sql/Blood": {
+          "ns": 10160179,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/C": {
+          "ns": 7943074,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Python": {
+          "ns": 23004524,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        },
+        "sql/Superdeep": {
+          "ns": 8614060,
+          "sha256": "7ecf4a96879bb821d625a92ebd41656e60f3700ce84428cc6316d102de0862cd"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "script": "637bf79552134b24341efea6f3a363d88ff3e735ca3611dd3afb3ef13cb38916",
+  "seed": 230826,
+  "sources": {
+    "Cargo.lock": "31d9bbe287a006c0ee34239d79357de4184f77821c1af67b30d2d60de9db7678",
+    "Cargo.toml": "a2f89f64ce383f2742a9424f58d8ceb290b776e9031942d6ed442c6c9af162f2",
+    "apps/sdeepdb/README.md": "aaeef17860525748ad9be512ec051d94c5d1db288d5b61701c306ef1d84a6a48",
+    "apps/sdeepdb/db.sd": "9402ce56ffe2009b540237158b5544cd33d52639a156da3f1422026362ea0ee5",
+    "apps/sdeepdb/frame.sd": "348a91d68461b1f6ef03dd9281c46e4e5a4fecfdc1cedd659ec153d17e4ea95f",
+    "apps/sdeepdb/index.sd": "18de87653b75f86493af3f8c00d4b600dff092d93fc5b6a4a4cc2b123fd664d4",
+    "apps/sdeepdb/main.sd": "900f24bcb6e3aac3e020f9aa05a38f67dfc67eebf356365705ed75f8db869ccb",
+    "apps/ssqlite/catalog.sd": "a484999a96cf1909cda2244b526baab0ead79ed134886c57eaa31820955b6f37",
+    "apps/ssqlite/main.sd": "70575bc0b567c700c5dc1aa54f0f868e812fa59083c65551e627ef8be2b348eb",
+    "apps/ssqlite/query.sd": "e4ab3cda66946ddc894b2f2afca48da62f35b57743159a7f83919d9cb05c8d16",
+    "apps/ssqlite/row.sd": "97e71d0666b7ab749c5512a50811c65c88e6811e149a5ed6f1c5bffabd4b89a9",
+    "apps/ssqlite/sql.sd": "4c6baa1fe3ee32c0ca07fbc4ab6b8575e8693dff90f9af606f12e37e7384c3f5",
+    "apps/ssqlite/syntax.sd": "cbf4a4af9de4f2e4c3249aa38fd46eba28f3ff098e333ec021a615e5bff84090",
+    "bench/sanitize.py": "e22d3469203bcb6c001c9080bbc203cacb1f7572f48cb41bbec7c034ddac1198",
+    "bench/step23.py": "b02149d9f76bdcb09b92326dd607a6e80f3093eb549e98a95021387256e3c79a",
+    "bench/step23/blood/main.blood": "9e6948c0ab7b820d7c5b02d37528f58e883ceeb0deef3997e88a7938a5da8f5e",
+    "bench/step23/blood/package.blood": "d13425a74d9eaf5d2e6deb47100bff3d22a13fa55b292fe191eeee73576ee9e7",
+    "bench/step23/roundtrip.sd": "c580f7bc6692c49a9aaf1aa14939a66f2857f758c78663d49ed4544fe5846ea4",
+    "bench/step23/server.go": "4c5192d8785411564b8daecfb8063b8d386d8cdf5acbdd676ee056491a0a00e3",
+    "bench/step23/server.py": "317a8e128a780e6f2514f625900b568865a5425800584345b9dff4c912e119bc",
+    "bench/step23/sqlite.c": "a76dd96c0ef18f09dcb85cc0df011a82ffa2f843ae81eea72439451417746352",
+    "bench/step23/sqlite.py": "464fb1cfb76f5a475c6c3efcc3ed1576015efa965c8e424f3f8703d5868708e0",
+    "build.rs": "e606ca8e2b7c767791ff2897f3018983e44c542abbcbff64eb4c9bb760805bac",
+    "src/abi.rs": "1cd9b13bd420d5c63f8863afd0ce8525e33e92a822cd2d065234d3d306491439",
+    "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds.rs": "06c050303b562d5fe81137faed4ae23ba03819226ac470b60ed2f2297a89198c",
+    "src/bounds/collections.rs": "ac5af72cb021a843b49ec32e56077ca3bedd92e0e60d36e012d5c0b706ee00d2",
+    "src/bounds/contracts.rs": "c7fd8e740d35520c42edcbb6b09f5929ccc571298e33a0feda91b517b23c0c07",
+    "src/bounds/session.rs": "ed4ca4804faf3f903c8fed15e9d201c115e6a90eb330775d34d7aed8db37e8a1",
+    "src/bounds/witness.rs": "c33b86d91663f2419bc3d23609fda32535246ce71a7b5e09daebc84dd66e98a2",
+    "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+    "src/cache.rs": "ce412dd10e3642477a872daf180c05f1a21c6e27d47c5bbaebe101c5c698cf21",
+    "src/certificate.rs": "fa487e19ee47e8bd80091ecfb0649d259eac595d7608ef3b8bc702f33034f098",
+    "src/check.rs": "5c61c6d952df7243cd240b3be899c1f9889a8c3a5fcc9bac7db79ecc6d7d1dec",
+    "src/codegen.rs": "cd263e06660582bd4d98e1ed41079ac204ef137258d5701edc4e43fadf8160f0",
+    "src/codegen/coroutine.rs": "f780de02944784501a6b69e5b9c15c355be7ea1d4fd4e64b3c620ff309614b3f",
+    "src/codegen/crc32.rs": "47685ebee76223fd2a10f41ede6ac125c536fe68661726639fd3ee6cd80ccae8",
+    "src/codegen/crc_arm.ll": "d7525a215de00da621836c87ed66f45d8a2bb44faf3e62686e2e93cd3dca92ca",
+    "src/codegen/crc_x86.ll": "26913063c1ee5433652788eb98aea6791e812a5d2a92446e896c37b4238e1179",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+    "src/codegen/target.rs": "3a3c1bfadb09c6a166427442c5d2d74de25a5e2c040d4f4e340e546d006f6031",
+    "src/codegen/values.rs": "16e484c03b7b205dc130fcfe6723db16eed6b3b9fb0e04d97f4f41e8fee32370",
+    "src/codegen/vector.rs": "c9724ac1fea99d37950f6c1ddc6d9e126873a144518a4c74e810f2e0cda0e5ac",
+    "src/contracts.rs": "69a5451222491f876eaecc53f984989a36ec1ee62b81f5b13d8c27109cb86142",
+    "src/crypto.ll": "01287f1bc3af43ae9abc64545776f99b1019b25bb3dbffaca8a2b2ce71788aae",
+    "src/crypto_host.rs": "bb28450a8d930ffa3f7af40be33baf7080e4b076e7bd58e7c56e2dd43436c606",
+    "src/ctypes.py.in": "fac74afbf1721a830410e0d3878e938688c6b09c6844e49dc11fe408fb072231",
+    "src/digest.rs": "fbc394f71c54722dd372ce3e8363d0fe26dddf67b4fa62897968945a986db0b3",
+    "src/fast.rs": "906af99376f4f03eabd45d39edcddc9144b1ef7898e23c44dea8df57e4ff98a8",
+    "src/lib.rs": "b66f33587ddf55103ea4f81b12a971c988ea814f7d54caeda9173899207a32e3",
+    "src/lsp.rs": "b29a048d6286481b43dca112b3b8d3dabc526e8540c8c9bf832e13441b2ff1ce",
+    "src/lsp/index.rs": "3dd824ce0eae06a65e5b7582b22f568b90380bf00b89894a278f4ce75541268c",
+    "src/lsp/json.rs": "b6247e6bd77db0800207faa40477f53bb65206ea219ae3f9d9ca8f3937bdc405",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules.rs": "09f7b572e33b22b63c398d32fcba8346887101a5491f480ea80fbf77900d9e6f",
+    "src/modules/functional.rs": "5e652d43e96e9a0a24bfcada664e49821c60f74083e08a78aca862192bde72d5",
+    "src/modules/infer.rs": "3b841c11c91c77c78cb9d7173a14df616b4cb090fd0e3b725d20d3f6b2894d8b",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules/scoped.rs": "2ba9e67663adb3883bf3d4566cba03ad08263502d9d5e4e729f8b5b448870596",
+    "src/modules/traits.rs": "585ac57705b0ca17432fdd856f194af0e98d78cbb8c615880960fb1095163041",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/package.rs": "fc38de08a36c7fab71554fdc256b83a72960d9ec92a4a498eaae205744a8d1c4",
+    "src/pipeline.rs": "2846bc896e7e0ec96b8413f4d8ca2d0d09d117aa13a53c3175e2c785fc93385a",
+    "src/portable.ll": "2f8ff11e2593fd974bbbf338504558d96ef34955770cf1a9e93b67a0ed06674d",
+    "src/process.c": "c261b57af5a72e7276d507500d3beb69c287b0ee353c53c478bba9c4ba7f8949",
+    "src/project.rs": "f83638b9bc7838181927c5a27ba5dba889e8e239e24bdf813850e38968bd1a44",
+    "src/reactor.c": "b380645ffbade76e12a894244e6705f31b6d7fe4c6c3d79bcaf042665070a075",
+    "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+    "src/report.rs": "177e916bc1f64ef630dd52b253c09a15075fbc1c695b9d38657cc46365060909",
+    "src/runtime.ll": "647992ae5b0a00d784deffb5847766e9fb1171d76191cd114ace5ed639454232",
+    "src/runtime_wasm.ll": "4acc2af5222f94f6e6a0ee302d6334b2a63626e58d37ea177d878ed7c6f21c7c",
+    "src/sdir.rs": "10dfc070de1798baec8c68e5d5d5195cf8ed21ad25059e328411deef5cb9abbe",
+    "src/sdir/effects.rs": "d6dcde65e7560ca5194413b58326e1154507dcf3925d0eaf0dffc5d1e36cbaf6",
+    "src/sdir/template.rs": "7cbf91e2b52c30008a4bd78553a6e4b97d4316a14b6cf3d6a743635a49a80623",
+    "src/sha256.rs": "aa57a8e0219976a4704738ec61436d815f8dd8e66df62a5737edc9e4b433eea5",
+    "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+    "src/syntax.rs": "aef7d493e7a1a538d2e7a0fc3614f626facee9c54529ff1cbc71be2e53192612",
+    "src/syntax/derive.rs": "3ed5d683ab5f92e8b7123bbf3fc2b0e8e45db44a075cce627ebeeae163ba24e0",
+    "src/syntax/format.rs": "8b4cdc2013bafcfe299fda02473e2b2a84da7f0e2c1abcc1e795f5958a2469d5",
+    "src/syntax/interpolate.rs": "eaed2f455db238562f05815c4b5b476cafec4f70bf57e44a9b6e98c7797f23bc",
+    "src/test_runner.rs": "9053731424983e57dc8d731b05e5d36ce318a4241c147678717482cacf581ab1",
+    "src/tls.c": "7ad74c08851259efec7dc6fb6ac4b8f02cd6add80df6aef40774e3a9390bc713",
+    "src/tls.ll": "32f4256e5a469e9bd1767d782684febf16572c87129634b641b14155e27c629f",
+    "src/wasm.mjs.in": "8de33ceb259209d1bf5d1c495a877ac21b8b94f22fb670d5b89e45e0d354c991",
+    "src/wasm.rs": "51d24fcef7923e26665b483c52a23aff2ccbac4bc4e39ab7fe297520e632a8df",
+    "std/bytes.sd": "19d8a0ddc0a2c1f71f8361f0f61dc8596e47b8dbca0a703767ecf0940694793b",
+    "std/cli.sd": "dc007a0e95c5a85e88b4711cbd6e0e51197d2125f26b065915d9e2a8f71d3e83",
+    "std/core.sd": "2acf71f0072143c25dcbb469a0239954bbd8ad86906e4750b193b7b464c0060a",
+    "std/crypto.sd": "9e91d9f67047a95f07e73123505c8eb073a6faf654f35af855ecb98d4f73e6d3",
+    "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+    "std/flate.sd": "302354fd1a9c8a495226177711d4516abba02f9f7075647f9fd58cc9a88da320",
+    "std/fs.sd": "4f4fdae03843628276323aee8077a3f64228b3d3050ebfe8ecab0a3117e2d85c",
+    "std/http.sd": "6b425b6e0050f7ceebd288a57e5f4a00f6e96717e39d812c2de50f55751c0add",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "b914897093b94d53cd084e7e6da9ec053bb55e056f481fc11e167dda30bb466c",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "std/net.sd": "aa63b39c5f325161b9055bccd3a3c4112b9fa487d50e6a55e44ee6faccdf480d",
+    "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+    "std/process.sd": "2d353d80c3503ac346388634058029d1ad19a44cbc42ec342d3277d8b04ccb4e",
+    "std/prop.sd": "41b00117fb15531f6ad1d21d4ff429442a65f9727660f5a6f0e65f1675860fd3",
+    "std/regex.sd": "37cbac3380285e76cf2f614d4f8923fde2ecc62c89f631a0ba1078770cbfe6f2",
+    "std/time.sd": "af8e18f79bbc08188d3dbdf8f168275ebbec6f3209fb4ac23daeb65e0cb58d8f",
+    "std/tls.sd": "b302e59ea3ea25d0275b2efd7c63108419ca2a023e17189aca893ae87d4ba665",
+    "tests/language.rs": "af7c2e45f7c70b6e4a24e34aef8c79458219d4760c225b11edb4681ae76796f4",
+    "tests/step23.py": "005aafc5040c5416713fa08f13e63a5f90afbc380408d2759a225d540c8ab131",
+    "tests/step23_crypto_tls_http.sd": "4ecae4180ace2b2545a6e0bc1931305c233c7d124cc9379ef04fb410d75ae713",
+    "tests/step23_sql.sd": "22535aa398f3a7229a42c07951ab2ad2a831d4b7d0f4b236b9a4585287a378cb"
+  },
+  "summary": {
+    "http/Blood": {
+      "ci95": [
+        0.9148455280803925,
+        1.1762343852569015
+      ],
+      "median_ns": 4154631,
+      "ratio": 1.0568466085565626
+    },
+    "http/Go": {
+      "ci95": [
+        1.3928615949460785,
+        1.7189688475837233
+      ],
+      "median_ns": 6268461,
+      "ratio": 1.5945583972966744
+    },
+    "http/Python": {
+      "ci95": [
+        1.4280024047062807,
+        1.9270513290006466
+      ],
+      "median_ns": 6590486,
+      "ratio": 1.6764744637585158
+    },
+    "http/Superdeep": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "median_ns": 3931158,
+      "ratio": 1.0
+    },
+    "https/Blood": {
+      "ci95": [
+        0.745166584135638,
+        0.8422551543864519
+      ],
+      "median_ns": 33001574,
+      "ratio": 0.7778904748507276
+    },
+    "https/Go": {
+      "ci95": [
+        1.0110231177991944,
+        1.112603440945424
+      ],
+      "median_ns": 44479291,
+      "ratio": 1.0484353502961312
+    },
+    "https/Python": {
+      "ci95": [
+        1.0411223028759267,
+        1.173433813380727
+      ],
+      "median_ns": 46019241,
+      "ratio": 1.0847339958318374
+    },
+    "https/Superdeep": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "median_ns": 42424448,
+      "ratio": 1.0
+    },
+    "sql/Blood": {
+      "ci95": [
+        1.2918407654113924,
+        1.4724644625479142
+      ],
+      "median_ns": 11780099,
+      "ratio": 1.3769546484277426
+    },
+    "sql/C": {
+      "ci95": [
+        0.987096699321621,
+        1.1373081384796775
+      ],
+      "median_ns": 8996992,
+      "ratio": 1.0516422617727756
+    },
+    "sql/Python": {
+      "ci95": [
+        2.562766162400228,
+        2.9544398406419954
+      ],
+      "median_ns": 23336911,
+      "ratio": 2.727809679816317
+    },
+    "sql/Superdeep": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "median_ns": 8555183,
+      "ratio": 1.0
+    }
+  },
+  "tools": {
+    "base": "b048c7890a1a6435c457ad3d4ead4bea4a25d35c",
+    "binaries": {
+      "blood-http": {
+        "bytes": 1968536,
+        "sha256": "1f2059a41713c339f2895708685c041efcebcfc47286ad49525b2f6820bd074f"
+      },
+      "bsqlite": {
+        "bytes": 5360024,
+        "sha256": "15493cbb07b9a369f5e3b13cb5df6af1efc49368d3d82a52ff627970065bf100"
+      },
+      "c-sqlite": {
+        "bytes": 16576,
+        "sha256": "434cd8bd8721e986980c7cc260212a3069459ac06e838f2f2453777238caca38"
+      },
+      "go-http": {
+        "bytes": 10521544,
+        "sha256": "d62116e5b75a64158e707ba9e1088cdcf328230be6efc26eef814d6068da4641"
+      },
+      "sd-http": {
+        "bytes": 137464,
+        "sha256": "aae429125ab8423bf985c08b79f1e02e02001e988badf8e406b6011ea9ca0ecc"
+      },
+      "ssqlite": {
+        "bytes": 195960,
+        "sha256": "0e3ad24ac357e79b24e9c6df4a43b5bba0fc2803a9ba8c9c9777ee90ba5f37a1"
+      }
+    },
+    "blood": "blood 0.0.26 (#9278c48e, store vintage #33f2e756)",
+    "blood_source": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "bsqlite": "bsqlite 0.1.0",
+    "c_sqlite": "3.46.1",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+    "os": "Linux",
+    "python": "3.12.14",
+    "python_sqlite": "3.53.1",
+    "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "sdeep": "sdeep 2.10.0"
+  }
+}

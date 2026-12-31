@@ -1,0 +1,21 @@
+// Two concurrent clients. The server waits for both complete requests
+// before it performs either write, independent of arrival order.
+import cases
+import std.service
+import std.contract
+
+fn submit(i: int, origin: str, inout status: int) {
+    let result = service.send(origin, "", 5000, cases.order("overlap", 201))
+    let r = as_Ok(move(result))
+    assert(r.status == 200 or r.status == 201)
+    contract.expect(cases.order("overlap", r.status), r)
+    status = r.status
+}
+
+fn main() {
+    assert(worker_count() >= 2)
+    var status = [0, 0]
+    par_for(submit, arg(0), inout status)
+    assert(status[0] + status[1] == 401)
+    println("one 201 and one 200")
+}

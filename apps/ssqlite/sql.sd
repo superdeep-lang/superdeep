@@ -1,0 +1,95 @@
+import "../sdeepdb/db.sd"
+import "../sdeepdb/index.sd"
+import row
+import syntax
+import catalog
+import query
+
+pub struct Engine { store: db.Store, rows: Vec[index.Row], transaction: bool, last_plan: str }
+
+fn load(store: db.Store) -> Vec[index.Row] {
+    match db.get(store, "ssqlite/1") {
+        Some(data) => { return row.restore(data) }
+        None => {
+            if len(store.rows) != 0 { fail("expected ssqlite database") }
+            return Vec[index.Row]()
+        }
+    }
+}
+
+pub fn open(file: str) -> Engine {
+    if file == ":memory:" {
+        let empty = db.Store(file, "", Vec[index.Row](), Vec[int](), "")
+        return Engine(move(empty), Vec[index.Row](), false, "")
+    }
+    let store = db.open(file)
+    let rows = load(store)
+    return Engine(move(store), move(rows), false, "")
+}
+
+fn flush_rows(inout e: Engine) {
+    let data = row.image(e.rows)
+    db.put(inout e.store, "ssqlite/1", data)
+    if e.store.file != ":memory:" { db.flush_log(inout e.store) }
+    else { e.store.pending = "" }
+    e.transaction = false
+}
+
+pub fn compact(inout e: Engine) -> Result[bool, str] {
+    if e.transaction { return Result.Err("cannot compact during a transaction") }
+    if e.store.file != ":memory:" { db.compact(inout e.store) }
+    return Result.Ok(true)
+}
+
+fn statement(inout e: Engine, t: Vec[str]) -> Result[str, str] {
+    let op = syntax.at(t, 0)
+    if op == "select" {
+        var access = ""
+        let result = query.select_rows(e.rows, t, inout access)
+        e.last_plan = access
+        return result
+    }
+    if len(t) == 1 {
+        if op == "begin" {
+            if e.transaction { return Result.Err("transaction already open") }
+            e.transaction = true
+        } else if op == "commit" or op == "rollback" {
+            if not e.transaction { return Result.Err("no open transaction") }
+            if op == "commit" { flush_rows(inout e) }
+            else { e.rows = load(e.store) e.transaction = false }
+        } else if op == "compact" {
+            let done = compact(inout e)?
+        } else { return Result.Err("incomplete or unknown statement " + op) }
+        return Result.Ok("")
+    }
+    // A statement works on a private copy. An error discards every change
+    // including secondary entries and earlier tuples in a batch.
+    var next = Vec[index.Row]()
+    for item in e.rows { if item.live { push(inout next, item) } }
+    if op == "create" { let ok = catalog.create(inout next, t)? }
+    else if op == "insert" { let ok = catalog.insert(inout next, t)? }
+    else if op == "update" or op == "delete" { let ok = query.modify(inout next, t)? }
+    else { return Result.Err("unknown statement " + op) }
+    e.rows = move(next)
+    if not e.transaction { flush_rows(inout e) }
+    return Result.Ok("")
+}
+
+pub fn execute(inout e: Engine, script: str) -> Result[str, str] {
+    let tokens = syntax.lex(script)?
+    var part = Vec[str]()
+    var output = ""
+    for word in tokens {
+        if word != ";" { push(inout part, word) continue }
+        if len(part) > 0 {
+            let answer = statement(inout e, part)?
+            output += answer
+            part = Vec[str]()
+        }
+    }
+    if len(part) > 0 {
+        let answer = statement(inout e, part)?
+        output += answer
+    }
+    return Result.Ok(output)
+}

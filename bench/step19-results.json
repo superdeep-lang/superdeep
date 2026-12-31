@@ -1,0 +1,2133 @@
+{
+  "build": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "quota": "400000 100000",
+    "blood": "blood 0.0.25 (store vintage #e480e909)",
+    "blood_cpu": "native",
+    "python": "3.12.14",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "go": "go version go1.27.5 linux/amd64",
+    "sdeep": "sdeep 2.6.0",
+    "commands": [
+      [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "$ROOT/target/release/sdeep",
+        "build",
+        "$ROOT/bench/step19/storage.sd",
+        "--release",
+        "--no-cache",
+        "-o",
+        "$WORK/kv"
+      ],
+      [
+        "$ROOT/target/release/sdeep",
+        "build",
+        "$ROOT/selfhost/main.sd",
+        "--release",
+        "--no-cache",
+        "-o",
+        "$WORK/fmt"
+      ],
+      [
+        "blood",
+        "build",
+        "--release",
+        "-o",
+        "$WORK/blood-storage"
+      ],
+      [
+        "blood",
+        "build",
+        "--release",
+        "-o",
+        "$WORK/blood-fmt"
+      ],
+      [
+        "clang",
+        "-O3",
+        "-march=native",
+        "$ROOT/bench/step19/storage.c",
+        "-lz",
+        "-o",
+        "$WORK/c"
+      ],
+      [
+        "rustc",
+        "-O",
+        "-C",
+        "target-cpu=native",
+        "$ROOT/bench/step19/storage.rs",
+        "-o",
+        "$WORK/rust"
+      ],
+      [
+        "go",
+        "build",
+        "-o",
+        "$WORK/go",
+        "$ROOT/bench/step19/storage.go"
+      ]
+    ],
+    "binaries": {
+      "sdeepdb": "b4a902f124d2c4994d98b139b3df350def8e033fc5111f1963aa6537da036e9f",
+      "Blood KV": "39b9a9ecec83ee916b51ad27e3f7f9b975d3cdf395037dabb20a97e3f8094dce",
+      "C": "92905450fd6cab80814ae04fb913b68e93f6bc71e39ff1782b41fd5dac1c9e8c",
+      "Rust": "b3758ec389d186b719d47c6129530776598f86137a3f66ccc865561f1dcdd132",
+      "Go": "d6512d859d12542ae64c55183baa7f6ffa02deb494bafeb64d0c3487fd9beea3",
+      "Python": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "selfhost": "a780d1278925b518eef87afcb5266211b179188377f792019e23ab917f48479d",
+      "Blood fmt": "a1cc7d6428bc05b89442e870ba334f5d85dcf2a331ce41d244ad5595f80e2246",
+      "sdeep fmt": "153d44ad891417a47ed50246b2d796a99f54761e207a8be82e9ba6ebac96aefe"
+    }
+  },
+  "source_sha256": {
+    "Cargo.lock": "85a67ed79e66689825f472bfb0c721d7c6f85ef4978466b8ee9ac927f204e50f",
+    "Cargo.toml": "fe0c81dcb4216bb386d2e6ee560cbb23e8c1f909a4a5df0af8fd6ca17c2018ae",
+    "apps/onebrc.sd": "9ab1dded5c26fbd1e85467fa9a75de904769b17d52741d40e2df3db0f738eece",
+    "apps/sdeepdb/db.sd": "9402ce56ffe2009b540237158b5544cd33d52639a156da3f1422026362ea0ee5",
+    "apps/sdeepdb/frame.sd": "348a91d68461b1f6ef03dd9281c46e4e5a4fecfdc1cedd659ec153d17e4ea95f",
+    "apps/sdeepdb/index.sd": "18de87653b75f86493af3f8c00d4b600dff092d93fc5b6a4a4cc2b123fd664d4",
+    "apps/sdeepdb/main.sd": "900f24bcb6e3aac3e020f9aa05a38f67dfc67eebf356365705ed75f8db869ccb",
+    "apps/sgrep.sd": "5a0b1cc3c331a3632eea2d73b68f34a742b5898d084d1a029207358d7ba4cae0",
+    "apps/stream.sd": "bb743bc93bc728aef15027155dd590c7c7693fbcd639bf5596663b8b0a81704f",
+    "bench/energy.sd": "1c909925004b70e360c6d1e6fdeda26dc1f5436bc05002b47674b95e29c16189",
+    "bench/floats.sd": "e125b0640fe6e4587ec0f15233f2bb5309f5c44e8867e282a81fc79ae287b819",
+    "bench/lifetime.sd": "42629508ae8e058a95f3c5153aba27013e8ae295f2bfe723075cd8f157c80f4b",
+    "bench/particles.sd": "82a2bbe9e57ec53c8d6e156d21f176363e9f930a53b84713589354171b64dcae",
+    "bench/print.sd": "96467f799745c36615a321a37c02433cfe1b2b06e2b8e696a9813849cc2ff064",
+    "bench/records_v06.sd": "4c868ef39ebeb84703d10735469501f2d9ab3fe1a5156052424537212a7ca721",
+    "bench/step13/lines.sd": "8ec5f899f98123314d43517645c7a252e0ae33773094f0557fa5c54ed2f5e91d",
+    "bench/step13/score.sd": "12e392fc0cf7e2b22e4c293d2602d2bf8252251201c810660d3b342d351daa56",
+    "bench/step18/fanout.sd": "7495dc138a4ca5239aba5f48c583f61e050c609c7a78b4e65402d51454eb7917",
+    "bench/step18/sync.sd": "3530cd2fa6b232cf0fe9488710d0ae8358de917142336f9d2e392426f5dd6099",
+    "bench/step19/fmt/main.blood": "698f5a296642328bb860c388763db836fe7a3c68f7cabe21d02b413df74680b4",
+    "bench/step19/fmt/package.blood": "6aa1094d9503659920ebbccf8093024bf24ac5537538b7da1971d18ac575f5b0",
+    "bench/step19/storage/main.blood": "ece8a8c0d1d1d2cae22cecfcb138dfb03832789259efc793acf9cbdfa20f53a0",
+    "bench/step19/storage/package.blood": "a87882d87cefbb45634960f86e5824ea2500bf776c4c729fbfd44dd161306918",
+    "bench/step19/storage.c": "7c54928a193e7c5c009e67f860675928c82c34f56b3bcef24f8a34ee7d90a6f6",
+    "bench/step19/storage.go": "ea0b11d31eb6f00648f67de77688d8ce0923a80261920a2c03f8782d34d8a913",
+    "bench/step19/storage.py": "39725b58c3274e5332a049c22da00fc940ca8c802e98366fcd6bf4c8070e8cba",
+    "bench/step19/storage.rs": "732a419d23c1ed1218690358e6fc04671b0e198b44fcd83db67099886ff60a9f",
+    "bench/step19/storage.sd": "1d86fe405161a1f69baa95b9e16424179366578a049dbbcf66f7aa64654d819d",
+    "bench/step19.py": "04ea04347d51ecb6716c037d357ed12dfe690f6d4c481e7082396f58174f2fd5",
+    "bench/transactions.sd": "cc3df16818877ce96c2666d78c3269cf6313619166d337308975fa4d5891c467",
+    "build.rs": "73a2513263db588a33b970577bbf752002cd913ab961c81fe4d283e16bddee3f",
+    "examples/calc/main.sd": "55fa3f4a1f101f976218899c20517eaa157b4114f9e02adaa57184befb0d2fc6",
+    "examples/calc/parser.sd": "fb9d017ee6ee0181b5d038d83da26e206802a888734f360b2fc2c81d505d073e",
+    "examples/classes.sd": "2021142a2a0a2c98a3ee4851f073dda5f149d69bbb81183b7b9bd86fcd02b22c",
+    "examples/flate/codec.sd": "6584c289c42b8b0ca8ccc42f8392cf4c849933510a8339d8724e5392cd2de975",
+    "examples/frequency.sd": "6353dd78912ebeb057359bb1b62c194e4fd9bf8de309d5e79367dc37c4890f9a",
+    "examples/hello.sd": "43905cd957028aa2ae3107904fb743b5137fb125d5a29ac39191cfa0c7e1c86a",
+    "examples/histogram.sd": "63eaf184ac01fbf30695757ec913218e2ee5aa472cb203dc9104857ac5b44cfd",
+    "examples/http_async.sd": "4b1425c3737cd6aa35b55f628496eebf1a97102c689724d79a989bee7be312cf",
+    "examples/http_json.sd": "619c72f9a392512fd8d73c5c3f1aabce9c89628ca46b630fa9b7814c244cecd8",
+    "examples/http_protocol.sd": "5e4f267cf783af77b0ad917480a57bb2f659925a5c12f9c4870b8eada90cd271",
+    "examples/lines.sd": "77543a53cb43ccf26836129c38c73f76854750537e43d475a666a18b6cf95aee",
+    "examples/migrate/accel.sd": "b40eb8ea8efac758c95ab96eb4d2090433235555fc25c638eb12714c36728cb8",
+    "examples/particles.sd": "33c889dcaeeffd830f348e135c5cb349a4becefa65257e7cbdf8caf323b0c3a9",
+    "examples/records.sd": "4d8eed1fb55283aef98c10c4fe95b79ec76c2670ecce9922bc62a272d8b4fd4d",
+    "examples/sort.sd": "7d6f8f32c6f6c26be1f1f9eb439d8dffa7f0fb31c2e0a7504e447e840e6b6f9a",
+    "examples/spectral.sd": "f5d3025ecd61acb63b7b80cbe8fb0c689cfbf10bbe2bf0d3004f6b5239369010",
+    "examples/words.sd": "c54eb89aefae5888d4cdafb89cb335d8974d6d8f0433e65bd33021f61f81dcc2",
+    "selfhost/lexer.sd": "f34ceb666d21e859aefffcfe39a5ed7ec5a020782c472354ff79f0c05214e50b",
+    "selfhost/main.sd": "fc72dada9dad9fc533e53fb8cadaa886d34c810ad280799f41a501324ba374f3",
+    "selfhost/parser.sd": "4ce00d3ee74b58f020b1a9169d4b50b973dceea1f34bd7ab569e05d11dd9d4f1",
+    "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+    "src/abi.rs": "1087e65da4167d0398dd6199ed3b970c2ee94460b2ff834998098ba5a908d655",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds/collections.rs": "ac5af72cb021a843b49ec32e56077ca3bedd92e0e60d36e012d5c0b706ee00d2",
+    "src/bounds/contracts.rs": "c7fd8e740d35520c42edcbb6b09f5929ccc571298e33a0feda91b517b23c0c07",
+    "src/bounds/session.rs": "4f1c43a984854696c15272e71801c2bd4732e98153021d0647aec6aa5baa9f6d",
+    "src/bounds/witness.rs": "c33b86d91663f2419bc3d23609fda32535246ce71a7b5e09daebc84dd66e98a2",
+    "src/bounds.rs": "b75ddfd0f86d0f8801dc4c1f6867265d997149c881ce3ee2208b4c146e1abc62",
+    "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+    "src/cache.rs": "ce412dd10e3642477a872daf180c05f1a21c6e27d47c5bbaebe101c5c698cf21",
+    "src/certificate.rs": "fa487e19ee47e8bd80091ecfb0649d259eac595d7608ef3b8bc702f33034f098",
+    "src/check.rs": "080efd19c3e3cb288fe2427a74f99853915a9dc2ce47cca3f9943ea0eb73fce5",
+    "src/codegen/coroutine.rs": "4e9f734a76aaf5447dee32d5242ba5d82e22e58606e6e4a663ed77648c271737",
+    "src/codegen/crc32.rs": "15459aa065836a3e2f6518d6d074c3832a079c2dc77be5ee5b869046b10f64f8",
+    "src/codegen/crc_arm.ll": "d7525a215de00da621836c87ed66f45d8a2bb44faf3e62686e2e93cd3dca92ca",
+    "src/codegen/crc_x86.ll": "26913063c1ee5433652788eb98aea6791e812a5d2a92446e896c37b4238e1179",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+    "src/codegen/target.rs": "4b5d7d8d187db0682d0923488d6e1aca39d2d014887ffbbbe08f91bbec8c691e",
+    "src/codegen/values.rs": "b877a2a5fd11a8adafa98cf62d7da39b4a50580d59892bec63f19380c248a8d8",
+    "src/codegen/vector.rs": "c9724ac1fea99d37950f6c1ddc6d9e126873a144518a4c74e810f2e0cda0e5ac",
+    "src/codegen.rs": "2dbf9e033f4d0859cdba956d7d585663fe998c47a63f1e9faa5cbced1f08c929",
+    "src/contracts.rs": "69a5451222491f876eaecc53f984989a36ec1ee62b81f5b13d8c27109cb86142",
+    "src/ctypes.py.in": "fac74afbf1721a830410e0d3878e938688c6b09c6844e49dc11fe408fb072231",
+    "src/digest.rs": "0476f06f8957e59b5270eb57313d4c3b1f77ba101e6f63bc7bb98b2b80fab3fa",
+    "src/fast.rs": "906af99376f4f03eabd45d39edcddc9144b1ef7898e23c44dea8df57e4ff98a8",
+    "src/lib.rs": "0dcd79f0dcb7720f3f9f94ee4449a60c8ba480fb3286a0682e7b266b7caeb814",
+    "src/lsp/index.rs": "710fac9f3756e0b2e0d6554aa65be084d3ff6c69ebc5e0c13e6a432badaeaf12",
+    "src/lsp/json.rs": "b6247e6bd77db0800207faa40477f53bb65206ea219ae3f9d9ca8f3937bdc405",
+    "src/lsp.rs": "b29a048d6286481b43dca112b3b8d3dabc526e8540c8c9bf832e13441b2ff1ce",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules/functional.rs": "5e652d43e96e9a0a24bfcada664e49821c60f74083e08a78aca862192bde72d5",
+    "src/modules/infer.rs": "1abd89d9dfec30f18ef2c158b6e295006a122a1147abd6007fcc1a2913bf42cb",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules/scoped.rs": "ca1ee6fce1c721f6241ece43f28f8ffa9cdf70131edb0dd646713cd27052055d",
+    "src/modules/traits.rs": "585ac57705b0ca17432fdd856f194af0e98d78cbb8c615880960fb1095163041",
+    "src/modules.rs": "ddfc1a9d3392b8f8f105a0b23ba8921b3bc1a3f57996f77a03ac5788b0097e2e",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/package.rs": "bd974356a90d9a2c3cd4b113859d1bc8a3fa803c00564de9e70e5b5b43e4cf75",
+    "src/pipeline.rs": "2846bc896e7e0ec96b8413f4d8ca2d0d09d117aa13a53c3175e2c785fc93385a",
+    "src/project.rs": "2674ead0922f18b7795544ef5561f2a287c2ca28ff4ce7ad3c5b101035a3b1b8",
+    "src/reactor.c": "41057368c393301da90f855893dfbf42d66aaa3ed0021d01c2bbdba64e7b6904",
+    "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+    "src/report.rs": "177e916bc1f64ef630dd52b253c09a15075fbc1c695b9d38657cc46365060909",
+    "src/runtime.ll": "fcb2fa2266626068f69828aa23afde0b3cf27dabe5ade99fed0b43d5e7040685",
+    "src/sdir/effects.rs": "37c9530bcf86e11a1ef59121d05b3c9bc8b2833e2279519108c85e99e3a3603b",
+    "src/sdir/template.rs": "7cbf91e2b52c30008a4bd78553a6e4b97d4316a14b6cf3d6a743635a49a80623",
+    "src/sdir.rs": "10dfc070de1798baec8c68e5d5d5195cf8ed21ad25059e328411deef5cb9abbe",
+    "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+    "src/syntax/format.rs": "4a98369643f933e6473446b21f753d9d18c1c8c5a04bfdcf4f37f951d4a603b7",
+    "src/syntax.rs": "67556a4dd7fdaeb43b4841039bc8d1faecbd7acdb79b9e9255c4c75ba7b019d6",
+    "std/core.sd": "2acf71f0072143c25dcbb469a0239954bbd8ad86906e4750b193b7b464c0060a",
+    "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+    "std/flate.sd": "603262d011ea16af1583b339b6639653dc87a3150b27acb029ffdefbf914190d",
+    "std/fs.sd": "4f4fdae03843628276323aee8077a3f64228b3d3050ebfe8ecab0a3117e2d85c",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "12b15d1b0d8ee97fd3e6feeab7a346e15b986ddfe00084d6436db05fd4064681",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "std/net.sd": "0d1aafbb08c29ce3367c5977106ec3a6c9b4cd7227f69b289bb4269f2303f16d",
+    "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+    "std/process.sd": "8d009e6769eb2d66ccb4cb4793b97e081cfc041e614f94d19db6825b631dd792",
+    "std/regex.sd": "bd165a9ea36add55dee2afa660fdc8f7f919d7b30451845d77257c18ae6cfa96",
+    "std/time.sd": "af8e18f79bbc08188d3dbdf8f168275ebbec6f3209fb4ac23daeb65e0cb58d8f",
+    "tests/async_tcp.sd": "ffbe455739a8a2cd50155de93b3124e84157fca227abb13958803d4972619e36",
+    "tests/contracts.sd": "b09f268bcf75ecf39f7f7b9d35f0e4cbd91961a746b8f43049a18def12706976",
+    "tests/ergonomics.sd": "8f71989be0dc53894e9915a486ce97d13f11974407aa8938c4663a4e703e8500",
+    "tests/ffi/main.sd": "81fe221cfdedca00b2f46a6756430b2ea25da11539c9fa6c813293953dd8cbfe",
+    "tests/ffi/oracle9.sd": "897b6c64e4ba8c8b9d554a4a1ff22688c736f367c852238cad9fd1b6c2d64663",
+    "tests/json.sd": "41beff34e5a83b35ad5762159c92b3bba3a38a3e9c747e8585f5b40231943caa",
+    "tests/json_parallel.sd": "d37534b5b7edd3293ec9c3d4b5bbdc484937130714710e18a7a962cf34927249",
+    "tests/net.sd": "a41a17894be038dcbe033159dd18889d68caf9a9787473894b7da5378db8e8bf",
+    "tests/os.sd": "1034ac2cb9d0029ecf1cd81b8a7f19f0137287fbea88dbe63b9a3c35a7e7fcbd",
+    "tests/parallel_columns.sd": "9c1dc5c6e46f1eeaaa6c37b5b4f07fd68f0d50edf7e04b0db259f0266be35cbe",
+    "tests/regex.sd": "37b2ea9c4fb6001ef826791f83c20b513c7197d2af5594dc8dd811b53d0c4fa0",
+    "tests/resize.sd": "bc94a16780f3040a63a68c9a8aebaa8caa19c580ecb65580d45c9e5573ae71f2",
+    "tests/step13.sd": "5f98b6ee755512aa0446d9b4c2dcd9a6287eb220b658b8ca53074dfc9fed6bd9",
+    "tests/step15.sd": "a0fd0a0cff466b2e063f7ab674c8e03eba20e540d8cb3670cdc76425dff43d7e",
+    "tests/step17.sd": "59870604be8eab77dcf2f564a1ae085ea98ea97385e54910e9e48b028d3f2f6a",
+    "tests/step18.sd": "dbc280323df75cc3b6f27b177a1f920fe37ef4f8a62e7ac68d35cf054ee06548",
+    "tests/step19_db.sd": "12bb520c7d7ba6282e3206e8952780ceb7d832ef53c435505216be7e14b51a13",
+    "tests/traits.sd": "d1d8f6cf4b7fee19997e2420d67d9ef7894ff927b9bc61114f02911a5c04770b"
+  },
+  "seed": 190602,
+  "resamples": 4000,
+  "tapes": {
+    "inserts": "2480d943caf6a8389221b20a1a5bf3715253ce80d64b47f8731a17e88e156fcc",
+    "queries": "fb0cea19dea75239deaf8ea69a4884010c8026661710bb1eb399f9eb2eacc184",
+    "ranges": "16557b5f0fc60325dd8e7041e80ddd34196a06907e381f07685595a83517e48a"
+  },
+  "corpus": {
+    "files": 69,
+    "bytes": 169860,
+    "sha256": "8bceb82c9fb60cc48466235056515f21558f62cdc5e06e85015e2a11c2a81478"
+  },
+  "expected": {
+    "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b",
+    "storage": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+    "formatter": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+  },
+  "rounds": [
+    {
+      "order": [
+        "Blood fmt",
+        "sdeepdb",
+        "Go",
+        "C",
+        "Blood KV",
+        "Rust",
+        "selfhost",
+        "sdeep fmt",
+        "Python"
+      ],
+      "samples": {
+        "Blood fmt": {
+          "ns": 7107003,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 12890041,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 25430104,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 15921882,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 18680351,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 19123967,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10028271,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 10148131,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 65988446,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood fmt",
+        "Blood KV",
+        "Python",
+        "Rust",
+        "Go",
+        "sdeepdb",
+        "sdeep fmt",
+        "C",
+        "selfhost"
+      ],
+      "samples": {
+        "Blood fmt": {
+          "ns": 6619032,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 18989274,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 104355327,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 34292614,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 23754728,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 14014727,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 11834140,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 13801759,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 7730188,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "Go",
+        "Blood KV",
+        "sdeep fmt",
+        "selfhost",
+        "Rust",
+        "Blood fmt",
+        "sdeepdb",
+        "C",
+        "Python"
+      ],
+      "samples": {
+        "Go": {
+          "ns": 61394760,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 19096145,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10277306,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "selfhost": {
+          "ns": 7932721,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 17781795,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 4957872,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 17408274,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 14397441,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 52361009,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Go",
+        "C",
+        "sdeep fmt",
+        "Rust",
+        "Blood fmt",
+        "sdeepdb",
+        "Python",
+        "Blood KV",
+        "selfhost"
+      ],
+      "samples": {
+        "Go": {
+          "ns": 18267413,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 15502178,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10481482,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 18626090,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 4822809,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 12530223,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 52482410,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 18787342,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 7824829,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "selfhost",
+        "C",
+        "Blood fmt",
+        "sdeep fmt",
+        "Rust",
+        "Blood KV",
+        "Go",
+        "sdeepdb",
+        "Python"
+      ],
+      "samples": {
+        "selfhost": {
+          "ns": 8127533,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 14374167,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5042959,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 9977977,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 18867117,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 15762517,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 18058820,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 14567366,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 53656391,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "sdeepdb",
+        "Python",
+        "C",
+        "Go",
+        "Blood KV",
+        "Blood fmt",
+        "Rust",
+        "selfhost",
+        "sdeep fmt"
+      ],
+      "samples": {
+        "sdeepdb": {
+          "ns": 13068099,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 51633338,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 14649399,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 18758117,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 15958275,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5006950,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 18144166,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10773189,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 10338206,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood fmt",
+        "sdeep fmt",
+        "Python",
+        "Go",
+        "sdeepdb",
+        "Rust",
+        "Blood KV",
+        "selfhost",
+        "C"
+      ],
+      "samples": {
+        "Blood fmt": {
+          "ns": 5223880,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 10554791,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 53367311,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 19497299,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 11627743,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 18585740,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 18071268,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 7726971,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 15823731,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood KV",
+        "Python",
+        "Go",
+        "Blood fmt",
+        "sdeepdb",
+        "selfhost",
+        "Rust",
+        "C",
+        "sdeep fmt"
+      ],
+      "samples": {
+        "Blood KV": {
+          "ns": 15765695,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 53709052,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 18933732,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 4972499,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 12516146,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8009034,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 17953662,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 17080347,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10712760,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood KV",
+        "Blood fmt",
+        "Go",
+        "sdeep fmt",
+        "Python",
+        "selfhost",
+        "sdeepdb",
+        "Rust",
+        "C"
+      ],
+      "samples": {
+        "Blood KV": {
+          "ns": 15909014,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 4736325,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 18749019,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10609976,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 52550218,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10570216,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 15091097,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 17952269,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 13894984,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Rust",
+        "Go",
+        "selfhost",
+        "Blood KV",
+        "Blood fmt",
+        "C",
+        "sdeep fmt",
+        "sdeepdb",
+        "Python"
+      ],
+      "samples": {
+        "Rust": {
+          "ns": 18493211,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 17194774,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8165839,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 17676335,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5092839,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 14407342,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 13688804,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 12558229,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 60285192,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "sdeep fmt",
+        "Rust",
+        "Python",
+        "Blood KV",
+        "Go",
+        "sdeepdb",
+        "C",
+        "Blood fmt",
+        "selfhost"
+      ],
+      "samples": {
+        "sdeep fmt": {
+          "ns": 10368217,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 17966962,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 51763133,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 16888904,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 14548394,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 14497818,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 14724889,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5506400,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "selfhost": {
+          "ns": 7873622,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "selfhost",
+        "Blood KV",
+        "Rust",
+        "Go",
+        "Blood fmt",
+        "C",
+        "Python",
+        "sdeep fmt",
+        "sdeepdb"
+      ],
+      "samples": {
+        "selfhost": {
+          "ns": 8068262,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 15802435,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 20907793,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 16152790,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5901051,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 13836817,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 59523790,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 11226870,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 17186401,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood fmt",
+        "C",
+        "sdeep fmt",
+        "sdeepdb",
+        "selfhost",
+        "Python",
+        "Rust",
+        "Go",
+        "Blood KV"
+      ],
+      "samples": {
+        "Blood fmt": {
+          "ns": 6075523,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 13675905,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10653862,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 11903095,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8155935,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 140959338,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 29099321,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 29886812,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 24600147,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Python",
+        "sdeepdb",
+        "Rust",
+        "selfhost",
+        "Blood KV",
+        "Blood fmt",
+        "sdeep fmt",
+        "Go",
+        "C"
+      ],
+      "samples": {
+        "Python": {
+          "ns": 59764640,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 12948579,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 18209465,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8478078,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 15642986,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5018449,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 10684828,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 20926482,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 20204628,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Rust",
+        "C",
+        "Blood fmt",
+        "Blood KV",
+        "Go",
+        "Python",
+        "sdeep fmt",
+        "selfhost",
+        "sdeepdb"
+      ],
+      "samples": {
+        "Rust": {
+          "ns": 20165780,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 19300923,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5595935,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 15312790,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 17179910,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 61699574,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 11502084,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "selfhost": {
+          "ns": 8413291,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 11694373,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "selfhost",
+        "Blood fmt",
+        "sdeepdb",
+        "Go",
+        "sdeep fmt",
+        "Blood KV",
+        "Rust",
+        "C",
+        "Python"
+      ],
+      "samples": {
+        "selfhost": {
+          "ns": 9272749,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood fmt": {
+          "ns": 6346340,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 11732139,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 17275945,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10669214,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 16328314,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 18707994,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 32874373,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 72584892,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "sdeepdb",
+        "Go",
+        "Rust",
+        "Python",
+        "sdeep fmt",
+        "Blood KV",
+        "C",
+        "selfhost",
+        "Blood fmt"
+      ],
+      "samples": {
+        "sdeepdb": {
+          "ns": 15136205,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 23159320,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 18664078,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 66536379,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 13653571,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 16647532,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 24178059,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 11157787,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood fmt": {
+          "ns": 5488022,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "sdeepdb",
+        "Rust",
+        "selfhost",
+        "Python",
+        "sdeep fmt",
+        "Go",
+        "Blood fmt",
+        "Blood KV",
+        "C"
+      ],
+      "samples": {
+        "sdeepdb": {
+          "ns": 13596405,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 25678259,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8609213,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 59164260,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 11543145,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 19794904,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 6878438,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 21360994,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 19640392,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "selfhost",
+        "sdeepdb",
+        "Go",
+        "C",
+        "Rust",
+        "sdeep fmt",
+        "Blood KV",
+        "Python",
+        "Blood fmt"
+      ],
+      "samples": {
+        "selfhost": {
+          "ns": 10027673,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 25486374,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 30017393,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 20119020,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 28510488,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 15059621,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 25630737,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 80457832,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 6595605,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood KV",
+        "sdeepdb",
+        "selfhost",
+        "Rust",
+        "Blood fmt",
+        "sdeep fmt",
+        "Go",
+        "C",
+        "Python"
+      ],
+      "samples": {
+        "Blood KV": {
+          "ns": 17379630,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 13021503,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10273991,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 25905114,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5479059,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 12763617,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 15328479,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 18408038,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 64885032,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "C",
+        "Blood KV",
+        "sdeep fmt",
+        "Blood fmt",
+        "Go",
+        "Python",
+        "selfhost",
+        "sdeepdb",
+        "Rust"
+      ],
+      "samples": {
+        "C": {
+          "ns": 20974202,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 20397808,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 11320882,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood fmt": {
+          "ns": 6165298,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 21215765,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 58397674,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8494642,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 14483587,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 25212540,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Python",
+        "Blood KV",
+        "Blood fmt",
+        "sdeepdb",
+        "Rust",
+        "C",
+        "Go",
+        "selfhost",
+        "sdeep fmt"
+      ],
+      "samples": {
+        "Python": {
+          "ns": 72020936,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 16548634,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5745158,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 13450016,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 25806531,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 15775860,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 20334023,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8751608,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 10489736,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "C",
+        "selfhost",
+        "Blood fmt",
+        "sdeep fmt",
+        "sdeepdb",
+        "Go",
+        "Python",
+        "Blood KV",
+        "Rust"
+      ],
+      "samples": {
+        "C": {
+          "ns": 22028434,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10783857,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood fmt": {
+          "ns": 4780481,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 16663377,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 20308269,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 60240921,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 82586355,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 20447512,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 19817317,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Rust",
+        "Python",
+        "sdeep fmt",
+        "sdeepdb",
+        "Blood fmt",
+        "selfhost",
+        "Blood KV",
+        "C",
+        "Go"
+      ],
+      "samples": {
+        "Rust": {
+          "ns": 27115720,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 73777421,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 17741133,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 19690617,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5669214,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "selfhost": {
+          "ns": 7847111,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 17919110,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 17447993,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 35699542,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Rust",
+        "sdeep fmt",
+        "Blood KV",
+        "selfhost",
+        "Blood fmt",
+        "Python",
+        "C",
+        "Go",
+        "sdeepdb"
+      ],
+      "samples": {
+        "Rust": {
+          "ns": 24939701,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 12788293,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 16624688,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8721263,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood fmt": {
+          "ns": 7064267,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 73138858,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 22628369,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 37503315,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 17599871,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "C",
+        "Rust",
+        "sdeepdb",
+        "Go",
+        "Blood KV",
+        "sdeep fmt",
+        "selfhost",
+        "Python",
+        "Blood fmt"
+      ],
+      "samples": {
+        "C": {
+          "ns": 18201743,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 21132286,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 15401116,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 31361188,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood KV": {
+          "ns": 17468734,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 21991700,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "selfhost": {
+          "ns": 11008921,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 81991150,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 7260193,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood KV",
+        "Python",
+        "selfhost",
+        "C",
+        "sdeep fmt",
+        "Blood fmt",
+        "Go",
+        "Rust",
+        "sdeepdb"
+      ],
+      "samples": {
+        "Blood KV": {
+          "ns": 16954905,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 57723729,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 9382439,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 23394837,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 14992833,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood fmt": {
+          "ns": 6300494,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 15841385,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 21310974,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 17400202,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Blood KV",
+        "Go",
+        "sdeep fmt",
+        "Python",
+        "sdeepdb",
+        "Blood fmt",
+        "Rust",
+        "selfhost",
+        "C"
+      ],
+      "samples": {
+        "Blood KV": {
+          "ns": 18618458,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 24994415,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 13586856,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Python": {
+          "ns": 57687310,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 13373316,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5542357,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Rust": {
+          "ns": 27198598,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10324396,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 14360116,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Rust",
+        "C",
+        "sdeepdb",
+        "Blood fmt",
+        "Go",
+        "Python",
+        "selfhost",
+        "sdeep fmt",
+        "Blood KV"
+      ],
+      "samples": {
+        "Rust": {
+          "ns": 21870472,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 14873515,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 13071744,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5064231,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Go": {
+          "ns": 22895028,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 65367142,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 10019669,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeep fmt": {
+          "ns": 13143211,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 15942056,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    },
+    {
+      "order": [
+        "Go",
+        "sdeepdb",
+        "sdeep fmt",
+        "selfhost",
+        "Blood KV",
+        "Python",
+        "Rust",
+        "C",
+        "Blood fmt"
+      ],
+      "samples": {
+        "Go": {
+          "ns": 18894311,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeepdb": {
+          "ns": 15034796,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 10485828,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "selfhost": {
+          "ns": 10122563,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 16605230,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 56858016,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Rust": {
+          "ns": 19496754,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "C": {
+          "ns": 17472901,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 5396360,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        }
+      }
+    },
+    {
+      "order": [
+        "Rust",
+        "Blood fmt",
+        "C",
+        "Go",
+        "selfhost",
+        "sdeepdb",
+        "Python",
+        "sdeep fmt",
+        "Blood KV"
+      ],
+      "samples": {
+        "Rust": {
+          "ns": 18401773,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Blood fmt": {
+          "ns": 7436056,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "C": {
+          "ns": 14582118,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Go": {
+          "ns": 17345821,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "selfhost": {
+          "ns": 8204097,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "sdeepdb": {
+          "ns": 12381300,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "Python": {
+          "ns": 56856114,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        },
+        "sdeep fmt": {
+          "ns": 11115541,
+          "output": "183cb7f5ce94a63cc481642aa98fcd8ce20be69187ebe85a30e52229cd5b2aaa"
+        },
+        "Blood KV": {
+          "ns": 19458587,
+          "output": "797a3844de9c20500718088ae59f3a329cf5db72c3a88de62108548b5c91e031",
+          "wal": "4fbe8987108f0ad9923121f4098ae6754cfdfbbfaa4f6a5b1b0b48f39d601f0b"
+        }
+      }
+    }
+  ],
+  "warmup": [
+    "C",
+    "Rust",
+    "Python",
+    "sdeep fmt",
+    "sdeepdb",
+    "Blood KV",
+    "Go",
+    "Blood fmt",
+    "selfhost"
+  ],
+  "summary": {
+    "sdeepdb": {
+      "median_ns": 13596405,
+      "ci95_ns": [
+        13021503,
+        15034796
+      ],
+      "ratio": 1.0,
+      "paired95": [
+        1.0,
+        1.0
+      ]
+    },
+    "Blood KV": {
+      "median_ns": 17379630,
+      "ci95_ns": [
+        16605230,
+        18618458
+      ],
+      "ratio": 1.278251861429547,
+      "paired95": [
+        1.1277110111770057,
+        1.3828536193366763
+      ]
+    },
+    "C": {
+      "median_ns": 15921882,
+      "ci95_ns": [
+        14724889,
+        18408038
+      ],
+      "ratio": 1.1710361672809835,
+      "paired95": [
+        1.0259140375468916,
+        1.356044742231327
+      ]
+    },
+    "Rust": {
+      "median_ns": 19817317,
+      "ci95_ns": [
+        18664078,
+        21870472
+      ],
+      "ratio": 1.4575409455661257,
+      "paired95": [
+        1.2951632436502247,
+        1.6353813818502456
+      ]
+    },
+    "Go": {
+      "median_ns": 19794904,
+      "ci95_ns": [
+        18749019,
+        23159320
+      ],
+      "ratio": 1.4558924951117593,
+      "paired95": [
+        1.2932304019818706,
+        1.7033414347395506
+      ]
+    },
+    "Python": {
+      "median_ns": 59764640,
+      "ci95_ns": [
+        57687310,
+        65988446
+      ],
+      "ratio": 4.395620754162589,
+      "paired95": [
+        3.9590686830735846,
+        4.965146958253071
+      ]
+    },
+    "selfhost": {
+      "median_ns": 8609213,
+      "ci95_ns": [
+        8165839,
+        10019669
+      ],
+      "ratio": 1.0,
+      "paired95": [
+        1.0,
+        1.0
+      ]
+    },
+    "Blood fmt": {
+      "median_ns": 5542357,
+      "ci95_ns": [
+        5223880,
+        6075523
+      ],
+      "ratio": 0.6437704584611857,
+      "paired95": [
+        0.5477248799336585,
+        0.7152182516932438
+      ]
+    },
+    "sdeep fmt": {
+      "median_ns": 11226870,
+      "ci95_ns": [
+        10653862,
+        12763617
+      ],
+      "ratio": 1.304052995320246,
+      "paired95": [
+        1.128964017873339,
+        1.442467099060384
+      ]
+    }
+  }
+}

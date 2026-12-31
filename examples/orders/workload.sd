@@ -1,0 +1,24 @@
+import cases
+import std.load
+import std.service
+import std.contract
+
+pub struct Repeat { origin: str, request: contract.Example }
+impl load.Workload for Repeat {
+    pub fn attempt(inout self) -> bool {
+        let r = service.send(self.origin, "", 4000, self.request)
+        if is_Err(r) { return false }
+        let reply = as_Ok(move(r))
+        return reply.status == 200 and contract.problem(self.request.schema, reply.body) == ""
+    }
+}
+
+fn main() {
+    let origin = arg(0)
+    service.live(origin, "", 4000, cases.order("empty", 201))
+    var job = Repeat(origin, cases.order("existing", 200))
+    let report = load.measure(inout job, "repeat-order-loopback", 3, 32)
+    println(report.to_json())
+    flush()
+    load.require(report, 0, 4000000000)
+}

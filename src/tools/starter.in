@@ -1,0 +1,17 @@
+/// Clamp a requested quota to a maximum of 100 units.
+pub verified fn quota(requested: int) -> int ensures(result >= 0 and result <= 100) {
+    if requested < 0 { return 0 }
+    if requested > 100 { return 100 }
+    return requested
+}
+
+/// Greet a person by name.
+pub fn greet(name: str, excited: bool) -> str {
+    return "Hello, " + name + if excited { "!" } else { "." }
+}
+
+fn test_quota() {
+    assert(quota(-1) == 0)
+    assert(quota(30) == 30)
+    assert(quota(101) == 100)
+}

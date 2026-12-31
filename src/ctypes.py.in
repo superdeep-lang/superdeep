@@ -1,0 +1,117 @@
+"""Generated Superdeep bindings. Set SDEEP_LIBRARY to override the adjacent library."""
+def _install():
+    import ctypes as c
+    import math
+    import os
+    import sys
+    from pathlib import Path
+
+    library = # LIBRARY
+    path = os.environ.get("SDEEP_LIBRARY") or Path(__file__).resolve().with_name(library)
+    lib = c.CDLL(str(Path(path).resolve()))
+    error = lib.sdeep_last_error
+    error.argtypes = []
+    error.restype = c.c_char_p
+    types = {"i64": c.c_int64, "i32": c.c_int32, "u8": c.c_uint8, "u16": c.c_uint16,
+             "u32": c.c_uint32, "u64": c.c_uint64, "f32": c.c_float, "f64": c.c_double,
+             "bool": c.c_bool, "void": None}
+    formats = {"i64": "lq", "i32": "il", "u8": "B", "u16": "H", "u32": "IL",
+               "u64": "LQ", "f32": "f", "f64": "d"}
+    signatures = {
+# SIGNATURES
+    }
+
+    def scalar(kind, value):
+        if kind == "bool":
+            if type(value) is not bool:
+                raise TypeError("expected bool")
+        elif kind.startswith("f"):
+            if type(value) not in (float, int):
+                raise TypeError("expected real number")
+            value = float(value)
+            if math.isfinite(value) and not math.isfinite(types[kind](value).value):
+                raise OverflowError(kind)
+        else:
+            if type(value) is not int:
+                raise TypeError("expected integer")
+            if types[kind](value).value != value:
+                raise OverflowError(kind)
+        return value
+
+    def buffer_arg(kind, obj, views, keep, ranges):
+        writable = kind.startswith("rw:")
+        if kind == "bytes" and isinstance(obj, str):
+            obj = obj.encode("utf-8")
+        view = memoryview(obj)
+        views.append(view)
+        if view.ndim != 1 or not view.c_contiguous or any(n >= 0 for n in view.suboffsets):
+            raise TypeError("expected a contiguous one-dimensional buffer")
+        if kind == "bytes":
+            if view.itemsize != 1:
+                raise TypeError("expected a byte buffer")
+            element = c.c_uint8
+        else:
+            key = kind.split(":")[1]
+            element = types[key]
+            fmt = view.format
+            if fmt.startswith(("@", "=", "<" if sys.byteorder == "little" else ">")):
+                fmt = fmt[1:]
+            if len(fmt) != 1 or fmt not in formats[key] or view.itemsize != c.sizeof(element):
+                raise TypeError("expected native " + key + " elements")
+        if writable and view.readonly:
+            raise TypeError("inout requires a writable buffer")
+        if view.nbytes != len(view) * c.sizeof(element) or view.nbytes > (1 << 63) - 1:
+            raise ValueError("invalid native buffer size")
+        if not view.nbytes:
+            return None, 0
+        if view.readonly:
+            # Pin immutable bytes directly. Snapshot other read-only views.
+            raw = obj if isinstance(obj, bytes) else view.tobytes()
+            keep.append(c.c_char_p(raw))
+            address = c.c_void_p.from_buffer(keep[-1]).value
+        else:
+            # A local pin would survive keep.clear() in a validation traceback.
+            keep.append(c.c_char.from_buffer(view))
+            address = c.addressof(keep[-1])
+        if address % c.alignment(element):
+            raise ValueError("misaligned buffer")
+        end = address + view.nbytes
+        for lo, hi, other_writable in ranges:
+            if (other_writable or writable) and address < hi and lo < end:
+                raise ValueError("overlapping mutable buffers")
+        ranges.append((address, end, writable))
+        return address, len(view)
+
+    def bind(name, result, params):
+        target = getattr(lib, "sdeep_" + name)
+        target.restype = types[result]
+        target.argtypes = [t for k in params for t in
+                           ([types[k]] if k in types else [c.c_void_p, c.c_int64])]
+
+        def call(*args):
+            if len(args) != len(params):
+                raise TypeError(f"{name} expects {len(params)} arguments")
+            flat, keep, ranges, views = [], [], [], []
+            try:
+                for kind, value in zip(params, args):
+                    if kind in types:
+                        flat.append(scalar(kind, value))
+                    else:
+                        flat.extend(buffer_arg(kind, value, views, keep, ranges))
+                answer = target(*flat)
+                message = error()
+                if message is not None:
+                    raise RuntimeError(message.decode("utf-8", "replace"))
+                return answer
+            finally:
+                keep.clear()
+                for view in views:
+                    view.release()
+        call.__name__ = name
+        call.__doc__ = f"{name}({', '.join(params)}) -> {result}"
+        return call
+
+    return {name: bind(name, *spec) for name, spec in signatures.items()}
+
+
+globals().update(_install())

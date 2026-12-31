@@ -1,0 +1,62 @@
+import std.net
+import std.http
+import std.tls
+
+@derive(Json)
+struct Payload { id: int, text: str }
+
+fn echo(request: http.Request) -> http.Response {
+    var routes = http.router()
+    http.add(inout routes, "POST", "/echo", 1)
+    if http.resolve(routes, request) != 1 { return http.status(404, "") }
+    let parsed = Payload.from_json(request.body)
+    if is_Err(parsed) { return http.status(400, "") }
+    let msg = as_Ok(parsed)
+    var response = http.status(200, msg.to_json())
+    push(inout response.headers, http.Header("Content-Type", "application/json"))
+    return move(response)
+}
+
+async fn peer(fd: int, id: int) {
+    let accepted = await tls.async_server(tls.Server(id), fd, 5000)
+    if is_Err(accepted) { return }
+    let c = as_Ok(accepted)
+    var pending = ""
+    var left = 64
+    while left > 0 {
+        let received = await http.async_next_tls(c, pending, left, 5000)
+        if is_Err(received) { break }
+        let current = as_Ok(move received)
+        let sent = await http.async_reply_tls(c, echo(current.request), current.reuse, 5000)
+        if is_Err(sent) or not current.reuse { break }
+        pending = current.pending
+        left -= 1
+    }
+    as_Ok(tls.close(c))
+}
+
+async fn worker(listener: int, id: int) {
+    var active = 0
+    while true {
+        let accepted = await net.async_accept(listener, 30000)
+        if is_Err(accepted) { break }
+        spawn peer(as_Ok(accepted), id)
+        active += 1
+        if active == 128 { async_join() active = 0 }
+    }
+    async_join()
+}
+
+async fn main() {
+    let workers = if arg_count() > 0 { parse_int(arg(0)) } else { 4 }
+    let count = if arg_count() > 1 { parse_int(arg(1)) } else { 1000000 }
+    let fresh = arg_count() > 2 and arg(2) == "--fresh"
+    let config = if fresh { as_Ok(tls.server_without_tickets("chain.pem", "leaf.key")) } else { as_Ok(tls.server("chain.pem", "leaf.key")) }
+    let group = as_Ok(net.listen_shared("127.0.0.1", 0))
+    println(as_Ok(net.port(group)))
+    flush()
+    let n = serve_on(worker, group, count, workers, config.id)
+    net.close(group)
+    as_Ok(tls.close_server(config))
+    assert(n >= count)
+}

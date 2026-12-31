@@ -1,0 +1,128 @@
+import "../sdeepdb/index.sd"
+import row
+import syntax
+
+pub struct Table { name: str, names: Vec[str], kinds: Vec[str], primary: int }
+
+pub fn get(rows: Vec[index.Row], key: str) -> str {
+    match index.get(rows, key) {
+        Some(v) => { return v }
+        None => { return "" }
+    }
+}
+
+pub fn put(inout rows: Vec[index.Row], key: str, data: str) {
+    index.apply(inout rows, index.Row(key, data, true))
+}
+
+pub fn table(rows: Vec[index.Row], name: str) -> Result[Table, str] {
+    let fields = get(rows, "c:" + name)
+    if fields == "" { return Result.Err("unknown table " + name) }
+    return Result.Ok(Table(name, row.decode(fields), row.decode(get(rows, "t:" + name)), parse_int(get(rows, "p:" + name))))
+}
+
+pub fn prefix(table_name: str) -> str { return "r:" + table_name + ":" }
+pub fn secondary(table_name: str, column: str, value: str) -> str {
+    return "i:" + table_name + ":" + column + ":" + row.field(value)
+}
+
+pub fn write_row(inout rows: Vec[index.Row], schema: Table, key: str, values: Vec[str], live: bool) -> Result[bool, str] {
+    if live and is_Some(index.get(rows, key)) { return Result.Err("duplicate primary key") }
+    index.apply(inout rows, index.Row(key, row.encode(values), live))
+    for i in 0..len(schema.names) {
+        let col = row.cell(schema.names, i)
+        if get(rows, "x:" + schema.name + ":" + col) != "" {
+            let entry = secondary(schema.name, col, row.cell(values, i)) + key
+            index.apply(inout rows, index.Row(entry, key, live))
+        }
+    }
+    return Result.Ok(true)
+}
+
+pub fn create(inout rows: Vec[index.Row], t: Vec[str]) -> Result[str, str] {
+    let name = syntax.at(t, 2)
+    if not syntax.name(name) { return Result.Err("expected table or index name") }
+    if syntax.at(t, 1) == "index" {
+        if len(t) != 8 or syntax.at(t, 3) != "on" or syntax.at(t, 5) != "(" or syntax.at(t, 7) != ")" {
+            return Result.Err("expected CREATE INDEX name ON table (column)")
+        }
+        let target = syntax.at(t, 4)
+        let col = syntax.at(t, 6)
+        let schema = table(rows, target)?
+        let i = row.position(schema.names, col)
+        if i < 0 { return Result.Err("unknown indexed column " + col) }
+        let key = "x:" + target + ":" + col
+        if get(rows, key) != "" or get(rows, "idx:" + name) != "" { return Result.Err("duplicate index") }
+        put(inout rows, key, name)
+        put(inout rows, "idx:" + name, key)
+        let existing = index.scan(rows, prefix(target), Option.None)
+        for item in existing {
+            let fields = row.decode(item.value)
+            put(inout rows, secondary(target, col, row.cell(fields, i)) + item.key, item.key)
+        }
+        return Result.Ok("")
+    }
+    if syntax.at(t, 1) != "table" or syntax.at(t, 3) != "(" { return Result.Err("expected CREATE TABLE or CREATE INDEX") }
+    if get(rows, "c:" + name) != "" { return Result.Err("table already exists") }
+    var names = Vec[str]()
+    var kinds = Vec[str]()
+    var pk = -1
+    var i = 4
+    while true {
+        let col = syntax.at(t, i)
+        let kind = syntax.at(t, i + 1)
+        if not syntax.name(col) or row.position(names, col) >= 0 { return Result.Err("missing or duplicate column " + col) }
+        if kind != "int" and kind != "text" and kind != "float" and kind != "bool" { return Result.Err("unknown column type " + kind) }
+        i += 2
+        if syntax.at(t, i) == "primary" {
+            if pk >= 0 or syntax.at(t, i + 1) != "key" { return Result.Err("expected a single PRIMARY KEY") }
+            pk = len(names)
+            i += 2
+        }
+        push(inout names, col)
+        push(inout kinds, kind)
+        if syntax.at(t, i) == ")" and i == len(t) - 1 { break }
+        if syntax.at(t, i) != "," { return Result.Err("expected comma or closing parenthesis") }
+        i += 1
+    }
+    put(inout rows, "c:" + name, row.encode(names))
+    put(inout rows, "t:" + name, row.encode(kinds))
+    put(inout rows, "p:" + name, to_str(pk))
+    put(inout rows, "n:" + name, "0")
+    return Result.Ok("")
+}
+
+pub fn insert(inout rows: Vec[index.Row], t: Vec[str]) -> Result[str, str] {
+    if syntax.at(t, 1) != "into" or syntax.at(t, 3) != "values" { return Result.Err("expected INSERT INTO table VALUES") }
+    let name = syntax.at(t, 2)
+    let schema = table(rows, name)?
+    var next = parse_int(get(rows, "n:" + name))
+    var i = 4
+    while true {
+        if syntax.at(t, i) != "(" { return Result.Err("expected value tuple") }
+        i += 1
+        var values = Vec[str]()
+        for kind in schema.kinds {
+            if len(values) > 0 {
+                if syntax.at(t, i) != "," { return Result.Err("missing value") }
+                i += 1
+            }
+            var word = syntax.at(t, i)
+            if word == "-" { i += 1 word = "-" + syntax.at(t, i) }
+            let v = syntax.literal(word)?
+            let data = syntax.coerce(kind, v)?
+            push(inout values, data)
+            i += 1
+        }
+        if syntax.at(t, i) != ")" { return Result.Err("expected end of tuple") }
+        i += 1
+        next += 1
+        let id = if schema.primary < 0 { to_str(next) } else { row.cell(values, schema.primary) }
+        let ok = write_row(inout rows, schema, prefix(name) + id, values, true)?
+        if i == len(t) { break }
+        if syntax.at(t, i) != "," { return Result.Err("expected comma after tuple") }
+        i += 1
+    }
+    put(inout rows, "n:" + name, to_str(next))
+    return Result.Ok("")
+}

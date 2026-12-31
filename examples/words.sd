@@ -1,0 +1,30 @@
+// Count ASCII whitespace-delimited words, LF bytes and total bytes.
+struct Counts { lines: int, words: int, bytes: int }
+enum State { Between, Inside }
+
+fn count(text: str) -> Counts {
+    var result = Counts(0, 0, len(text))
+    var state = State.Between
+    for c in text {
+        if c == '\n' { result.lines += 1 }
+        if is_space(c) {
+            state = State.Between
+        } else if state == State.Between {
+            result.words += 1
+            state = State.Inside
+        }
+    }
+    return result
+}
+
+fn main() {
+    if arg_count() == 0 {
+        let c = count(stdin())
+        println(c.lines, c.words, c.bytes)
+    }
+    for i in 0..arg_count() {
+        let path = arg(i)
+        let c = count(read_file(path))
+        println(c.lines, c.words, c.bytes, path)
+    }
+}

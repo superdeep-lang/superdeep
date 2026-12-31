@@ -1,0 +1,53 @@
+struct Row { x: u8, flag: bool, y: float, n: int }
+fn grow(inout p: SoA[Row], n: int) { resize(inout p, n) }
+fn main() {
+    // A 1 MiB allocation, a shrink and growth in place, then growth
+    // through both push and reserve. Also drop a shortened mapping directly.
+    var large = Vec[int]()
+    resize(inout large, 131072)
+    assert(large[0] == 0 and large[131071] == 0)
+    large[0] = 7
+    large[131071] = 99
+    resize(inout large, 1)
+    resize(inout large, 131072)
+    assert(large[0] == 7 and large[131071] == 0)
+    push(inout large, 42)
+    assert(large[131072] == 42 and large[0] == 7)
+    var cols = SoA[Row]()
+    resize(inout cols, 131075)
+    cols.n[0] = 77
+    reserve(inout cols, 140000)
+    assert(cols.n[0] == 77 and cols.y[131074] == 0.0)
+    var last = Vec[float]()
+    resize(inout last, 140001)
+    resize(inout last, 0)
+    var p = SoA[Row]()
+    resize(inout p, 0)
+    resize(inout p, 10007)
+    for i in 0..len(p) {
+        assert(p.x[i] == u8(0) and not p.flag[i] and p.y[i] == 0.0 and p.n[i] == 0)
+        p.x[i] = u8(1)
+        p.y[i] = float(i)
+        p.n[i] = i
+        p.flag[i] = true
+    }
+    resize(inout p, 2)
+    grow(inout p, 10007)
+    assert(p.flag[1] and p.n[1] == 1 and p.y[1] == 1.0 and p.x[1] == u8(1))
+    for i in 2..len(p) { assert(not p.flag[i] and p.n[i] == 0 and p.x[i] == u8(0) and p.y[i] == 0.0) }
+    push(inout p, Row(u8(5), true, 9.0, 4))
+    grow(inout p, 65536)
+    assert(p[10007].n == 4 and p[10007].x == u8(5) and p[65535].y == 0.0)
+    assert(len(p) == len(p.x) and len(p.x) == len(p.n) and len(p.y) == len(p.flag))
+    resize(inout p, 0)
+    push(inout p, Row(u8(7), false, 5.0, 42))
+    var v = Vec[i32]()
+    reserve(inout v, 33)
+    resize(inout v, 16)
+    for i in 0..len(v) { v[i] = i32(i) }
+    resize(inout v, 8)
+    resize(inout v, 65536)
+    push(inout v, i32(99))
+    assert(v[7] == i32(7) and v[8] == i32(0) and v[65535] == i32(0))
+    println(p.n[0], len(v), v[65536])
+}

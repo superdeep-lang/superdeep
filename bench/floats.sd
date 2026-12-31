@@ -1,0 +1,20 @@
+import std.json
+
+// Both fixtures contain multiples of 1/8. The pretty fixture also has
+// metadata strings. Walk consecutive elements by skipping whole subtrees.
+pub fn eighths(payload: bytes, objects: bool) -> int {
+    let parsed = json.parse(payload)
+    let doc = as_Ok(move(parsed))
+    assert(as_Some(json.kind(doc, 0)) == json.Kind.Array)
+    var i = 1
+    var total = 0.0
+    while i < len(doc.tape) {
+        var id = i
+        if objects { id = as_Some(json.get(doc, i, "value")) }
+        total += as_Some(json.number(doc, id))
+        i = doc.tape[i].next
+    }
+    return int(total * 8.0)
+}
+
+fn main() { println(eighths(read_file(arg(0)), arg(1) == "pretty")) }

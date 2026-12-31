@@ -1,0 +1,82 @@
+import std.mcp
+import std.json
+import std.fs
+
+fn ping(id: str) -> str {
+    return "{\"jsonrpc\":\"2.0\",\"id\":" + id + ",\"method\":\"ping\"}"
+}
+fn drain(inout s: mcp.Session, id: str) {
+    let wire = mcp.writable(s)
+    assert(not mcp.written(inout s, len(wire) + 1))
+    assert(mcp.written(inout s, 1))
+    assert(len(wire) >= 1 and mcp.writable(s) == wire[1..len(wire)])
+    assert(mcp.written(inout s, len(wire) - 1))
+    assert(mcp.writable(s) == "")
+    let d = as_Ok(json.parse(wire))
+    assert(as_Some(json.raw(d, as_Some(json.get(d, 0, "id")))) == id)
+}
+fn start() -> mcp.Session {
+    var s = mcp.session(512, 2048)
+    assert(is_Err(mcp.receive(inout s, ping("1"))))
+    let init = "{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\"}}"
+    for c in init { assert(is_None(as_Ok(mcp.feed(inout s, c)))) }
+    assert(as_Some(as_Ok(mcp.feed(inout s, 10))).method == "initialize")
+    let ready = "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+    assert(is_Err(mcp.receive(inout s, ready)))
+    assert(as_Ok(mcp.reply(inout s, "0", "{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"qa\",\"version\":\"1\"}}")))
+    assert(is_Err(mcp.receive(inout s, ready)))
+    drain(inout s, "0")
+    assert(is_Ok(mcp.receive(inout s, ready)))
+    return move(s)
+}
+fn test_protocol() {
+    var s = start()
+    assert(is_Err(mcp.receive(inout s, "{\"jsonrpc\":\"2.0\",\"id\":2,\"id\":3,\"method\":\"ping\"}")))
+    assert(is_Err(mcp.receive(inout s, ping("null"))))
+    assert(is_Ok(mcp.receive(inout s, ping("1"))))
+    assert(is_Err(mcp.receive(inout s, ping("1"))))
+    assert(is_Ok(mcp.receive(inout s, ping("\"1\""))))
+    assert(is_Ok(mcp.receive(inout s, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"slow\"}}")))
+    assert(is_Ok(mcp.receive(inout s, "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/cancelled\",\"params\":{\"requestId\":2}}")))
+    assert(is_Err(mcp.reply(inout s, "2", "{}")))
+    assert(as_Ok(mcp.reply(inout s, "\"1\"", "{}")))
+    assert(is_Err(mcp.reply(inout s, "1", "{}")))
+    drain(inout s, "\"1\"")
+    assert(as_Ok(mcp.reply(inout s, "1", "{}")))
+    drain(inout s, "1")
+    assert(is_Err(mcp.receive(inout s, ping("1"))))
+    for n in 3..2047 {
+        let id = to_str(n)
+        assert(is_Ok(mcp.receive(inout s, ping(id))))
+        assert(as_Ok(mcp.reply(inout s, id, "{}")))
+        drain(inout s, id)
+    }
+    assert(is_Err(mcp.receive(inout s, ping("3000"))))
+    assert(mcp.disconnect(inout s))
+    assert(is_Err(mcp.receive(inout s, ping("2"))))
+    var other = start()
+    assert(is_Ok(mcp.receive(inout other, ping("42"))))
+    assert(not mcp.disconnect(inout other))
+    assert(not mcp.pending(other, "42"))
+    var frame = mcp.session(128, 1)
+    for i in 0..128 { assert(is_Ok(mcp.feed(inout frame, 32))) }
+    assert(is_Err(mcp.feed(inout frame, 32)))
+    assert(is_Err(mcp.feed(inout frame, 10)))
+}
+fn test_usage() {
+    assert(is_Err(fs.usage(".", 0, 0)))
+    assert(is_Err(fs.usage(".", 2, 2)))
+    // A forged inventory must never traverse above its root or read
+    // outside the packed byte string.
+    assert(is_Err(fs.usage_shard(fs.Inventory(".", "..\x00"), 0, 1)))
+    assert(is_Err(fs.usage_shard(fs.Inventory(".", "a/b\x00"), 0, 1)))
+    assert(is_Err(fs.usage_shard(fs.Inventory(".", "unterminated"), 0, 1)))
+    assert(is_Err(fs.usage_shard(fs.Inventory(".", "\x00"), 0, 1)))
+    let empty = as_Ok(fs.usage_shard(fs.Inventory(".", ""), 0, 1))
+    assert(empty.files == 0 and empty.bytes_used == 0)
+}
+fn main() {
+    test_protocol()
+    test_usage()
+    println("step36 OK")
+}

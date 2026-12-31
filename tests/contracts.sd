@@ -1,0 +1,47 @@
+pub verified fn at(s: bytes, i: int) -> int
+    requires(0 <= i and i < len(s)) ensures(result >= 0) {
+    return s[i]
+}
+
+verified fn endpoint(s: bytes) -> int requires(len(s) > 0)
+    ensures(result >= 0 and result < len(s)) {
+    return len(s) - 1
+}
+
+verified fn first(s: str, n: int) -> str requires(0 <= n)
+    requires(n <= len(s)) ensures(len(result) == n) {
+    return s[0..n]
+}
+
+verified fn ratio(x: int, y: int) -> int requires(y > 0) {
+    var n = x
+    n /= y
+    return n + x % y
+}
+
+struct Lookup { text: str }
+impl Lookup {
+    verified fn value(self, i: int) -> int requires(i >= 0) ensures(result >= i) {
+        return i
+    }
+}
+
+verified fn sum(s: str) -> int {
+    var n = 0
+    var i = 0
+    while i < len(s) {
+        invariant(i >= 0 and i <= len(s))
+        n += at(s, i)
+        i += 1
+    }
+    for j in 0..len(s) {
+        invariant(j >= 0 and j < len(s))
+        n += at(s, j)
+    }
+    return n
+}
+
+fn main() {
+    let s = first("ABC", 3)
+    println(sum(s), at(s, endpoint(s)), ratio(8, 3), Lookup(s).value(7))
+}

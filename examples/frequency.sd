@@ -1,0 +1,68 @@
+// Token frequencies in order of first occurrence. Keys are slices of the input.
+// The hash table uses linear probing. A zero count denotes an unused bucket.
+struct Bucket { key: str, count: int }
+
+fn locate(table: [Bucket], word: str) -> int {
+    var hash = 5381
+    for byte in word { hash = hash * 33 + byte }
+    assert(len(table) > 0)
+    let mask = len(table) - 1
+    var index = hash & mask
+    while table[index].count != 0 and table[index].key != word {
+        index = (index + 1) & mask
+    }
+    return index
+}
+
+fn frequencies(data: str) {
+    var words = 0
+    var between = true
+    for c in data {
+        if is_space(c) { between = true }
+        else if between {
+            words += 1
+            between = false
+        }
+    }
+
+    var capacity = 8
+    while capacity < 2 * words { capacity *= 2 }
+    var table = buffer(capacity, Bucket("", 0))
+    var order = buffer(words, 0)
+    var distinct = 0
+    var i = 0
+    while i < len(data) {
+        if is_space(data[i]) {
+            i += 1
+            continue
+        }
+        let start = i
+        while i < len(data) and not is_space(data[i]) { i += 1 }
+        let token = data[start..i]
+        let slot = locate(table, token)
+        if table[slot].count == 0 {
+            table[slot].key = token
+            order[distinct] = slot
+            distinct += 1
+        }
+        table[slot].count += 1
+    }
+    for j in 0..distinct {
+        let item = table[order[j]]
+        println(item.count, item.key)
+    }
+}
+
+fn main() {
+    if arg_count() == 0 { frequencies(stdin()) }
+    else if arg_count() == 1 { frequencies(read_file(arg(0))) }
+    else { fail("usage: frequency [file]") }
+}
+
+fn test_collision() {
+    var table = buffer(8, Bucket("", 0))
+    let slot = locate(table, "a")
+    table[slot] = Bucket("a", 1)
+    assert(locate(table, "a") == slot)
+    assert(locate(table, "i") == (slot + 1) % len(table))
+}

@@ -1,0 +1,30 @@
+// The same observation is replayed through both native consumers.
+import "../../examples/orders/cases.sd"
+import std.contract
+import std.http
+
+@derive(Json)
+struct Observation { kind: str, code: int, media: str, body: str }
+
+fn example(kind: str) -> contract.Example {
+    if kind == "create" { return cases.order("empty", 201) }
+    if kind == "retry" { return cases.order("existing", 200) }
+    if kind == "conflict" { return cases.conflict() }
+    assert(kind == "invalid")
+    return cases.invalid()
+}
+
+fn main() {
+    let input = Observation.from_json(read_file("observation.json"))
+    let o = as_Ok(move(input))
+    if o.kind == "range" {
+        let schema = "{\"type\":\"object\",\"required\":[\"id\",\"units\"],\"properties\":{\"id\":{\"type\":\"integer\",\"const\":7},\"units\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":99}}}"
+        println(if contract.problem(schema, o.body) == "" { "ok" } else { "body" })
+        return
+    }
+    var headers = Vec[http.Header]()
+    push(inout headers, http.Header("Content-Type", o.media))
+    let r = http.Response(o.code, move(headers), o.body)
+    contract.expect(example(o.kind), r)
+    println("ok")
+}

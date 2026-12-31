@@ -1,0 +1,22 @@
+import std.json
+import std.flate
+
+pub fn checksum(data: str) -> int {
+    return crc32_slice(0, data, 0, len(data))
+}
+
+// Decode a raw DEFLATE block and validate the expected size in a JSON envelope.
+pub fn unpack(header: str, payload: bytes, inout dst: [u8]) -> int {
+    let parsed = json.parse(header)
+    if is_Err(parsed) { fail("invalid JSON") }
+    let doc = as_Ok(move(parsed))
+    let field = json.get(doc, 0, "size")
+    if is_None(field) { fail("missing size") }
+    let size = json.integer(doc, as_Some(field))
+    if is_None(size) { fail("invalid size") }
+    let result = flate.inflate_into(payload, inout dst)
+    if is_Err(result) { fail(as_Err(result)) }
+    let n = as_Ok(result)
+    if n != as_Some(size) { fail("size mismatch") }
+    return crc32_slice(0, dst, 0, n)
+}

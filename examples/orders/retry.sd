@@ -1,0 +1,39 @@
+import std.contract
+import std.service
+import std.explore
+import std.time
+import cases
+
+// A pre-commit crash leaves the retry to create the reservation.
+pub struct Expected { committed: bool }
+impl explore.Spec for Expected {
+    pub fn initial(self) -> str { return if self.committed { "7" } else { "" } }
+    pub fn apply(self, state: str, request: str, reply: str) -> Option[str] {
+        if state == "" and reply == "201" and request == "7" { return Option.Some("7") }
+        if state == "7" and request == "7" and reply == "200" { return Option.Some(state) }
+        if state == "7" and request == "8" and reply == "409" { return Option.Some(state) }
+        return Option.None
+    }
+}
+fn send(inout log: Vec[explore.Call], id: str, c: contract.Example) {
+    let t = time.monotonic_ns()
+    let raw = service.send(arg(0), "", 4000, c)
+    let r = as_Ok(move(raw))
+    push(inout log, explore.Call(t, time.monotonic_ns(), id, to_str(r.status)))
+    contract.expect(c, r)
+}
+fn main() {
+    let committed = arg(1) == "committed"
+    let conflict = cases.conflict()
+    let other = contract.Example("sold out", "POST", "/orders", "{\"id\":8,\"units\":3}", 409, conflict.schema)
+    var log = Vec[explore.Call]()
+    send(inout log, "7", cases.order("retry", if committed { 200 } else { 201 }))
+    send(inout log, "8", other)
+    send(inout log, "7", cases.order("duplicate", 200))
+    service.live(arg(0), "", 4000, conflict)
+    let spec = Expected(committed)
+    assert(explore.refines(spec, log))
+    let r = explore.linearize(spec, log, explore.Limits(3, 16, 65536, 1000))
+    assert(r.status == "proved")
+    println(r.to_json())
+}

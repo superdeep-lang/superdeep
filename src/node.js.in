@@ -1,0 +1,23 @@
+// Node-API 8 has no resizable-buffer predicate. Capture intrinsic accessors
+// once, outside calls, and finish all JS work before C borrows any pointer.
+(() => {
+  const getter = (proto, key) => Object.getOwnPropertyDescriptor(proto, key)?.get;
+  const storage = getter(Object.getPrototypeOf(Uint8Array.prototype), "buffer");
+  const fixed = getter(ArrayBuffer.prototype, "byteLength");
+  const resizable = getter(ArrayBuffer.prototype, "resizable");
+  const encoder = new TextEncoder();
+  return (native, kinds) => (...args) => {
+    if (args.length !== kinds.length) throw new TypeError("wrong argument count");
+    for (let i = 0; i < kinds.length; i++) {
+      if (kinds[i] === "-") continue;
+      if (kinds[i] === "s" && typeof args[i] === "string") {
+        if (/[\uD800-\uDFFF]/u.test(args[i])) throw new TypeError("unpaired surrogate");
+        args[i] = encoder.encode(args[i]);
+      }
+      const buffer = storage.call(args[i]);
+      fixed.call(buffer); // Reject SharedArrayBuffer, including cross-realm views.
+      if (resizable?.call(buffer)) throw new TypeError("expected fixed storage");
+    }
+    return native(...args);
+  };
+})()

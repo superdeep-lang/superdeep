@@ -1,0 +1,553 @@
+// Compiler facts arrive once over stdin. Selection, execution, statistics
+// and both views of the verdict live here, outside the tested process.
+import std.json
+import std.process
+import std.time
+import std.bytes
+import std.fs
+import std.replay
+import std.crypto
+import std.adapter
+import std.ui
+
+@derive(Json)
+struct Counts { total: int, discharged: int, required: int, failed: int }
+@derive(Json)
+struct Assignment { name: str, value: int }
+@derive(Json)
+struct Witness { site: str, kind: str, values: Vec[Assignment] }
+@derive(Json)
+struct Root { rules: Vec[str], contracts: str, witnesses: Vec[Witness], path: str, strict: bool, user: Counts, package: Counts, embedded: Counts, failures: Vec[str], error: str }
+@derive(Json)
+struct Case { id: str, title: str, file: str, line: int, column: int, dependency: str, identity: str, uncontrolled: str }
+@derive(Json)
+struct Pin { file: str, expected: str, actual: str }
+@derive(Json)
+struct Settings {
+    compiler: str, version: str, target: str, build: str, filter: str, exact: str,
+    required: Vec[str], events: Vec[str], timeout_ms: int, include_main: bool
+}
+@derive(Json)
+struct AdapterSpec { run: str, pin: str, capability: str, ids: Vec[str] }
+@derive(Json)
+struct Context {
+    tree: str, lock: str, fixtures: Vec[str], provider: str, deterministic: bool, isolated: bool,
+    reverse: bool, rows: Vec[str], adapter: AdapterSpec
+}
+@derive(Json)
+struct Plan {
+    context: Context, mode: str, previous: str, save: str,
+    roots: Vec[Root], pins: Vec[Pin], cases: Vec[Case], settings: Settings, list: bool, machine: bool
+}
+@derive(Json)
+struct Stats {
+    discovered: int, selected: int, excluded: int, attempted: int, executed: int,
+    passed: int, failed: int, skipped: int, timed_out: int, crashed: int,
+    incomplete: int, property_trials: int, proof_failures: int,
+    examples: int, adapter_requested: int, adapter_passed: int, adapter_failed: int,
+    elapsed_ns: int, p50_ns: int, p95_ns: int, max_ns: int
+}
+@derive(Json)
+struct ResultRow { status: str, message: str, location: str, trials: int, events: Vec[str], token: str, trace: str, rows: Vec[str] }
+
+fn simple(status: str, message: str) -> ResultRow {
+    return ResultRow(status, message, "", 0, Vec[str](), "", "", Vec[str]())
+}
+
+// A diagnostic is arbitrary bytes. Preserve UTF-8, escape binary data
+// and terminal controls, and bound the size retained in the final report.
+fn diagnostic(s: str) -> str {
+    var n = len(s)
+    if n > 4096 { n = 4096 }
+    let hex = "0123456789abcdef"
+    var out = bytes.new(n)
+    var i = 0
+    while i < n {
+        let c = s[i]
+        let width = if c < 128 { 1 } else { json.utf8_width(s, i) }
+        if width == 0 or i + width > n or c < 32 or c == 127 {
+            out.push_str("\\x")
+            out.push_byte(hex[c >> 4])
+            out.push_byte(hex[c & 15])
+            i += 1
+        } else {
+            out.push_slice(s, i, i + width)
+            i += width
+        }
+    }
+    if n < len(s) { out.push_str(" ...[truncated]") }
+    return out.finish()
+}
+
+fn contains_name(items: Vec[str], name: str) -> bool {
+    for item in items { if item == name { return true } }
+    return false
+}
+
+// Decode the dispatcher suffix from the end. Never scan test output for
+// a success string. An early process exit cannot supply a completed test.
+fn observe(child: process.Output) -> ResultRow {
+    if child.timed_out { return simple("timed_out", "case deadline exceeded") }
+    if child.code == 3 { return simple("incomplete", "could not write completion record") }
+    if child.code != 0 and child.code != 1 {
+        return simple("crashed", f"unexpected process status {child.code}")
+    }
+    let s = child.stderr
+    let n = len(s)
+    if n < 32 or s[n - 8..n] != "SDEEPQA1" {
+        if child.code == 0 { return simple("incomplete", "missing completion record") }
+        return simple("crashed", "abnormal exit without completion")
+    }
+    let size = int(load_le64(s, n - 16))
+    let draws = int(load_le64(s, n - 24))
+    let width = int(load_le64(s, n - 32))
+    if size < 0 or size > 65536 or size > n - 32 or draws < 0 or width < 0 or width > n - 32 - size {
+        return simple("incomplete", "invalid or overflowing event ledger")
+    }
+    let end = n - 32
+    let start = end - size - width
+    let location = diagnostic(s[start..start + width])
+    var events = Vec[str]()
+    var rows = Vec[str]()
+    var trace = bytes.new(64)
+    var token = ""
+    var pos = start + width
+    while pos < end {
+        let stop = find_byte(s, 0, pos)
+        if stop <= pos or stop >= end { return simple("incomplete", "invalid ledger boundary") }
+        let tag = s[pos]
+        if tag == 1 {
+            if len(token) > 0 { return simple("incomplete", "duplicate replay input") }
+            token = s[pos + 1..stop]
+            if is_Err(replay.decode(token)) { return simple("incomplete", "invalid replay input") }
+        } else if tag == 2 or tag == 3 {
+            let value = s[pos + 1..stop]
+            for c in value { if c < 32 or c > 126 { return simple("incomplete", "invalid trace") } }
+            trace.push_str(s[pos..stop])
+            trace.push_byte(10)
+            if tag == 3 {
+                if len(value) == 0 or len(rows) >= 256 or contains_name(rows, value) {
+                    return simple("incomplete", "duplicate or invalid example " + value)
+                }
+                push(inout rows, value)
+            }
+        } else {
+            if stop - pos > 128 { return simple("incomplete", "invalid event") }
+            let name = s[pos..stop]
+            for c in name { if c < 33 or c > 126 { return simple("incomplete", "invalid event") } }
+            if not contains_name(events, name) {
+                if len(events) >= 256 { return simple("incomplete", "too many distinct events") }
+                push(inout events, name)
+            }
+        }
+        pos = stop + 1
+    }
+    var status = "passed"
+    var message = ""
+    if child.code == 1 {
+        status = "failed"
+        message = "nonzero main result"
+        if start >= 8 {
+            let length = int(load_le64(s, start - 8))
+            if length >= 0 and length <= start - 8 {
+                message = diagnostic(s[start - 8 - length..start - 8])
+                if starts_with(message, "SDEEP_SKIP ") and len(message) > 11 {
+                    status = "skipped"
+                    message = message[11..len(message)]
+                }
+                if starts_with(message, "SDEEP_INCOMPATIBLE ") { status = "incomplete" }
+            }
+        }
+    }
+    return ResultRow(status, message, location, draws, move(events), token, trace.finish(), move(rows))
+}
+
+fn execute(index: int, plan: Plan, token: str) -> ResultRow {
+    var args = Vec[str]()
+    push(inout args, to_str(index))
+    push(inout args, token)
+    push(inout args, plan.context.provider)
+    let timeout = plan.settings.timeout_ms
+    if plan.context.isolated {
+        let cwd = arg(1) + "/case-" + to_str(index)
+        if is_Err(fs.mkdir(cwd)) { return simple("incomplete", "cannot isolate case workspace") }
+        match process.run_clean(arg(0), args, timeout, cwd) {
+            Ok(child) => { return observe(child) }
+            Err(message) => { return simple("incomplete", diagnostic(message)) }
+        }
+    }
+    match process.run_timeout(arg(0), args, timeout) {
+        Ok(child) => { return observe(child) }
+        Err(message) => { return simple("incomplete", diagnostic(message)) }
+    }
+}
+
+fn selected(plan: Plan, id: str) -> bool {
+    if len(plan.settings.exact) > 0 { return plan.settings.exact == id }
+    return find(id, plan.settings.filter) >= 0
+}
+
+fn summarize(inout stats: Stats, row: ResultRow, elapsed: int, inout samples: Vec[int]) {
+    if row.status == "incomplete" { stats.incomplete += 1 }
+    if row.status == "skipped" { stats.skipped += 1 }
+    if row.status == "passed" { stats.passed += 1 }
+    if row.status == "failed" { stats.failed += 1 }
+    if row.status == "timed_out" { stats.timed_out += 1 }
+    if row.status == "crashed" { stats.crashed += 1 }
+    stats.property_trials += row.trials
+    stats.attempted += 1
+    if row.status != "skipped" and row.status != "incomplete" { stats.executed += 1 }
+    push(inout samples, elapsed)
+    var i = len(samples) - 1
+    while i > 0 and samples[i - 1] > elapsed {
+        samples[i] = samples[i - 1]
+        i -= 1
+    }
+    samples[i] = elapsed
+}
+
+fn show_scope(label: str, c: Counts) {
+    println(f"  {label} proofs {c.discharged}/{c.total} discharged, {c.total - c.discharged} unresolved, {c.required} required, {c.failed} failed")
+}
+
+// Keep the saved input independent of the result on a candidate build.
+@derive(Json)
+struct Record { id: str, dependency: str, identity: str, status: str, token: str, trace: str }
+@derive(Json)
+struct Snapshot {
+    schema: int, compiler: str, version: str, target: str, build: str, tree: str,
+    rules: str, inputs: str, policy: str, provider: str, lock: str, adapter_pin: str,
+    fixtures: Vec[str], contracts: Vec[str], records: Vec[Record]
+}
+
+// Integrity check for damaged or edited artifacts. Approval and custody
+// of the baseline still belong to the caller.
+@derive(Json)
+struct Envelope { snapshot: Snapshot, sha256: str }
+
+fn encode(snapshot: Snapshot) -> str {
+    let body = snapshot.to_json()
+    return "{\"snapshot\":" + body + ",\"sha256\":" + json.quote(crypto.sha256_hex(body)) + "}"
+}
+
+fn lookup(prior: Snapshot, id: str) -> Record {
+    for entry in prior.records { if entry.id == id { return entry } }
+    return Record("", "", "", "", "", "")
+}
+
+fn wanted(plan: Plan, id: str, old: Record) -> bool {
+    if plan.mode == "replay" { return old.status == "failed" and len(old.token) > 0 }
+    if plan.mode == "failed" { return len(old.id) > 0 and old.status != "passed" and old.status != "excluded" }
+    return selected(plan, id)
+}
+
+fn rule_hash(plan: Plan) -> str {
+    var text = ""
+    for i in 0..len(plan.roots) { text += plan.roots[i].contracts + "/" }
+    return crypto.sha256_hex(text)
+}
+
+fn policy_hash(plan: Plan) -> str {
+    var text = ""
+    text += plan.context.adapter.pin + json.quote(plan.context.adapter.capability)
+    for id in plan.context.adapter.ids { text += "adapter" + json.quote(id) }
+    for pin in plan.pins { text += pin.to_json() }
+    for id in plan.settings.required { text += "case" + json.quote(id) }
+    for name in plan.settings.events { text += "event" + json.quote(name) }
+    for row in plan.context.rows { text += "row" + json.quote(row) }
+    for i in 1..len(plan.roots) { text += "proof" + json.quote(plan.roots[i].path) }
+    return crypto.sha256_hex(text)
+}
+
+fn input_hash(plan: Plan) -> str {
+    var text = json.quote(plan.context.provider) + plan.context.lock
+    for file in plan.context.fixtures { text += json.quote(file) }
+    text += f"{plan.context.isolated}/{plan.context.deterministic}/{plan.context.reverse}/{plan.context.adapter.pin}"
+    return crypto.sha256_hex(text)
+}
+
+fn compatibility(plan: Plan, prior: Snapshot, inputs: str, rules: str, policy: str) -> str {
+    if plan.mode == "fresh" { return "" }
+    if prior.schema != 1 or prior.version != plan.settings.version {
+        return "incompatible or noncanonical QA snapshot"
+    }
+    if prior.rules != rules {
+        for expected in prior.contracts {
+            var found = false
+            for i in 0..len(plan.roots) {
+                if contains_name(plan.roots[i].rules, expected) { found = true }
+            }
+            if not found { return "changed or removed contract " + expected }
+        }
+        return "required proof root or contract changed since baseline"
+    }
+    if prior.policy != policy { return "required inventory or source pins changed since baseline" }
+    if plan.mode != "changed" and prior.inputs != inputs {
+        return "provider, fixture, lock or controlled execution context changed"
+    }
+    for i in 0..len(prior.records) {
+        let entry = prior.records[i]
+        for j in 0..i { if entry.id == prior.records[j].id { return "duplicate baseline ID " + entry.id } }
+        if len(entry.token) > 0 and (len(entry.token) > 65535 or is_Err(replay.decode(entry.token))) {
+            return "incompatible generator schema for " + entry.id
+        }
+    }
+    if encode(prior) != plan.previous { return "snapshot checksum or canonical encoding changed" }
+    return ""
+}
+
+fn run(plan: Plan, prior: Snapshot) -> int {
+    let start = time.monotonic_ns()
+    var stats = Stats(len(plan.cases), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    var blockers = Vec[str]()
+    var ids = Vec[str]()
+    var samples = Vec[int]()
+    var observed = Vec[str]()
+    var examples = Vec[str]()
+    var records = Vec[Record]()
+    var misses = Vec[str]()
+    var predicted = Vec[str]()
+    let policy = policy_hash(plan)
+    let inputs = input_hash(plan)
+    let rules = rule_hash(plan)
+    let invalid = compatibility(plan, prior, inputs, rules, policy)
+    if len(invalid) > 0 { push(inout blockers, invalid) }
+    let changed_build = plan.settings.compiler != prior.compiler or plan.settings.build != prior.build or plan.settings.target != prior.target
+    var report = bytes.new(1024)
+    report.push_str("{\"schema\":1,\"kind\":\"qa\",\"settings\":" + plan.settings.to_json() + ",\"roots\":[")
+    if not plan.machine {
+        println(f"deep {plan.settings.version}  {plan.settings.target}  {plan.settings.build}  timeout {plan.settings.timeout_ms} ms")
+    }
+    for i in 0..len(plan.roots) {
+        if i > 0 { report.push_str(",") }
+        report.push_str(plan.roots[i].to_json())
+        if len(plan.roots[i].error) > 0 { push(inout blockers, plan.roots[i].path + " " + plan.roots[i].error) }
+        stats.proof_failures += len(plan.roots[i].failures)
+        if not plan.machine {
+            let mode = if plan.roots[i].strict { "verify" } else { "check" }
+            println(f"{mode} {plan.roots[i].path}")
+            show_scope("user", plan.roots[i].user)
+            show_scope("package", plan.roots[i].package)
+            show_scope("embedded", plan.roots[i].embedded)
+            for failure in plan.roots[i].failures { println("FAIL " + failure) }
+            for j in 0..len(plan.roots[i].witnesses) {
+                println("  witness " + plan.roots[i].witnesses[j].to_json())
+            }
+        }
+    }
+    // Establish the complete inventory before launching the first child.
+    for item in plan.cases {
+        let old = lookup(prior, item.id)
+        if wanted(plan, item.id, old) {
+            if plan.mode == "changed" and len(old.id) > 0 and old.identity != item.identity {
+                push(inout blockers, "test or predicate changed " + item.id)
+            }
+            push(inout ids, item.id)
+            if plan.mode == "changed" and (changed_build or inputs != prior.inputs or policy != prior.policy or rules != prior.rules or old.dependency != item.dependency or old.status != "passed" or len(item.uncontrolled) > 0) {
+                push(inout predicted, item.id)
+            }
+        }
+    }
+    for old in prior.records {
+        if wanted(plan, old.id, old) and not contains_name(ids, old.id) {
+            push(inout blockers, "missing baseline case " + old.id)
+        }
+    }
+    stats.selected = len(ids)
+    stats.excluded = stats.discovered - stats.selected
+    if stats.selected == 0 {
+        let query = if len(plan.settings.exact) > 0 { plan.settings.exact } else { plan.settings.filter }
+        if plan.mode == "replay" { push(inout blockers, "no matching saved property failures") }
+        if plan.mode == "failed" { push(inout blockers, "no matching saved failed cases") }
+        push(inout blockers, f"selection '{query}' matched 0 of {stats.discovered} tests")
+    }
+    for id in plan.settings.required {
+        if not contains_name(ids, id) { push(inout blockers, "missing required case " + id) }
+    }
+    report.push_str("],\"pins\":[")
+    var ready = (len(invalid) == 0 or plan.mode == "changed") and len(plan.roots[0].error) == 0 and len(plan.roots[0].failures) == 0
+    for i in 0..len(plan.pins) {
+        let pin = plan.pins[i]
+        if i > 0 { report.push_str(",") }
+        report.push_str(pin.to_json())
+        if pin.actual != pin.expected {
+            let why = if len(pin.actual) == 0 { "missing from suite" } else { "digest changed" }
+            push(inout blockers, f"pinned source {pin.file} {why}")
+            ready = false
+        }
+    }
+    report.push_str("],\"tests\":[")
+    for order in 0..len(plan.cases) {
+        let i = if plan.context.reverse { len(plan.cases) - order - 1 } else { order }
+        let item = plan.cases[i]
+        let old = lookup(prior, item.id)
+        var duration = 0
+        var row = simple("excluded", "")
+        if wanted(plan, item.id, old) {
+            if plan.list { row = simple("listed", "") }
+            else if not ready {
+                row = simple("incomplete", "suite blocked before execution")
+                stats.incomplete += 1
+            } else if plan.context.deterministic and len(item.uncontrolled) > 0 {
+                row = simple("incomplete", "uncontrolled input " + item.uncontrolled)
+                stats.incomplete += 1
+            } else if (plan.mode == "replay" or plan.mode == "failed") and old.identity != item.identity {
+                row = simple("incomplete", "incompatible test, generator or predicate identity")
+                stats.incomplete += 1
+            } else {
+                let begin = time.monotonic_ns()
+                let token = if plan.mode == "replay" { old.token } else { "" }
+                row = execute(i, plan, token)
+                duration = time.monotonic_ns() - begin
+                if plan.mode == "replay" and (row.token != token or row.trace != old.trace) {
+                    let reason = "replay input was not consumed or controlled events changed"
+                    if row.status == "passed" { row = simple("incomplete", reason) }
+                    else { push(inout blockers, item.id + " " + reason) }
+                }
+                summarize(inout stats, row, duration, inout samples)
+                if row.status == "passed" {
+                    for event in row.events {
+                        if contains_name(plan.settings.events, event) and not contains_name(observed, event) {
+                            push(inout observed, event)
+                        }
+                    }
+                    for name in row.rows { push(inout examples, item.id + "/" + name) }
+                }
+            }
+            if row.status == "skipped" or row.status == "incomplete" {
+                push(inout blockers, item.id + " " + row.status + " " + row.message)
+            }
+            if plan.mode == "changed" and row.status != "passed" and not contains_name(predicted, item.id) {
+                push(inout misses, item.id)
+            }
+        }
+        push(inout records, Record(item.id, item.dependency, item.identity, row.status, row.token, row.trace))
+        if not plan.machine {
+            println(f"{row.status} {item.id}  {item.title}  {item.file}:{item.line}:{item.column}  {duration} ns")
+            if len(row.message) > 0 { println("  " + row.location + " " + row.message) }
+            if len(row.token) > 0 {
+                match replay.decode(row.token) {
+                    Ok(sample) => {
+                        println(f"  {sample.rule}  original={diagnostic(sample.original)} reduced={diagnostic(sample.reduced)}")
+                    }
+                    Err(reason) => { push(inout blockers, reason) }
+                }
+            }
+        }
+        if order > 0 { report.push_str(",") }
+        report.push_str("{\"case\":" + item.to_json() + ",\"duration_ns\":" + to_str(duration) + ",\"result\":" + row.to_json() + ",\"property\":" + (if len(row.token) > 0 { row.token } else { "null" }) + "}")
+    }
+    if not plan.list {
+        for name in plan.context.rows {
+            if not contains_name(examples, name) { push(inout blockers, "missing required row " + name) }
+        }
+        for name in plan.settings.events {
+            if not contains_name(observed, name) { push(inout blockers, "missing required event " + name) }
+        }
+    }
+    stats.examples = len(examples)
+    stats.adapter_requested = len(plan.context.adapter.ids)
+    var remote = "null"
+    var ui_results = bytes.new(0)
+    var ui_count = 0
+    if len(plan.context.adapter.run) > 0 and ready {
+        match adapter.launch(arg(1), plan.context.adapter.run, plan.settings.target, plan.context.adapter.capability, plan.settings.timeout_ms, plan.context.adapter.ids) {
+            Err(message) => { push(inout blockers, message) }
+            Ok(response) => {
+                remote = response.to_json()
+                for item in response.items {
+                    if response.capability == "webdriver" {
+                        if not ui.valid_diagnostic(item) { push(inout blockers, "invalid browser diagnostic") }
+                        else {
+                            if ui_count > 0 { ui_results.push_str(",") }
+                            ui_results.push_str(item.message)
+                            ui_count += 1
+                        }
+                    }
+                    if item.status == "failed" { stats.adapter_failed += 1 }
+                    else { stats.adapter_passed += 1 }
+                    if not plan.machine { println(f"adapter {item.status} {item.id}  {diagnostic(item.message)}") }
+                }
+            }
+        }
+    }
+    if len(plan.save) > 0 and len(invalid) == 0 {
+        var contracts = Vec[str]()
+        for i in 0..len(plan.roots) {
+            for rule in plan.roots[i].rules { push(inout contracts, rule) }
+        }
+        var fixtures = Vec[str]()
+        for file in plan.context.fixtures { push(inout fixtures, file) }
+        let snapshot = Snapshot(1, plan.settings.compiler, plan.settings.version, plan.settings.target, plan.settings.build, plan.context.tree, rules, inputs, policy, plan.context.provider, plan.context.lock, plan.context.adapter.pin, move(fixtures), move(contracts), move(records))
+        let data = encode(snapshot)
+        if len(data) > 8388608 or is_Err(fs.create_sync(plan.save, data)) {
+            push(inout blockers, "cannot exclusively save snapshot " + plan.save)
+        }
+    }
+    if plan.machine {
+        report.push_str("],\"context\":" + plan.context.to_json() + ",\"adapter\":" + remote + ",\"mode\":" + json.quote(plan.mode))
+        if plan.context.adapter.capability == "webdriver" { report.push_str(",\"ui\":[" + ui_results.finish() + "]") }
+        report.push_str(",\"predicted\":[")
+        for i in 0..len(predicted) {
+            if i > 0 { report.push_str(",") }
+            report.push_str(json.quote(predicted[i]))
+        }
+        report.push_str("],\"misses\":[")
+        for i in 0..len(misses) {
+            if i > 0 { report.push_str(",") }
+            report.push_str(json.quote(misses[i]))
+        }
+        report.push_str("]")
+    } else if plan.mode == "changed" {
+        println(f"impact audit  {len(predicted)} predicted, {len(misses)} missed")
+        for id in predicted { println("  affected " + id) }
+        for id in misses { println("  missed " + id) }
+    }
+    if len(samples) > 0 {
+        stats.p50_ns = samples[(len(samples) - 1) / 2]
+        stats.p95_ns = samples[(len(samples) * 95 - 1) / 100]
+        stats.max_ns = samples[len(samples) - 1]
+    }
+    stats.elapsed_ns = time.monotonic_ns() - start
+    let failed = stats.adapter_failed + stats.proof_failures + stats.failed + stats.crashed + stats.timed_out > 0
+    var status = "passed"
+    var code = 0
+    if plan.list { status = "listed" }
+    if len(blockers) > 0 { status = "incomplete" code = 2 }
+    if failed { status = "failed" code = 1 }
+    if plan.machine {
+        report.push_str(",\"blockers\":[")
+        for i in 0..len(blockers) {
+            if i > 0 { report.push_str(",") }
+            report.push_str(json.quote(blockers[i]))
+        }
+        let ok = if status == "passed" { "true" } else { "false" }
+        report.push_str("],\"status\":" + json.quote(status) + ",\"ok\":" + ok + ",\"stats\":" + stats.to_json() + "}")
+        println(report.finish())
+    } else {
+        for msg in blockers { println("BLOCK " + msg) }
+        println(f"{status}  {stats.selected}/{stats.discovered} selected, {stats.attempted} attempted, {stats.executed} executed, {stats.passed} passed, {stats.failed} failed, {stats.skipped} skipped, {stats.timed_out} timed out, {stats.crashed} crashed, {stats.incomplete} incomplete")
+        if stats.adapter_requested > 0 {
+            println(f"adapter  {stats.adapter_requested} requested, {stats.adapter_passed} passed, {stats.adapter_failed} failed")
+        }
+        if stats.examples > 0 { println(f"{stats.examples} examples in passing cases") }
+        println(f"{stats.proof_failures} required proofs failed, {stats.property_trials} property trials, p50 {stats.p50_ns} ns, p95 {stats.p95_ns} ns, max {stats.max_ns} ns")
+    }
+    return code
+}
+
+fn main() -> int {
+    match Plan.from_json(stdin()) {
+        Ok(plan) => {
+            if plan.mode == "fresh" {
+                let empty = Snapshot(1, "", "", "", "", "", "", "", "", "", "", "", Vec[str](), Vec[str](), Vec[Record]())
+                return 20 + run(plan, empty)
+            }
+            match Envelope.from_json(plan.previous) {
+                Ok(prior) => { return 20 + run(plan, prior.snapshot) }
+                Err(why) => { write(2, "invalid QA snapshot " + why) return 3 }
+            }
+        }
+        Err(message) => { write(2, message) return 3 }
+    }
+}

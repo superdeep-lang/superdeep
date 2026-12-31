@@ -1,0 +1,87 @@
+// A successful search provides a witness in the original sorted array.
+verified fn binary_search(xs: [int], key: int) -> int
+requires(sorted(xs))
+ensures(result == -1 or (0 <= result and result < len(xs) and xs[result] == key))
+ensures(result != -1 or (forall k in 0..len(xs) => xs[k] != key)) {
+    var lo = 0
+    var hi = len(xs)
+    while lo < hi {
+        invariant(0 <= lo and lo <= hi and hi <= len(xs))
+        invariant(sorted(xs))
+        invariant(forall k in 0..lo => xs[k] < key)
+        invariant(forall k in hi..len(xs) => xs[k] > key)
+        let mid = lo + (hi - lo) / 2
+        if xs[mid] < key { lo = mid + 1 continue }
+        if xs[mid] > key { hi = mid continue }
+        return mid
+    }
+    return -1
+}
+
+// Inserting at position i first duplicates the left neighbor. Until we
+// fill the hole at j, the entire extended prefix stays ordered.
+verified fn insert(inout xs: [int], i: int)
+requires(0 < i and i < len(xs))
+requires(sorted(xs, i))
+ensures(sorted(xs, i + 1)) {
+    let key = xs[i]
+    if xs[i - 1] <= key { return }
+    xs[i] = xs[i - 1]
+    var j = i - 1
+    while j > 0 {
+        invariant(0 <= j and j < i and i < len(xs))
+        invariant(sorted(xs, i + 1))
+        invariant(key <= xs[j + 1])
+        if xs[j - 1] <= key {
+            xs[j] = key
+            return
+        }
+        xs[j] = xs[j - 1]
+        j -= 1
+    }
+    xs[j] = key
+}
+
+verified fn insertion_sort(inout xs: [int])
+ensures(sorted(xs))
+ensures(len(xs) == old(len(xs))) {
+    if len(xs) < 1 { return }
+    var i = 1
+    while i < len(xs) {
+        invariant(0 < i and i <= len(xs))
+        invariant(sorted(xs, i))
+        insert(inout xs, i)
+        i += 1
+    }
+}
+
+verified fn initialize(inout xs: [int])
+ensures(forall k in 0..len(xs) => xs[k] == k) {
+    var i = 0
+    while i < len(xs) {
+        invariant(0 <= i and i <= len(xs))
+        invariant(forall k in 0..i => xs[k] == k)
+        xs[i] = i
+        i += 1
+    }
+}
+
+total fn increment(x: Option[int]) -> Option[int] {
+    let value = x?
+    return Option.Some(value + 1)
+}
+
+total fn relay(x: Result[int, str]) -> Result[int, str] {
+    let value = x?
+    return Result.Ok(value)
+}
+
+verified fn main() {
+    var xs = [7, 2, 4, 1, 2]
+    insertion_sort(inout xs)
+    assert(sorted(xs))
+    println(binary_search(xs, 4), binary_search(xs, 6))
+    initialize(inout xs)
+    assert(exists i in 0..len(xs) => xs[i] == 0)
+    println(xs[4])
+}

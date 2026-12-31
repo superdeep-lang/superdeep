@@ -1,0 +1,43 @@
+import std.mcpkit
+import std.ollama
+import std.time
+import std.toolkit
+
+fn main() {
+    let wrong = "{\"done\":true,\"done_reason\":\"length\",\"message\":{\"role\":\"assistant\",\"content\":\"ok\"}}"
+    assert(is_Err(ollama.action(wrong, 1)))
+    let duplicate = "{\"done\":true,\"done_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"tool_calls\":[{},{}]}}"
+    assert(is_Err(ollama.action(duplicate, 2)))
+    let valid = "{\"done\":true,\"done_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"name\":\"read\",\"arguments\":{}}}]}}"
+    let act = as_Ok(ollama.action(valid, 3))
+    assert(toolkit.string(act, "tool") == "read")
+    assert(toolkit.string(act, "id") == "3")
+    if arg_count() == 1 {
+        let url = arg(0) + "/mcp"
+        let first = mcpkit.start_task(url, 1, "quota", "{\"requested\":85}", "", 3000)
+        assert(first.delivery == mcpkit.Delivery.Task)
+        let key = toolkit.string(first.data, "taskId")
+        var ok = false
+        for i in 0..80 {
+            let reply = mcpkit.get_task(url, i + 2, key, "", 3000)
+            assert(reply.delivery == mcpkit.Delivery.Complete)
+            if toolkit.string(reply.data, "status") == "completed" {
+                let body = toolkit.get(toolkit.get(reply.data, "result"), "structuredContent")
+                ok = toolkit.get(body, "value") == "85"
+                break
+            }
+            time.sleep_ms(50)
+        }
+        assert(ok)
+        let page = mcpkit.poll_events(url, 82, "task.changed", "", "", 3000)
+        assert(page.delivery == mcpkit.Delivery.Complete and toolkit.string(page.data, "cursor") != "")
+        let waiting = mcpkit.start_task(url, 83, "quota", "{}", "", 3000)
+        let cancelled = mcpkit.cancel_task(url, 84, toolkit.string(waiting.data, "taskId"), "", 3000)
+        assert(cancelled.delivery == mcpkit.Delivery.Complete)
+        let form = mcpkit.start_task(url, 85, "quota", "{}", "", 3000)
+        let answer = "{\"fields\":{\"action\":\"accept\",\"content\":{\"requested\":28}}}"
+        let updated = mcpkit.update_task(url, 86, toolkit.string(form.data, "taskId"), answer, "", 3000)
+        assert(updated.delivery == mcpkit.Delivery.Complete)
+    }
+    println("Step 92 native clients passed")
+}

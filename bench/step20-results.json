@@ -1,0 +1,3605 @@
+{
+  "schema": 1,
+  "seed": 200703,
+  "draws": 4000,
+  "versions": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "arch": "x86_64",
+    "compiler": "sdeep 2.7.0",
+    "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "go": "go version go1.27.5 linux/amd64",
+    "python": "3.12.14",
+    "node": "v22.24.0",
+    "bun": "1.5.0",
+    "zlib": "1.3.2",
+    "blood": "blood 0.0.25 (store vintage #e480e909)",
+    "rust_control": "native",
+    "rust_targets": [
+      "x86_64-unknown-linux-gnu"
+    ]
+  },
+  "sources": {
+    "Cargo.lock": "3f9f386e6fba9174f02405c0bbc954a8c447d9032a60cef10b523d60112df8fa",
+    "Cargo.toml": "c6ebe5a6fff890b26abee854089ac005e98ae142674aadad7d4ca9afa9d2968a",
+    "bench/step20/blood/main.blood": "9da3b76562ee2363f57dc6b6794fa43c50e47bb54e72db2a58abc936e48f2536",
+    "bench/step20/blood/package.blood": "12493581cc97e53c892b8eb5294d1d2b90148026f9121b0d0c7a7f4ff1ebb55f",
+    "bench/step20/control.c": "7c6f02f435c7c6ebf692a7d89f666b7f69e2c14a0792ea4b061873e8ae03bc4d",
+    "bench/step20/control.go": "56a98621359f123bb75f062c80782f0b7ff2e5b72da8de6666479e82b6b391b8",
+    "bench/step20/control.rs": "58b79bf9aab96cd90144be8ad5272deed0ae2c5dcda0071b8a5cbb34878b03b4",
+    "bench/step20/run.mjs": "a9b8cdbf98e8fe78f5dc36e3099962aea23106f8eac40771639e21679252b299",
+    "bench/step20.py": "a859a917e35d572b398754305690b3596bb165e1c9f9f990763ed89d376d7ef2",
+    "build.rs": "5a1d6785a2d3eb4b3766aa419b64d5c72a7bcc81c2006ff58683b319fe29a79a",
+    "examples/pycli/tool.py": "26d01e657e30359e7473571e400672a1d1b71f528199e8b751ad3e0b301e0914",
+    "examples/pycli/tool.sd": "aac33a7f6f0495ad542c108c991280895a447d4033f55510eae0f9889f2f75e0",
+    "examples/wasm_demo/compute.sd": "5cd2cfd9e7b2dcf73cf1167a04d2e4fd060fe4741a714f7af7bffd495a32abe4",
+    "examples/wasm_demo/sim.sd": "93236f477cfc23051bbb7d0f134be4c634e6b5236021b5c0f1c3fdf5822e509b",
+    "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+    "src/abi.rs": "6ba959f9bff5f8391970a53c447da8aa5a71a27c4807c70b8db2f32ab7d5da65",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds/collections.rs": "ac5af72cb021a843b49ec32e56077ca3bedd92e0e60d36e012d5c0b706ee00d2",
+    "src/bounds/contracts.rs": "c7fd8e740d35520c42edcbb6b09f5929ccc571298e33a0feda91b517b23c0c07",
+    "src/bounds/session.rs": "4f1c43a984854696c15272e71801c2bd4732e98153021d0647aec6aa5baa9f6d",
+    "src/bounds/witness.rs": "c33b86d91663f2419bc3d23609fda32535246ce71a7b5e09daebc84dd66e98a2",
+    "src/bounds.rs": "b75ddfd0f86d0f8801dc4c1f6867265d997149c881ce3ee2208b4c146e1abc62",
+    "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+    "src/cache.rs": "ce412dd10e3642477a872daf180c05f1a21c6e27d47c5bbaebe101c5c698cf21",
+    "src/certificate.rs": "fa487e19ee47e8bd80091ecfb0649d259eac595d7608ef3b8bc702f33034f098",
+    "src/check.rs": "f452f52f7e7e7e9fa8b00f1e155294a7cb51c3428cdc13bb6cc812723f750647",
+    "src/codegen/coroutine.rs": "4e9f734a76aaf5447dee32d5242ba5d82e22e58606e6e4a663ed77648c271737",
+    "src/codegen/crc32.rs": "36b1abdb11c01a347531483f7351619d30ee03b263ee26c077c9035d1279e0b1",
+    "src/codegen/crc_arm.ll": "d7525a215de00da621836c87ed66f45d8a2bb44faf3e62686e2e93cd3dca92ca",
+    "src/codegen/crc_x86.ll": "26913063c1ee5433652788eb98aea6791e812a5d2a92446e896c37b4238e1179",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+    "src/codegen/target.rs": "4b5d7d8d187db0682d0923488d6e1aca39d2d014887ffbbbe08f91bbec8c691e",
+    "src/codegen/values.rs": "b877a2a5fd11a8adafa98cf62d7da39b4a50580d59892bec63f19380c248a8d8",
+    "src/codegen/vector.rs": "c9724ac1fea99d37950f6c1ddc6d9e126873a144518a4c74e810f2e0cda0e5ac",
+    "src/codegen.rs": "35762486a6864655cc59f90194a43c1a98df826c16bd8c64d2d5e4a5885b4e4f",
+    "src/contracts.rs": "69a5451222491f876eaecc53f984989a36ec1ee62b81f5b13d8c27109cb86142",
+    "src/ctypes.py.in": "fac74afbf1721a830410e0d3878e938688c6b09c6844e49dc11fe408fb072231",
+    "src/digest.rs": "0476f06f8957e59b5270eb57313d4c3b1f77ba101e6f63bc7bb98b2b80fab3fa",
+    "src/fast.rs": "906af99376f4f03eabd45d39edcddc9144b1ef7898e23c44dea8df57e4ff98a8",
+    "src/lib.rs": "06fef51dd6667d2bb1370dce5f2a6e8a8f0624daa9040731a5d3b3d2f50681dc",
+    "src/lsp/index.rs": "710fac9f3756e0b2e0d6554aa65be084d3ff6c69ebc5e0c13e6a432badaeaf12",
+    "src/lsp/json.rs": "b6247e6bd77db0800207faa40477f53bb65206ea219ae3f9d9ca8f3937bdc405",
+    "src/lsp.rs": "b29a048d6286481b43dca112b3b8d3dabc526e8540c8c9bf832e13441b2ff1ce",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules/functional.rs": "5e652d43e96e9a0a24bfcada664e49821c60f74083e08a78aca862192bde72d5",
+    "src/modules/infer.rs": "c58ead530c70096cdfaec3fce19fbdacc83b3dec6c6c5a508bf67691f698b491",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules/scoped.rs": "ca1ee6fce1c721f6241ece43f28f8ffa9cdf70131edb0dd646713cd27052055d",
+    "src/modules/traits.rs": "585ac57705b0ca17432fdd856f194af0e98d78cbb8c615880960fb1095163041",
+    "src/modules.rs": "09f7b572e33b22b63c398d32fcba8346887101a5491f480ea80fbf77900d9e6f",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/package.rs": "bd974356a90d9a2c3cd4b113859d1bc8a3fa803c00564de9e70e5b5b43e4cf75",
+    "src/pipeline.rs": "2846bc896e7e0ec96b8413f4d8ca2d0d09d117aa13a53c3175e2c785fc93385a",
+    "src/portable.ll": "f3ff9e24b458fc7bdb9eae8a106a72c5e662cae8370128c9b1ce72168b68ce19",
+    "src/process.c": "c261b57af5a72e7276d507500d3beb69c287b0ee353c53c478bba9c4ba7f8949",
+    "src/project.rs": "2674ead0922f18b7795544ef5561f2a287c2ca28ff4ce7ad3c5b101035a3b1b8",
+    "src/reactor.c": "41057368c393301da90f855893dfbf42d66aaa3ed0021d01c2bbdba64e7b6904",
+    "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+    "src/report.rs": "177e916bc1f64ef630dd52b253c09a15075fbc1c695b9d38657cc46365060909",
+    "src/runtime.ll": "348aede10bb245eca9393671586d8b652037fc3404fc295022a199ad4af3e863",
+    "src/runtime_wasm.ll": "026d97ba61151fa3bf43a348ab281f4199b0339dd316b23ab039b92c20faadca",
+    "src/sdir/effects.rs": "37c9530bcf86e11a1ef59121d05b3c9bc8b2833e2279519108c85e99e3a3603b",
+    "src/sdir/template.rs": "7cbf91e2b52c30008a4bd78553a6e4b97d4316a14b6cf3d6a743635a49a80623",
+    "src/sdir.rs": "10dfc070de1798baec8c68e5d5d5195cf8ed21ad25059e328411deef5cb9abbe",
+    "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+    "src/syntax/format.rs": "4a98369643f933e6473446b21f753d9d18c1c8c5a04bfdcf4f37f951d4a603b7",
+    "src/syntax.rs": "67556a4dd7fdaeb43b4841039bc8d1faecbd7acdb79b9e9255c4c75ba7b019d6",
+    "src/test_runner.rs": "b7fbaa6f8145c422f8a28d5edfb5028a4413f69478e951e10d13755733c09cf0",
+    "src/wasm.mjs.in": "78bec1da7dfa55e8fae1e981c341ed581de6fa6e4d8745345213b7e4a250a362",
+    "src/wasm.rs": "f1dee5091e9ee409c4d5e0a27aaac7347abd324cf8821255879f84ab8829602a",
+    "std/cli.sd": "dc007a0e95c5a85e88b4711cbd6e0e51197d2125f26b065915d9e2a8f71d3e83",
+    "std/core.sd": "2acf71f0072143c25dcbb469a0239954bbd8ad86906e4750b193b7b464c0060a",
+    "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+    "std/flate.sd": "603262d011ea16af1583b339b6639653dc87a3150b27acb029ffdefbf914190d",
+    "std/fs.sd": "4f4fdae03843628276323aee8077a3f64228b3d3050ebfe8ecab0a3117e2d85c",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "12b15d1b0d8ee97fd3e6feeab7a346e15b986ddfe00084d6436db05fd4064681",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "std/net.sd": "0d1aafbb08c29ce3367c5977106ec3a6c9b4cd7227f69b289bb4269f2303f16d",
+    "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+    "std/process.sd": "2d353d80c3503ac346388634058029d1ad19a44cbc42ec342d3277d8b04ccb4e",
+    "std/prop.sd": "41b00117fb15531f6ad1d21d4ff429442a65f9727660f5a6f0e65f1675860fd3",
+    "std/regex.sd": "bd165a9ea36add55dee2afa660fdc8f7f919d7b30451845d77257c18ae6cfa96",
+    "std/time.sd": "af8e18f79bbc08188d3dbdf8f168275ebbec6f3209fb4ac23daeb65e0cb58d8f"
+  },
+  "inputs": {
+    "jobs.json": "af057668002b806a8b5728267a6c81dcd069fca91a1c6cb2435fa2fc7170e345",
+    "size.json": "6eb7ba6b5a5befdf7d58ad0b3c753154128315a410d3bfade0429f97c7ae68ce",
+    "raw": "7d53479b62603a419e48b610981f5caaf4465cf0c26c93ceef20c53f8f6b30c0"
+  },
+  "rounds": [
+    {
+      "order": [
+        "particles/Blood-bun",
+        "particles/Rust",
+        "particles/JS-bun",
+        "compute/Superdeep-bun",
+        "compute/Superdeep-node",
+        "particles/Blood-node",
+        "compute/Blood-bun",
+        "compute/Blood-node",
+        "particles/C",
+        "particles/Superdeep-node",
+        "compute/C",
+        "compute/JS-node",
+        "particles/Superdeep-bun",
+        "particles/JS-node",
+        "particles/Go",
+        "compute/JS-bun",
+        "cli/Python",
+        "compute/Go",
+        "cli/Superdeep",
+        "compute/Rust"
+      ],
+      "samples": {
+        "particles/Blood-bun": {
+          "ns": 1910826,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 697156,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3258087,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2456454,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2759769,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1764827,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1141191,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1011977,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 685798,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1712328,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1309824,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4516044,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1984126,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5498277,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3870906,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2898608,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 36682265,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Go": {
+          "ns": 2704006,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 5737555,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Rust": {
+          "ns": 1514011,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "cli/Python",
+        "particles/Rust",
+        "particles/Superdeep-node",
+        "particles/JS-node",
+        "compute/Blood-bun",
+        "compute/Superdeep-node",
+        "compute/JS-bun",
+        "cli/Superdeep",
+        "compute/Go",
+        "particles/Go",
+        "compute/Superdeep-bun",
+        "compute/JS-node",
+        "compute/Rust",
+        "compute/C",
+        "particles/C",
+        "particles/Blood-node",
+        "particles/JS-bun",
+        "compute/Blood-node",
+        "particles/Superdeep-bun",
+        "particles/Blood-bun"
+      ],
+      "samples": {
+        "cli/Python": {
+          "ns": 35577613,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Rust": {
+          "ns": 690125,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1781001,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5338347,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1129845,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2628693,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 3223855,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 6263284,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Go": {
+          "ns": 2070285,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4694962,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 1716134,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3900430,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1292648,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1373630,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 673720,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 2712909,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3191778,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1011046,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1664416,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 3787251,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/JS-node",
+        "compute/Rust",
+        "cli/Python",
+        "compute/C",
+        "particles/Rust",
+        "particles/Superdeep-node",
+        "compute/Blood-node",
+        "particles/Superdeep-bun",
+        "compute/Go",
+        "particles/JS-node",
+        "compute/Superdeep-node",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "particles/Blood-bun",
+        "particles/Go",
+        "particles/C",
+        "particles/Blood-node",
+        "cli/Superdeep",
+        "compute/Blood-bun",
+        "compute/Superdeep-bun"
+      ],
+      "samples": {
+        "compute/JS-node": {
+          "ns": 5117807,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1298037,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 49309099,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/C": {
+          "ns": 1335774,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 704026,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1793119,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1060290,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1650636,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2224747,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5412108,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 1782043,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3267471,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 3199459,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1769434,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 4830395,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 774882,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1843835,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6047130,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Blood-bun": {
+          "ns": 1857566,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 4121712,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/JS-bun",
+        "particles/JS-bun",
+        "compute/C",
+        "particles/Rust",
+        "compute/Superdeep-bun",
+        "compute/Go",
+        "compute/Rust",
+        "cli/Superdeep",
+        "compute/Blood-bun",
+        "particles/JS-node",
+        "particles/Go",
+        "particles/Superdeep-bun",
+        "compute/JS-node",
+        "compute/Superdeep-node",
+        "cli/Python",
+        "compute/Blood-node",
+        "particles/Superdeep-node",
+        "particles/Blood-node",
+        "particles/Blood-bun",
+        "particles/C"
+      ],
+      "samples": {
+        "compute/JS-bun": {
+          "ns": 2925959,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3190155,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1316975,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 766740,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2454331,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2123555,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1337396,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 7349724,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Blood-bun": {
+          "ns": 1214862,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 6804816,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3852429,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1654722,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 3843214,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2454922,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35693387,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Blood-node": {
+          "ns": 1034231,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1831638,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1838477,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 3330804,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 685578,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/JS-bun",
+        "particles/JS-bun",
+        "particles/Go",
+        "particles/C",
+        "particles/Superdeep-bun",
+        "cli/Superdeep",
+        "particles/JS-node",
+        "compute/Go",
+        "cli/Python",
+        "particles/Blood-bun",
+        "compute/Superdeep-node",
+        "compute/Blood-node",
+        "compute/C",
+        "compute/Rust",
+        "particles/Rust",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "compute/JS-node",
+        "particles/Blood-node",
+        "compute/Superdeep-bun"
+      ],
+      "samples": {
+        "compute/JS-bun": {
+          "ns": 3041720,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3507990,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3856292,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 674852,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1650215,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5914768,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-node": {
+          "ns": 5392806,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2094350,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35030354,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Blood-bun": {
+          "ns": 1739979,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 1767650,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1138977,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1286669,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1282954,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 747101,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1743474,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1019849,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3715821,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 2031656,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 3598896,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/C",
+        "particles/Blood-node",
+        "particles/Rust",
+        "particles/C",
+        "cli/Superdeep",
+        "particles/JS-node",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "compute/Go",
+        "compute/Rust",
+        "cli/Python",
+        "particles/Go",
+        "particles/Blood-bun",
+        "compute/Blood-node",
+        "compute/JS-bun",
+        "particles/Superdeep-bun",
+        "compute/Superdeep-node",
+        "particles/JS-bun",
+        "compute/Superdeep-bun",
+        "compute/JS-node"
+      ],
+      "samples": {
+        "compute/C": {
+          "ns": 1284406,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1807791,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 675603,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 677445,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6061328,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-node": {
+          "ns": 5318735,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1745868,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1025598,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2085898,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1305838,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 34967018,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Go": {
+          "ns": 4102241,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1938766,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1385307,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 3131225,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 2074300,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2458957,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3157685,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2415272,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4062381,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/JS-node",
+        "particles/Blood-node",
+        "particles/C",
+        "compute/C",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "cli/Superdeep",
+        "particles/Rust",
+        "particles/Blood-bun",
+        "particles/JS-bun",
+        "particles/Go",
+        "compute/Superdeep-node",
+        "compute/Superdeep-bun",
+        "compute/Go",
+        "cli/Python",
+        "particles/Superdeep-bun",
+        "compute/Blood-node",
+        "compute/Rust",
+        "compute/JS-bun",
+        "compute/JS-node"
+      ],
+      "samples": {
+        "particles/JS-node": {
+          "ns": 5355600,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1880690,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 868352,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1290024,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1739268,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1131837,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 5591088,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Rust": {
+          "ns": 700981,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 2009092,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3161630,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 4089332,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2509924,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2742202,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2143895,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 36148034,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1657285,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1134961,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1298827,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2989593,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3851795,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Blood-bun",
+        "compute/Blood-bun",
+        "compute/JS-node",
+        "particles/Superdeep-node",
+        "particles/Superdeep-bun",
+        "particles/C",
+        "compute/C",
+        "particles/JS-node",
+        "particles/Rust",
+        "compute/Superdeep-bun",
+        "particles/Go",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "compute/Go",
+        "compute/Blood-node",
+        "cli/Python",
+        "cli/Superdeep",
+        "compute/Superdeep-node",
+        "particles/Blood-node",
+        "compute/Rust"
+      ],
+      "samples": {
+        "particles/Blood-bun": {
+          "ns": 1813670,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1037456,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3774229,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1724085,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1656073,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 662493,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1305928,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5361609,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 681813,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2565838,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4104955,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3315391,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2899969,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2085296,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1029574,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 64895693,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "cli/Superdeep": {
+          "ns": 6727948,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2446448,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1820931,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1278337,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/JS-bun",
+        "compute/Superdeep-node",
+        "compute/Go",
+        "compute/Superdeep-bun",
+        "compute/C",
+        "particles/Blood-bun",
+        "cli/Superdeep",
+        "particles/JS-bun",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "particles/Go",
+        "cli/Python",
+        "compute/Blood-node",
+        "particles/Rust",
+        "particles/Superdeep-bun",
+        "particles/C",
+        "particles/Blood-node",
+        "particles/JS-node",
+        "compute/Rust",
+        "compute/JS-node"
+      ],
+      "samples": {
+        "compute/JS-bun": {
+          "ns": 3027439,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 3111996,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2082893,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 3297605,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1300220,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1778286,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6035049,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-bun": {
+          "ns": 3150785,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1783584,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1147651,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4753227,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Python": {
+          "ns": 37169401,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Blood-node": {
+          "ns": 1013560,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 697225,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1667180,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 666689,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1831757,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 7741608,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1366018,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3797444,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/C",
+        "particles/Blood-node",
+        "particles/Blood-bun",
+        "cli/Superdeep",
+        "particles/Superdeep-bun",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "compute/Blood-node",
+        "cli/Python",
+        "compute/Superdeep-bun",
+        "particles/Go",
+        "compute/Rust",
+        "particles/Superdeep-node",
+        "compute/Go",
+        "particles/C",
+        "particles/JS-node",
+        "compute/JS-node",
+        "particles/Rust",
+        "compute/Superdeep-node",
+        "compute/Blood-bun"
+      ],
+      "samples": {
+        "compute/C": {
+          "ns": 1295623,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1951296,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1738336,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5624784,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1717515,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3164014,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2897354,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1110415,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35464024,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2443083,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4089274,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1318047,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1763745,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2135323,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 660811,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5510856,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4063695,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 690726,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2478508,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1021813,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Superdeep-bun",
+        "compute/Blood-node",
+        "particles/Blood-bun",
+        "cli/Superdeep",
+        "particles/JS-node",
+        "compute/Go",
+        "particles/Superdeep-node",
+        "compute/Rust",
+        "particles/JS-bun",
+        "compute/Superdeep-node",
+        "particles/C",
+        "particles/Go",
+        "compute/Blood-bun",
+        "particles/Blood-node",
+        "particles/Superdeep-bun",
+        "compute/JS-node",
+        "compute/JS-bun",
+        "cli/Python",
+        "particles/Rust",
+        "compute/C"
+      ],
+      "samples": {
+        "compute/Superdeep-bun": {
+          "ns": 1658117,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1085148,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1737936,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5673709,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-node": {
+          "ns": 5515653,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 3796194,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1729274,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1312268,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3364226,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2457846,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 694642,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3817575,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1292809,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1908933,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1849584,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 3708893,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2980300,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 36270941,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Rust": {
+          "ns": 674561,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1322454,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "cli/Superdeep",
+        "compute/Superdeep-bun",
+        "particles/Blood-bun",
+        "compute/C",
+        "particles/JS-bun",
+        "compute/Blood-bun",
+        "compute/Superdeep-node",
+        "compute/JS-bun",
+        "particles/Rust",
+        "compute/Go",
+        "compute/Rust",
+        "cli/Python",
+        "particles/Superdeep-node",
+        "compute/JS-node",
+        "particles/Go",
+        "particles/Superdeep-bun",
+        "particles/JS-node",
+        "compute/Blood-node",
+        "particles/Blood-node",
+        "particles/C"
+      ],
+      "samples": {
+        "cli/Superdeep": {
+          "ns": 5385958,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2446439,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1745919,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1314752,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3232388,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1063976,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2467832,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2909384,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 674522,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 4030024,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1394050,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 43370450,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1752699,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 6697165,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4690806,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1692910,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5671457,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1029103,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1885508,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 675213,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Go",
+        "compute/JS-bun",
+        "cli/Python",
+        "particles/C",
+        "cli/Superdeep",
+        "compute/Superdeep-node",
+        "particles/Superdeep-bun",
+        "compute/JS-node",
+        "particles/Superdeep-node",
+        "compute/Rust",
+        "particles/JS-node",
+        "compute/C",
+        "compute/Blood-node",
+        "particles/Blood-node",
+        "particles/Rust",
+        "compute/Blood-bun",
+        "compute/Superdeep-bun",
+        "particles/Blood-bun",
+        "compute/Go",
+        "particles/JS-bun"
+      ],
+      "samples": {
+        "particles/Go": {
+          "ns": 4069384,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2935553,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35813035,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/C": {
+          "ns": 693110,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5315813,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2533510,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1672629,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4320921,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1944216,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1299379,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5739349,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1294802,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1037987,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 2736264,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 688132,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1062904,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2439779,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1770405,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2098418,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3164107,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Go",
+        "particles/Rust",
+        "particles/Go",
+        "cli/Superdeep",
+        "compute/Rust",
+        "cli/Python",
+        "particles/Superdeep-bun",
+        "compute/JS-bun",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "particles/Blood-node",
+        "compute/JS-node",
+        "particles/JS-bun",
+        "particles/JS-node",
+        "compute/Superdeep-node",
+        "particles/Blood-bun",
+        "particles/C",
+        "compute/Superdeep-bun",
+        "compute/C",
+        "compute/Blood-node"
+      ],
+      "samples": {
+        "compute/Go": {
+          "ns": 2138827,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 695934,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3866945,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6126899,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Rust": {
+          "ns": 1388923,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 37619834,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1700070,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 3149404,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1810034,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1052559,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1758828,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4120160,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3276464,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5338507,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2523776,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1801432,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 680731,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2471927,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1363305,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1019789,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Go",
+        "particles/Rust",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "particles/Go",
+        "compute/Superdeep-bun",
+        "cli/Python",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "particles/Superdeep-bun",
+        "particles/JS-node",
+        "compute/JS-node",
+        "particles/Blood-node",
+        "compute/Superdeep-node",
+        "compute/Blood-node",
+        "particles/Blood-bun",
+        "compute/C",
+        "cli/Superdeep",
+        "compute/Rust",
+        "particles/C"
+      ],
+      "samples": {
+        "compute/Go": {
+          "ns": 2121843,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 689374,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1727802,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 980340,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 3825588,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2422443,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 37364832,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-bun": {
+          "ns": 3178257,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2922674,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1659148,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5530364,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4450555,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1949034,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2480912,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1111387,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1883185,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1407201,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 6450835,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Rust": {
+          "ns": 1408152,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 661462,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "cli/Superdeep",
+        "compute/Superdeep-node",
+        "particles/Superdeep-node",
+        "particles/C",
+        "particles/Rust",
+        "compute/Superdeep-bun",
+        "particles/JS-bun",
+        "compute/Blood-bun",
+        "particles/Go",
+        "particles/Blood-node",
+        "particles/Superdeep-bun",
+        "compute/JS-node",
+        "compute/Rust",
+        "particles/JS-node",
+        "compute/JS-bun",
+        "compute/C",
+        "cli/Python",
+        "particles/Blood-bun",
+        "compute/Go",
+        "compute/Blood-node"
+      ],
+      "samples": {
+        "cli/Superdeep": {
+          "ns": 5330646,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 1837035,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1824957,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 677907,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 690736,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2795353,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3194791,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1165107,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4094836,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1876885,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1686620,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 3883014,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1284046,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5473050,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 3145178,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1318107,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35041578,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Blood-bun": {
+          "ns": 1786589,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2181082,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1047932,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Blood-node",
+        "particles/JS-bun",
+        "compute/Superdeep-node",
+        "compute/Go",
+        "particles/Go",
+        "particles/JS-node",
+        "compute/Blood-bun",
+        "cli/Python",
+        "compute/Superdeep-bun",
+        "compute/Rust",
+        "particles/Blood-node",
+        "particles/Blood-bun",
+        "cli/Superdeep",
+        "particles/Rust",
+        "compute/JS-node",
+        "compute/JS-bun",
+        "compute/C",
+        "particles/Superdeep-bun",
+        "particles/C",
+        "particles/Superdeep-node"
+      ],
+      "samples": {
+        "compute/Blood-node": {
+          "ns": 1066300,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3488522,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2529284,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2222884,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4869634,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5320390,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1115053,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35507467,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2409274,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1378718,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1850826,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 4583885,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6019178,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Rust": {
+          "ns": 704336,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4099279,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2901831,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1279188,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1658547,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 688763,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1992468,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Superdeep-bun",
+        "compute/C",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "particles/Rust",
+        "compute/Blood-node",
+        "compute/JS-node",
+        "compute/Blood-bun",
+        "compute/Rust",
+        "particles/Go",
+        "particles/JS-node",
+        "particles/Blood-node",
+        "particles/Superdeep-node",
+        "particles/C",
+        "cli/Superdeep",
+        "particles/Blood-bun",
+        "particles/Superdeep-bun",
+        "compute/Go",
+        "compute/Superdeep-node",
+        "cli/Python"
+      ],
+      "samples": {
+        "compute/Superdeep-bun": {
+          "ns": 2432197,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1295883,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3261891,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 3034651,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 693400,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1336694,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4190474,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1149905,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1278908,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 3822401,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5356261,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1870686,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1743093,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 672819,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5980858,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Blood-bun": {
+          "ns": 1760089,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1656263,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2177896,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2498456,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 39797285,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/JS-node",
+        "particles/Superdeep-node",
+        "particles/Go",
+        "compute/Blood-node",
+        "particles/Blood-node",
+        "compute/Go",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "particles/Blood-bun",
+        "particles/Rust",
+        "compute/C",
+        "compute/Rust",
+        "compute/Blood-bun",
+        "particles/C",
+        "cli/Superdeep",
+        "particles/Superdeep-bun",
+        "cli/Python",
+        "particles/JS-node",
+        "compute/Superdeep-bun",
+        "compute/Superdeep-node"
+      ],
+      "samples": {
+        "compute/JS-node": {
+          "ns": 4398506,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 3711685,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3749743,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1016124,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1746879,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2079188,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3167790,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2900639,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 2201421,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 690575,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1489824,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1913820,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1021802,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 698918,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6242110,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1678036,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Python": {
+          "ns": 35523788,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-node": {
+          "ns": 5350353,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2647400,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2576112,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Superdeep-node",
+        "particles/Superdeep-bun",
+        "particles/C",
+        "compute/Superdeep-bun",
+        "compute/JS-node",
+        "particles/Blood-node",
+        "particles/Go",
+        "compute/Rust",
+        "compute/Blood-node",
+        "particles/JS-bun",
+        "compute/JS-bun",
+        "cli/Python",
+        "particles/Blood-bun",
+        "particles/Rust",
+        "compute/Superdeep-node",
+        "cli/Superdeep",
+        "particles/JS-node",
+        "compute/C",
+        "compute/Go",
+        "compute/Blood-bun"
+      ],
+      "samples": {
+        "particles/Superdeep-node": {
+          "ns": 1687020,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1647811,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 674592,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2519589,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3809242,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 2086469,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3788741,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1283515,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1065908,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3193619,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2919648,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 36324778,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Blood-bun": {
+          "ns": 1733249,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 712398,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2474039,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 6030393,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-node": {
+          "ns": 5365696,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1278978,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2269213,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1017366,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Rust",
+        "compute/JS-node",
+        "cli/Python",
+        "particles/Superdeep-node",
+        "compute/Go",
+        "particles/Blood-node",
+        "particles/Superdeep-bun",
+        "compute/Superdeep-node",
+        "compute/JS-bun",
+        "particles/Blood-bun",
+        "compute/Blood-bun",
+        "particles/C",
+        "compute/Superdeep-bun",
+        "particles/JS-node",
+        "particles/Rust",
+        "compute/C",
+        "particles/Go",
+        "cli/Superdeep",
+        "particles/JS-bun",
+        "compute/Blood-node"
+      ],
+      "samples": {
+        "compute/Rust": {
+          "ns": 1273289,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4187078,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 34788836,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1888152,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2075963,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1873379,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1646979,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 1775873,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2885557,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 2079348,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1012538,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 673710,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2496774,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5490923,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 700180,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1314561,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 3774099,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5436483,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-bun": {
+          "ns": 3171356,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1005297,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Superdeep-bun",
+        "compute/JS-bun",
+        "cli/Superdeep",
+        "compute/Superdeep-node",
+        "particles/JS-bun",
+        "particles/Superdeep-node",
+        "particles/Superdeep-bun",
+        "particles/C",
+        "compute/Blood-node",
+        "compute/Blood-bun",
+        "cli/Python",
+        "compute/Go",
+        "compute/C",
+        "particles/Blood-bun",
+        "particles/Rust",
+        "particles/JS-node",
+        "particles/Blood-node",
+        "compute/JS-node",
+        "particles/Go",
+        "compute/Rust"
+      ],
+      "samples": {
+        "compute/Superdeep-bun": {
+          "ns": 2429693,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2932317,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 6310222,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 3563443,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3138176,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1769843,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1683575,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 674081,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1333520,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1047881,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 57183867,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Go": {
+          "ns": 2267019,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1405227,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-bun": {
+          "ns": 1777295,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 740010,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5323533,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1857885,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4564695,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4575351,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1410064,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/JS-bun",
+        "cli/Python",
+        "compute/Superdeep-node",
+        "compute/Blood-bun",
+        "compute/JS-node",
+        "particles/Go",
+        "particles/C",
+        "compute/Blood-node",
+        "particles/Blood-node",
+        "particles/Blood-bun",
+        "compute/Superdeep-bun",
+        "particles/Superdeep-bun",
+        "particles/Superdeep-node",
+        "compute/Rust",
+        "compute/C",
+        "cli/Superdeep",
+        "compute/JS-bun",
+        "particles/Rust",
+        "particles/JS-node",
+        "compute/Go"
+      ],
+      "samples": {
+        "particles/JS-bun": {
+          "ns": 3145356,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Python": {
+          "ns": 81023003,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 4875140,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 4129762,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4151785,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4453208,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 679599,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1042524,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1868712,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1856403,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 3860549,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1653710,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1797034,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1446228,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1301111,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 5655791,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/JS-bun": {
+          "ns": 2882563,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 694081,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5517513,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2077195,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Rust",
+        "cli/Superdeep",
+        "particles/JS-bun",
+        "particles/Blood-node",
+        "compute/Superdeep-node",
+        "compute/Blood-node",
+        "particles/JS-node",
+        "compute/Rust",
+        "cli/Python",
+        "compute/Superdeep-bun",
+        "compute/C",
+        "compute/JS-node",
+        "particles/Go",
+        "compute/Go",
+        "particles/C",
+        "particles/Blood-bun",
+        "compute/JS-bun",
+        "particles/Superdeep-node",
+        "compute/Blood-bun",
+        "particles/Superdeep-bun"
+      ],
+      "samples": {
+        "particles/Rust": {
+          "ns": 693840,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 6205835,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/JS-bun": {
+          "ns": 3236493,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1856183,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2672657,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1070696,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 7709000,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1495854,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 39492921,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2468162,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1302293,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 3857556,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4522513,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2201582,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 676875,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1752548,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 3030265,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1907901,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1201922,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1707931,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Blood-bun",
+        "compute/Go",
+        "particles/C",
+        "cli/Superdeep",
+        "compute/Superdeep-bun",
+        "particles/JS-bun",
+        "cli/Python",
+        "particles/Rust",
+        "compute/JS-bun",
+        "compute/C",
+        "compute/Superdeep-node",
+        "compute/Blood-node",
+        "particles/Go",
+        "compute/JS-node",
+        "compute/Blood-bun",
+        "particles/JS-node",
+        "compute/Rust",
+        "particles/Superdeep-node",
+        "particles/Superdeep-bun",
+        "particles/Blood-node"
+      ],
+      "samples": {
+        "particles/Blood-bun": {
+          "ns": 1950956,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2077897,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 758808,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5872787,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2620250,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-bun": {
+          "ns": 3285037,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Python": {
+          "ns": 36723392,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Rust": {
+          "ns": 744086,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 3021912,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1319549,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2588753,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1421322,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4609448,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4232017,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1090706,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5313028,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1276946,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1744115,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1699659,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1919849,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/JS-bun",
+        "compute/Blood-bun",
+        "particles/C",
+        "compute/Go",
+        "compute/JS-bun",
+        "compute/Rust",
+        "compute/Superdeep-node",
+        "particles/Superdeep-node",
+        "cli/Superdeep",
+        "particles/Rust",
+        "particles/Blood-bun",
+        "compute/C",
+        "particles/Superdeep-bun",
+        "particles/JS-node",
+        "particles/Blood-node",
+        "particles/Go",
+        "compute/JS-node",
+        "compute/Superdeep-bun",
+        "compute/Blood-node",
+        "cli/Python"
+      ],
+      "samples": {
+        "particles/JS-bun": {
+          "ns": 3157765,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 1051157,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 717176,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2113169,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 3061371,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1295903,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2472608,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1839830,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5897746,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Rust": {
+          "ns": 689414,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1730045,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1309053,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1725027,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5343435,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1890906,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 4550585,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4042632,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2544086,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1303285,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 37071770,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/C",
+        "compute/Go",
+        "cli/Superdeep",
+        "compute/Blood-node",
+        "compute/Superdeep-bun",
+        "particles/Blood-node",
+        "particles/Blood-bun",
+        "particles/C",
+        "particles/Superdeep-node",
+        "compute/Rust",
+        "compute/JS-bun",
+        "particles/Go",
+        "particles/Rust",
+        "particles/JS-bun",
+        "compute/Superdeep-node",
+        "compute/Blood-bun",
+        "particles/JS-node",
+        "particles/Superdeep-bun",
+        "compute/JS-node",
+        "cli/Python"
+      ],
+      "samples": {
+        "compute/C": {
+          "ns": 1295483,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2309884,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 5423163,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Blood-node": {
+          "ns": 1048923,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2441712,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 2607882,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1733870,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 661191,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1733260,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1547661,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 3173990,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 4972848,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 675153,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3160871,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2607491,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1121432,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5317976,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1794632,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 4065578,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 34469638,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute/Blood-bun",
+        "particles/Blood-node",
+        "particles/C",
+        "compute/Rust",
+        "particles/Go",
+        "particles/JS-node",
+        "compute/Go",
+        "compute/Superdeep-node",
+        "particles/Superdeep-node",
+        "particles/JS-bun",
+        "cli/Python",
+        "compute/Superdeep-bun",
+        "cli/Superdeep",
+        "particles/Superdeep-bun",
+        "compute/JS-node",
+        "particles/Rust",
+        "particles/Blood-bun",
+        "compute/C",
+        "compute/JS-bun",
+        "compute/Blood-node"
+      ],
+      "samples": {
+        "compute/Blood-bun": {
+          "ns": 1012178,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 1914481,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 660771,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Rust": {
+          "ns": 1345578,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 3805798,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5329964,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2110825,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 1730916,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1791017,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3225017,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Python": {
+          "ns": 40200723,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2456715,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 6046188,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1646029,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-node": {
+          "ns": 3711927,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 692428,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 3102934,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1734411,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 3094171,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1013370,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Blood-node",
+        "compute/Go",
+        "cli/Superdeep",
+        "particles/C",
+        "particles/Rust",
+        "particles/Superdeep-bun",
+        "cli/Python",
+        "compute/Superdeep-node",
+        "compute/JS-bun",
+        "compute/C",
+        "compute/JS-node",
+        "compute/Blood-bun",
+        "compute/Rust",
+        "particles/Superdeep-node",
+        "particles/JS-node",
+        "particles/Blood-bun",
+        "particles/Go",
+        "particles/JS-bun",
+        "compute/Blood-node",
+        "compute/Superdeep-bun"
+      ],
+      "samples": {
+        "particles/Blood-node": {
+          "ns": 2152038,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2104547,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Superdeep": {
+          "ns": 5925948,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/C": {
+          "ns": 675102,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Rust": {
+          "ns": 694983,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1653721,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Python": {
+          "ns": 35873252,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2666209,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2971887,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1288423,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 6164896,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-bun": {
+          "ns": 1210035,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1275012,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1752498,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-node": {
+          "ns": 5549523,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1755603,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 4140070,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 4188872,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-node": {
+          "ns": 1071937,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2578407,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "cli/Python",
+        "compute/Blood-bun",
+        "particles/Go",
+        "particles/Superdeep-node",
+        "cli/Superdeep",
+        "compute/Superdeep-node",
+        "particles/Rust",
+        "particles/Blood-node",
+        "particles/Superdeep-bun",
+        "compute/JS-bun",
+        "compute/Go",
+        "compute/JS-node",
+        "particles/C",
+        "compute/C",
+        "compute/Blood-node",
+        "compute/Rust",
+        "particles/JS-node",
+        "particles/JS-bun",
+        "particles/Blood-bun",
+        "compute/Superdeep-bun"
+      ],
+      "samples": {
+        "cli/Python": {
+          "ns": 35029908,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Blood-bun": {
+          "ns": 1177916,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Go": {
+          "ns": 3828242,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1801111,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 9535030,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "compute/Superdeep-node": {
+          "ns": 2461472,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Rust": {
+          "ns": 685258,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-node": {
+          "ns": 1929043,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1649875,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/JS-bun": {
+          "ns": 2907250,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Go": {
+          "ns": 2064916,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4009373,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/C": {
+          "ns": 684116,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/C": {
+          "ns": 1326370,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1020751,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1272649,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5332959,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3157706,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Blood-bun": {
+          "ns": 1722493,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 2552327,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles/Rust",
+        "particles/C",
+        "particles/Go",
+        "particles/Superdeep-bun",
+        "compute/Blood-bun",
+        "compute/Rust",
+        "compute/Superdeep-node",
+        "compute/Blood-node",
+        "particles/Blood-node",
+        "cli/Superdeep",
+        "particles/Blood-bun",
+        "compute/Superdeep-bun",
+        "compute/C",
+        "compute/JS-node",
+        "particles/JS-node",
+        "particles/JS-bun",
+        "compute/Go",
+        "compute/JS-bun",
+        "cli/Python",
+        "particles/Superdeep-node"
+      ],
+      "samples": {
+        "particles/Rust": {
+          "ns": 694802,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/C": {
+          "ns": 745568,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Go": {
+          "ns": 3879478,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/Superdeep-bun": {
+          "ns": 1700861,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Blood-bun": {
+          "ns": 998187,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Rust": {
+          "ns": 1309304,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Superdeep-node": {
+          "ns": 1846669,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/Blood-node": {
+          "ns": 1111978,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/Blood-node": {
+          "ns": 2098877,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "cli/Superdeep": {
+          "ns": 5901762,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Blood-bun": {
+          "ns": 1762023,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Superdeep-bun": {
+          "ns": 1997586,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/C": {
+          "ns": 1365759,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-node": {
+          "ns": 4060559,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "particles/JS-node": {
+          "ns": 5509573,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles/JS-bun": {
+          "ns": 3154130,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "compute/Go": {
+          "ns": 2081973,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute/JS-bun": {
+          "ns": 2917285,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "cli/Python": {
+          "ns": 35602103,
+          "output": "3c86bf87b2e71fae43fb3243b22b67ee6d7eba579d211e4acbcf2cd94c61e600"
+        },
+        "particles/Superdeep-node": {
+          "ns": 1875333,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        }
+      }
+    }
+  ],
+  "wasm": {
+    "blood.wasm": {
+      "bytes": 289200,
+      "sha256": "77aafe14c7bf986e81fd6d0ceee7dd0183ede5ced1582ddce7d763e109a1210d"
+    },
+    "compute.wasm": {
+      "bytes": 30253,
+      "sha256": "e399844b01ae6b9537a2831028d14fc4aa5e79f56fe9e77ea8d73f75ff135e17"
+    },
+    "sim.wasm": {
+      "bytes": 2157,
+      "sha256": "6b45d5a5708fabd7a3f1f3615bba396d4123c45bd576b54cea72226d8c198c63"
+    }
+  },
+  "summary": {
+    "particles": {
+      "Superdeep-node": {
+        "median_ns": 1781001,
+        "base": "Superdeep-node",
+        "ratio": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Blood-node": {
+        "median_ns": 1880690,
+        "base": "Superdeep-node",
+        "ratio": 1.0559735789031,
+        "ci95": [
+          1.0351700026601693,
+          1.0949019027527798
+        ]
+      },
+      "JS-node": {
+        "median_ns": 5392806,
+        "base": "Superdeep-node",
+        "ratio": 3.027963487948631,
+        "ci95": [
+          2.9791034533685044,
+          3.132838553567954
+        ]
+      },
+      "Superdeep-bun": {
+        "median_ns": 1667180,
+        "base": "Superdeep-bun",
+        "ratio": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Blood-bun": {
+        "median_ns": 1778286,
+        "base": "Superdeep-bun",
+        "ratio": 1.0666430739332287,
+        "ci95": [
+          1.0447065729091318,
+          1.1350313534416459
+        ]
+      },
+      "JS-bun": {
+        "median_ns": 3191778,
+        "base": "Superdeep-bun",
+        "ratio": 1.9144771410405594,
+        "ci95": [
+          1.877926436303699,
+          1.9506957787973105
+        ]
+      },
+      "C": {
+        "median_ns": 677445,
+        "base": "Superdeep-node",
+        "ratio": 0.3803731721655406,
+        "ci95": [
+          0.3761261798967415,
+          0.3884346800966392
+        ]
+      },
+      "Rust": {
+        "median_ns": 693840,
+        "base": "Superdeep-node",
+        "ratio": 0.3895786695234871,
+        "ci95": [
+          0.38386129763308313,
+          0.3975655275024869
+        ]
+      },
+      "Go": {
+        "median_ns": 4089332,
+        "base": "Superdeep-node",
+        "ratio": 2.2960863020290274,
+        "ci95": [
+          2.1540527335598547,
+          2.516159907969238
+        ]
+      }
+    },
+    "compute": {
+      "Superdeep-node": {
+        "median_ns": 2480912,
+        "base": "Superdeep-node",
+        "ratio": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Blood-node": {
+        "median_ns": 1060290,
+        "base": "Superdeep-node",
+        "ratio": 0.42737912509593246,
+        "ci95": [
+          0.41020126505822485,
+          0.43886778656382247
+        ]
+      },
+      "JS-node": {
+        "median_ns": 4063695,
+        "base": "Superdeep-node",
+        "ratio": 1.6379843380176322,
+        "ci95": [
+          1.570412293416506,
+          1.6772254544406626
+        ]
+      },
+      "Superdeep-bun": {
+        "median_ns": 2468162,
+        "base": "Superdeep-bun",
+        "ratio": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Blood-bun": {
+        "median_ns": 1090706,
+        "base": "Superdeep-bun",
+        "ratio": 0.4419102149696819,
+        "ci95": [
+          0.4171938359788045,
+          0.46309317360301894
+        ]
+      },
+      "JS-bun": {
+        "median_ns": 2971887,
+        "base": "Superdeep-bun",
+        "ratio": 1.2040891157063434,
+        "ci95": [
+          1.1538733360428854,
+          1.2335932201457873
+        ]
+      },
+      "C": {
+        "median_ns": 1309824,
+        "base": "Superdeep-node",
+        "ratio": 0.5279606854253597,
+        "ci95": [
+          0.5140271796835221,
+          0.5350355397095722
+        ]
+      },
+      "Rust": {
+        "median_ns": 1309304,
+        "base": "Superdeep-node",
+        "ratio": 0.5277510850848398,
+        "ci95": [
+          0.5139358067542514,
+          0.5442467580691687
+        ]
+      },
+      "Go": {
+        "median_ns": 2121843,
+        "base": "Superdeep-node",
+        "ratio": 0.8552673371727816,
+        "ci95": [
+          0.8288936971684461,
+          0.8729719474747604
+        ]
+      }
+    },
+    "cli": {
+      "Superdeep": {
+        "median_ns": 5980858,
+        "base": "Superdeep",
+        "ratio": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Python": {
+        "median_ns": 36270941,
+        "base": "Superdeep",
+        "ratio": 6.064504624587308,
+        "ci95": [
+          5.914349162699424,
+          6.2814749222350885
+        ]
+      }
+    }
+  }
+}

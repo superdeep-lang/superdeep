@@ -1,0 +1,71 @@
+// Recursive descent with left-associative operators and nested parentheses.
+pub struct Parser { text: str, pos: int }
+
+pub fn peek(inout p: Parser) -> int {
+    while p.pos < len(p.text) {
+        let c = p.text[p.pos]
+        if not is_space(c) { return c }
+        p.pos += 1
+    }
+    return -1
+}
+
+fn factor(inout p: Parser) -> int {
+    let c = peek(inout p)
+    if c == '-' {
+        p.pos += 1
+        return -factor(inout p)
+    }
+    if c == '(' {
+        p.pos += 1
+        let result = expression(inout p)
+        if peek(inout p) != ')' { fail("expected closing parenthesis") }
+        p.pos += 1
+        return result
+    }
+    if not is_digit(c) { fail("expected a number") }
+    let start = p.pos
+    while p.pos < len(p.text) and is_digit(p.text[p.pos]) {
+        p.pos += 1
+    }
+    return parse_int(p.text[start..p.pos])
+}
+
+fn term(inout p: Parser) -> int {
+    var value = factor(inout p)
+    while true {
+        let op = peek(inout p)
+        if op != '*' and op != '/' and op != '%' { break }
+        p.pos += 1
+        let rhs = factor(inout p)
+        if op == '*' { value *= rhs }
+        else if op == '/' { value /= rhs }
+        else { value %= rhs }
+    }
+    return value
+}
+
+pub fn expression(inout p: Parser) -> int {
+    var value = term(inout p)
+    while true {
+        let op = peek(inout p)
+        if op != '+' and op != '-' { break }
+        p.pos += 1
+        let rhs = term(inout p)
+        if op == '+' { value += rhs }
+        else { value -= rhs }
+    }
+    return value
+}
+
+fn test_precedence() {
+    var p = Parser("10 - 6 / 2 + (4 - 7) * 5", 0)
+    assert(expression(inout p) == -8)
+    assert(peek(inout p) == -1)
+}
+
+fn test_unary() {
+    var p = Parser(" -(2 + -4) * 8 ", 0)
+    assert(expression(inout p) == 16)
+    assert(peek(inout p) == -1)
+}

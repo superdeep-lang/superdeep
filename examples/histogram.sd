@@ -1,0 +1,16 @@
+// Print the byte value and count for every byte present in the input.
+fn histogram(data: str) {
+    arena {
+        var bins = buffer(256, u64(0))
+        for b in data { bins[b] += u64(1) }
+        for i in 0..len(bins) {
+            if bins[i] != u64(0) { println(i, bins[i]) }
+        }
+    }
+}
+
+fn main() {
+    if arg_count() == 0 { histogram(stdin()) }
+    else if arg_count() == 1 { histogram(read_file(arg(0))) }
+    else { fail("usage: histogram [file]") }
+}

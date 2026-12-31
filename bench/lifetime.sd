@@ -1,0 +1,14 @@
+// Touch each file mapping, discard it on scope exit and exercise repeated append.
+fn main() {
+    let count = parse_int(arg(0))
+    var s = ""
+    var result = 0
+    for i in 0..count {
+        let text = read_file(arg(1))
+        for j in 0..len(text) / 4096 { result += text[j * 4096] }
+        s = s + "a"
+    }
+    var t = ""
+    for i in 0..1000000 { t += "b" }
+    println(result, len(s), len(t))
+}

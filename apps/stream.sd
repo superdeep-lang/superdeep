@@ -1,0 +1,88 @@
+import std.io
+
+// Read a batch of complete LF-delimited records. A partial record at EOF
+// is delivered exactly once. Only the spanning line needs a copy.
+pub struct Reader { fd: int, tail: str, queued: str }
+
+pub fn next(inout r: Reader) -> Result[str,str] {
+    if len(r.queued) > 0 {
+        let ready = r.queued
+        r.queued = ""
+        return Result[str,str].Ok(ready)
+    }
+    while true {
+        let block = io.read(r.fd, 524288)?
+        if len(block) == 0 {
+            let final = r.tail
+            r.tail = ""
+            return Result[str,str].Ok(final)
+        }
+        var end = len(block)
+        while end > 0 and block[end-1] != '\n' { end -= 1 }
+        if end == 0 {
+            r.tail += block
+            continue
+        }
+        var start = 0
+        if len(r.tail) > 0 {
+            start = find_byte(block, '\n', 0) + 1
+            r.tail += block[0..start]
+        }
+        let seam = r.tail
+        r.tail = block[end..len(block)]
+        if start > 0 {
+            r.queued = block[start..end]
+            return Result[str,str].Ok(seam)
+        }
+        return Result[str,str].Ok(block[0..end])
+    }
+    return Result[str,str].Ok("")
+}
+
+// For stable regular files, split one wave into non-overlapping byte ranges.
+// Each interior boundary is just after LF. A long record can extend a range.
+pub struct Part { start: int, stop: int }
+
+pub fn parts(fd: int, start: int, size: int) -> Result[Vec[Part], str] {
+    var result = Vec[Part]()
+    var stride = (size - start) / worker_count()
+    if stride > 8388608 { stride = 8388608 }
+    var lo = start
+    for i in 0..worker_count() {
+        if lo >= size { break }
+        var hi = size
+        if size - lo > stride and (i + 1 < worker_count() or size - lo > 8388608) {
+            var at = lo + stride
+            while at < size {
+                var n = size - at
+                if n > 4096 { n = 4096 }
+                match read_at(fd, at, n) {
+                    None => { return Result.Err("read failed") }
+                    Some(bytes) => {
+                        if len(bytes) != n { return Result.Err("file changed during read") }
+                        let lf = find_byte(bytes, '\n', 0)
+                        if lf >= 0 {
+                            hi = at + lf + 1
+                            break
+                        }
+                    }
+                }
+                at += n
+            }
+        }
+        push(inout result, Part(lo, hi))
+        lo = hi
+    }
+    return Result.Ok(move(result))
+}
+
+pub fn load(fd: int, part: Part) -> Result[str, str] {
+    let n = part.stop - part.start
+    match read_at(fd, part.start, n) {
+        None => { return Result.Err("read failed") }
+        Some(bytes) => {
+            if len(bytes) != n { return Result.Err("file changed during read") }
+            return Result.Ok(bytes)
+        }
+    }
+}

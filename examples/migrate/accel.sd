@@ -1,0 +1,47 @@
+import std.json
+import std.regex
+
+fn malformed(row: int) { fail("invalid event on line " + to_str(row)) }
+
+// One host call per batch. Publish the counters only after validating the
+// entire batch so a caller can safely retry with a corrected input.
+pub fn summarize(data: bytes, inout counters: [int]) {
+    assert(len(counters) == 4)
+    let parsed = regex.compile("^/api/(orders|payments)/[0-9]+$")
+    let route = as_Ok(move(parsed))
+    var events = 0
+    var selected = 0
+    var errors = 0
+    var score = 0
+    var pos = 0
+    while pos < len(data) {
+        var end = find_byte(data, '\n', pos)
+        if end < 0 { end = len(data) }
+        events += 1
+        let record = json.parse(data[pos..end])
+        if is_Err(record) { malformed(events) }
+        let doc = as_Ok(move(record))
+        let path_id = json.get(doc, 0, "path")
+        let status_id = json.get(doc, 0, "status")
+        let ms_id = json.get(doc, 0, "latency_ms")
+        if is_None(path_id) or is_None(status_id) or is_None(ms_id) { malformed(events) }
+        let path = json.string(doc, as_Some(path_id))
+        let status = json.integer(doc, as_Some(status_id))
+        let latency = json.number(doc, as_Some(ms_id))
+        if is_None(path) or is_None(status) or is_None(latency) { malformed(events) }
+        let code = as_Some(status)
+        let ms = as_Some(latency)
+        if code < 100 or code > 599 or ms < 0.0 or ms > 86400000.0 { malformed(events) }
+        if route.is_match(as_Some(path)) {
+            let failed = int(code >= 500)
+            selected += 1
+            errors += failed
+            score += 1 + 2 * int(ms >= 200.0) + 5 * failed
+        }
+        pos = end + 1
+    }
+    counters[0] = events
+    counters[1] = selected
+    counters[2] = errors
+    counters[3] = score
+}

@@ -1,0 +1,39 @@
+import std.net
+import "../../examples/http_protocol.sd"
+
+fn serve(fd: int) -> Result[int, str] {
+    var input = ""
+    var requests = 0
+    while requests < 64 {
+        let chunk = net.read(fd, 4096)?
+        if len(chunk) == 0 { break }
+        input += chunk
+        var replies = ""
+        var pos = 0
+        while pos + 106 <= len(input) and requests < 64 {
+            let response = http_protocol.response(input[pos..pos+106])
+            if len(response) == 0 { return Result.Err("invalid request") }
+            replies += response
+            pos += 106
+            requests += 1
+        }
+        if pos > 0 {
+            input = input[pos..len(input)]
+            let written = net.write(fd, replies)?
+            if written != len(replies) { return Result.Err("short write") }
+        }
+    }
+    return Result.Ok(requests)
+}
+
+fn main() {
+    let listener = as_Ok(net.listen("127.0.0.1", 0))
+    println(as_Ok(net.port(listener)))
+    flush()
+    for i in 0..2048 {
+        let fd = as_Ok(net.accept(listener))
+        serve(fd)
+        net.close(fd)
+    }
+    net.close(listener)
+}

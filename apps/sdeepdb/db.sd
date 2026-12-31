@@ -1,0 +1,98 @@
+import std.fs
+import index
+import frame
+
+// One writer. The data file is a sorted snapshot followed by WAL frames.
+// Pending writes are visible on this handle and become durable at flush.
+pub struct Store { file: str, dir: str, rows: Vec[index.Row], slots: Vec[int], pending: str }
+
+verified fn parent(file: str) -> str {
+    var end = len(file)
+    while end > 0 and end <= len(file) {
+        if file[end - 1] == '/' { return file[0..end] }
+        end -= 1
+    }
+    return "."
+}
+
+// Never truncate a mapped WAL. Both a torn-tail repair and a snapshot
+// install a new inode, so a restart sees the old file or its replacement.
+fn install(file: str, dir: str, data: str) {
+    var tmp = file + ".new"
+    var attempt = 0
+    while fs.exists(tmp) {
+        attempt += 1
+        tmp = file + ".new." + to_str(attempt)
+    }
+    as_Ok(fs.create_sync(tmp, data))
+    as_Ok(fs.rename(tmp, file))
+    as_Ok(fs.sync_dir(dir))
+}
+
+pub fn open(file: str) -> Store {
+    let dir = parent(file)
+    var rows = Vec[index.Row]()
+    if fs.exists(file) {
+        if not fs.is_file(file) { fail("expected database file") }
+        let data = read_file(file)
+        var at = 0
+        while at < len(data) {
+            match frame.decode(data, at) {
+                Some(r) => {
+                    index.apply(inout rows, index.Row(r.key, r.value, r.live))
+                    at = r.next
+                }
+                None => {
+                    install(file, dir, frame.page(data, 0, at))
+                    break
+                }
+            }
+        }
+    }
+    let slots = index.directory(rows)
+    return Store(file, dir, move(rows), move(slots), "")
+}
+
+pub fn put(inout store: Store, key: str, value: str) {
+    if len(store.slots) > 0 { store.slots = Vec[int]() }
+    frame.encode(inout store.pending, key, value, true)
+    index.apply(inout store.rows, index.Row(key, value, true))
+}
+
+pub fn delete(inout store: Store, key: str) {
+    if len(store.slots) > 0 { store.slots = Vec[int]() }
+    frame.encode(inout store.pending, key, "", false)
+    index.apply(inout store.rows, index.Row(key, "", false))
+}
+
+pub fn get(store: Store, key: str) -> Option[str] { return index.lookup(store.rows, store.slots, key) }
+
+pub fn scan(store: Store, start: str, end: str) -> Vec[index.Row] {
+    return index.scan(store.rows, start, Option.Some(end))
+}
+
+pub fn prefix(store: Store, key: str) -> Vec[index.Row] {
+    return index.scan(store.rows, key, Option.None)
+}
+
+pub fn flush_log(inout store: Store) {
+    as_Ok(fs.append_sync(store.file, store.pending))
+    as_Ok(fs.sync_dir(store.dir))
+    store.pending = ""
+    store.slots = index.directory(store.rows)
+}
+
+pub fn compact(inout store: Store) {
+    var snapshot = ""
+    var live = Vec[index.Row]()
+    for row in store.rows {
+        if row.live {
+            frame.encode(inout snapshot, row.key, row.value, true)
+            push(inout live, row)
+        }
+    }
+    install(store.file, store.dir, snapshot)
+    store.pending = ""
+    store.slots = index.directory(live)
+    store.rows = move(live)
+}

@@ -1,0 +1,114 @@
+import std.regex
+import std.process
+// A public library should export only this module's public functions.
+fn local(x: int) -> int { return x + 1 }
+
+pub fn transform(src: [float], inout dst: [float], scale: float) -> int {
+    assert(len(src) == len(dst))
+    for i in 0..len(src) { dst[i] = src[i] * scale }
+    return len(src)
+}
+
+pub fn byte_sum(text: bytes) -> int {
+    var sum = 0
+    for c in text { sum += c }
+    return sum
+}
+
+pub fn test_flag(value: bool, code: u8) -> bool {
+    return value and code == u8(255)
+}
+pub fn increment(x: i64) -> int { return local(x) }
+pub fn echo(n: u64) -> u64 { return n }
+pub fn small(a: u16, b: u32, c: i32) -> u16 { return a + u16(b) + u16(c) }
+pub fn half(x: f32) -> f32 { return x / f32(2.0) }
+pub fn fill(inout dst: [u8]) { for i in 0..len(dst) { dst[i] = u8(i) } }
+pub fn copy_bytes(src: bytes, inout dst: [u8]) {
+    assert(len(src) == len(dst))
+    for i in 0..len(src) { dst[i] = u8(src[i]) }
+}
+pub fn widths(a: [i64], b: [u64], c: [i32], d: [u32], e: [u16], inout f: [f32]) -> bool {
+    f[0] = f[0] * f32(2.0)
+    return a[0] == -2 and b[0] == u64(-1) and c[0] == i32(-3) and d[0] == u32(-1) and e[0] == u16(65535)
+}
+
+// Force failures after resources with different lifetimes have been acquired.
+fn nested_trap(values: [int], mode: int, message: str) -> int {
+    if mode == 1 { return values[len(values)] }
+    if mode == 2 { assert(mode == 0) }
+    if mode == 3 { fail(message + " failed") }
+    if mode == 4 { return 42 / (mode - 4) }
+    return values[0]
+}
+pub fn probe(mode: int) -> int {
+    var names = Vec[str]()
+    push(inout names, "probe " + to_str(mode))
+    var mapped = Vec[int]()
+    resize(inout mapped, 131072)
+    mapped[0] = 7
+    arena {
+        let values = buffer(8192, mapped[0])
+        return nested_trap(values, mode, names[0])
+    }
+}
+
+pub fn trap_void(message: str) { fail(message) }
+
+pub fn workers(bad: int) -> int {
+    var items = buffer(100, "")
+    par_for(|i, inout item| {
+        let text = "worker " + to_str(i)
+        item = text + " completed"
+        if i == bad or bad == -2 { fail(text) }
+    }, inout items)
+    assert(items[99] == "worker 99 completed")
+    return len(items)
+}
+
+pub fn file_trap(path: str) {
+    let contents = read_file(path)
+    let fd = open_read(path)
+    assert(fd >= 0)
+    fail("file " + to_str(len(contents)))
+}
+
+pub fn stop() { process.exit(5) }
+
+// Dynamic arguments exercise both decimal conversion paths in instrumented
+// hosts. Keep a compiled expression and a formatted string live on failure.
+pub fn decimal_probe(input: bytes, trap: bool) -> bool {
+    let parsed = try_float(input)
+    if is_None(parsed) { return false }
+    let value = to_str(as_Some(parsed))
+    let result = regex.compile("^1\\.\\d+$")
+    let pattern = as_Ok(move(result))
+    let spans = pattern.find_all(value)
+    if trap { fail(value) }
+    return value == "1.5" and len(spans) == 1 and spans[0].end == 3
+}
+pub verified fn guarded(s: bytes, i: int) -> int
+    requires(0 <= i and i < len(s)) ensures(result >= 0) {
+    return s[i]
+}
+pub fn contract_trap(mode: int) -> int ensures(result == 0) {
+    var scratch = Vec[str]()
+    push(inout scratch, "trapped" + to_str(mode))
+    var i = 0
+    while i < mode {
+        invariant(i < 2)
+        i += 1
+    }
+    return mode
+}
+pub fn next_checked(x: int) -> int ensures(result > x) { return x + 1 }
+pub fn quotient(x: int, y: int) -> int { return x / y }
+pub fn width(s: bytes, a: int, b: int) -> int { return len(s[a..b]) }
+trait Transform {
+    verified fn map(self, value: int) -> int requires(value >= 0) ensures(result >= 0)
+}
+struct Identity { tag: int }
+impl Transform for Identity {
+    fn map(self, x: int) -> int { return x }
+}
+fn apply[T: Transform](t: T, n: int) -> int { return t.map(n) }
+pub fn via_trait(x: int) -> int { return apply(Identity(0), x) }

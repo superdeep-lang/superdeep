@@ -1,0 +1,26 @@
+import std.flate
+
+// Single pass for a known capacity. Errors (including a short destination)
+// return -1 and may leave a partially written prefix.
+pub verified fn decode_into(data: bytes, gzip: bool, inout dst: [u8]) -> int {
+    let decoded = if gzip { flate.gunzip_into(data, inout dst) } else { flate.inflate_into(data, inout dst) }
+    match decoded {
+        Err(message) => { return -1 },
+        Ok(size) => { return size }
+    }
+}
+
+// Decode once into owned storage. Publish the bytes only when the
+// stream is valid and the caller has enough room for the entire result.
+pub verified fn decode(data: bytes, gzip: bool, inout dst: [u8]) -> int {
+    let decoded = flate.owned(data, gzip, len(dst))
+    match move(decoded) {
+        Err(message) => { return -1 },
+        Ok(output) => {
+            if len(output) <= len(dst) {
+                for i in 0..len(output) { dst[i] = output[i] }
+            }
+            return len(output)
+        }
+    }
+}

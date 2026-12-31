@@ -1,0 +1,48 @@
+// Same parsing, classification and ordered output on the v0.6 compiler.
+struct Reading { name: str, micros: Option[int] }
+
+fn parse(line: str) -> Reading {
+    let pos = find_byte(line, ',', 0)
+    assert(pos > 0)
+    let value = line[pos+1..len(line)]
+    var micros = Option[int].None
+    if value != "-" { micros = Option.Some(parse_int(value)) }
+    return Reading(line[0..pos], micros)
+}
+
+fn decimal(n: int) -> str {
+    let digits = "0123456789"
+    if n < 10 { return digits[n..n+1] }
+    let d = n % 10
+    return decimal(n / 10) + digits[d..d+1]
+}
+
+fn report(reading: Reading) -> str {
+    var status = "missing"
+    match reading.micros {
+        None => {}
+        Some(n) => {
+            var label = "ok "
+            if n >= 100000 { label = "slow " }
+            status = label + decimal(n / 1000) + "ms"
+        }
+    }
+    return reading.name + " " + status
+}
+
+fn format_row(i: int, lines: Vec[str], inout row: str) { row = report(parse(lines[i])) }
+
+fn main() {
+    let data = read_file(arg(0))
+    var lines = Vec[str]()
+    var pos = 0
+    while pos < len(data) {
+        var end = find_byte(data, 10, pos)
+        if end < 0 { end = len(data) }
+        push(inout lines, data[pos..end])
+        pos = end + 1
+    }
+    var output = buffer(len(lines), "")
+    par_for(format_row, lines, inout output)
+    for row in output { println(row) }
+}

@@ -1,0 +1,74 @@
+// Ten f64 fields. All fields participate in the final checksum.
+struct Particle {
+    x: float, vx: float, y: float, vy: float, z: float,
+    vz: float, mass: float, age: float, heat: float, charge: float
+}
+
+fn particle(i: int) -> Particle {
+    let b = float(i & 1023)
+    return Particle(b, float((i & 7) + 1), b + 2.0, b + 3.0, b + 4.0,
+                    b + 5.0, b + 6.0, b + 7.0, b + 8.0, b + 9.0)
+}
+
+fn sum(p: Particle) -> float {
+    return p.x + p.vx + p.y + p.vy + p.z + p.vz + p.mass + p.age + p.heat + p.charge
+}
+
+fn step(i: int, v: Vec[float], inout x: float) { x += v[i] }
+
+fn serial(inout p: SoA[Particle], steps: int) {
+    for k in 0..steps {
+        for i in 0..len(p) { p.x[i] += p.vx[i] }
+    }
+}
+
+fn initialize(inout p: SoA[Particle], n: int) {
+    resize(inout p, n)
+    for i in 0..len(p) { p.x[i] = float(i & 1023) }
+    for i in 0..len(p) { p.vx[i] = float((i & 7) + 1) }
+    for i in 0..len(p) { p.y[i] = float((i & 1023) + 2) }
+    for i in 0..len(p) { p.vy[i] = float((i & 1023) + 3) }
+    for i in 0..len(p) { p.z[i] = float((i & 1023) + 4) }
+    for i in 0..len(p) { p.vz[i] = float((i & 1023) + 5) }
+    for i in 0..len(p) { p.mass[i] = float((i & 1023) + 6) }
+    for i in 0..len(p) { p.age[i] = float((i & 1023) + 7) }
+    for i in 0..len(p) { p.heat[i] = float((i & 1023) + 8) }
+    for i in 0..len(p) { p.charge[i] = float((i & 1023) + 9) }
+}
+
+fn columns(n: int, steps: int, mode: str) -> int {
+    var p = SoA[Particle]()
+    if mode == "column-serial" or mode == "column-parallel" {
+        initialize(inout p, n)
+    } else {
+        if mode != "growing" { reserve(inout p, n) }
+        for i in 0..n { push(inout p, particle(i)) }
+    }
+    if mode == "parallel" or mode == "column-parallel" {
+        for k in 0..steps { par_for(step, p.vx, inout p.x) }
+    } else {
+        serial(inout p, steps)
+    }
+    var total = 0.0
+    for i in 0..len(p) { total += sum(p[i]) }
+    return int(total)
+}
+
+fn rows(n: int, steps: int) -> int {
+    var p = Vec[Particle]()
+    reserve(inout p, n)
+    for i in 0..n { push(inout p, particle(i)) }
+    for k in 0..steps {
+        for i in 0..len(p) { p[i].x += p[i].vx }
+    }
+    var total = 0.0
+    for i in 0..len(p) { total += sum(p[i]) }
+    return int(total)
+}
+
+fn main() {
+    let n = parse_int(arg(0))
+    let steps = parse_int(arg(1))
+    if arg(2) == "aos" { println(rows(n, steps)) }
+    else { println(columns(n, steps, arg(2))) }
+}

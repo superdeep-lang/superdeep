@@ -1,0 +1,82 @@
+import std.json
+
+fn invalid(s: str) { assert(is_Err(json.parse(s))) }
+fn parsed(s: str) -> json.Doc {
+    let r = json.parse(s)
+    assert(is_Ok(r))
+    return as_Ok(move(r))
+}
+fn keep() -> str {
+    let d = parsed("\"hello " + "world\"")
+    return as_Some(json.string(d, 0))
+}
+
+fn main() {
+    let cases = ["", " \n", "+1", ".5", "-", "01", "-00", "0.", "1.e0", "1E", "1e+", "1e-",
+                 "0x10", "nan", "NaN", "Infinity", "truex", "TRUE", "fals", "null null",
+                 "[]{}", "[", "[,]", "[1 2]", "[1,]", "{", "{\"x\":}", "{1:2}", "{\"a\" 2}",
+                 "{\"x\":1,}", "{\"a\":1 \"b\":2}", "[}", "{]", "\x0b1", "\x0cnull", "[/* */]",
+                 "\"", "\"abc\\", "\"a\\v\"", "\"\0\"", "\"\t\"", "\"\r\"", "\"\n\"",
+                 "\"\\u000\"", "\"\\ux000\"", "\"\\ud800\"", "\"\\udfff\"", "\"\\ud800\\u1234\"",
+                 "\"\\ud800\\ud800\"", "\"\\uDC00\\uD800\"", "\"\xc0\xaf\"", "\"\x80\"",
+                 "\"\xe0\x80\x80\"", "\"\xed\xa0\x80\"", "\"\xf0\x80\x80\x80\"",
+                 "\"\xf4\x90\x80\x80\"", "\"\xf5\x80\x80\x80\"", "\"\xc2", "\"\xf0\x90\x80",
+                 "\"\xc2a\"", "\"\xf0\x90\x80x\"", "\"\xe0\xa0x\"", "\xef\xbb\xbf1"]
+    for s in cases { invalid(s) }
+    let good = ["0", "-0", "0.0", "1e+2", "-0.2E-03", "1e9999", "true", "false", "null",
+                "{}", " \n\t\r[ ]", "\"\"", "\"\x7f\"", "\"é中文🦀\"", "\"\xf4\x8f\xbf\xbf\""]
+    for input in good { assert(is_Ok(json.parse(input))) }
+    let doc = parsed(" \r{ \"a\\u0062\": [ {}, [1,2], false, true, null, \"x\", -2.5e+2 ], \"ab\":1, \"empty\":[] }\t")
+    assert(as_Some(json.size(doc,0)) == 3)
+    assert(as_Some(json.kind(doc,0)) == json.Kind.Object)
+    let a = as_Some(json.get(doc,0,"ab"))
+    assert(as_Some(json.size(doc,a)) == 7)
+    assert(as_Some(json.size(doc,as_Some(json.at(doc,a,0)))) == 0)
+    assert(as_Some(json.raw(doc,as_Some(json.at(doc,a,1)))) == "[1,2]")
+    assert(not as_Some(json.boolean(doc,as_Some(json.at(doc,a,2)))))
+    assert(as_Some(json.boolean(doc,as_Some(json.at(doc,a,3)))))
+    assert(json.is_null(doc,as_Some(json.at(doc,a,4))))
+    assert(as_Some(json.string(doc,as_Some(json.at(doc,a,5)))) == "x")
+    let f = as_Some(json.at(doc,a,6))
+    assert(as_Some(json.number(doc,f)) == -250.0 and is_None(json.integer(doc,f)))
+    assert(as_Some(json.size(doc, as_Some(json.get(doc,0,"empty")))) == 0)
+    assert(is_None(json.get(doc,0,"missing")) and is_None(json.get(doc,a,"ab")))
+    assert(is_None(json.kind(doc,-1)) and is_None(json.at(doc,a,7)) and is_None(json.at(doc,a,-1)))
+    assert(is_None(json.at(doc,0,1)) and is_None(json.boolean(doc,a)) and is_None(json.string(doc,0)))
+    assert(is_None(json.size(doc,f)) and is_None(json.number(doc,-1)) and is_None(json.raw(doc,10000)))
+    assert(keep() == "hello world")
+    let all = parsed("\"\\\"\\\\\\/\\b\\f\\n\\r\\t\\u0000\\u007f\\u00e9\\u20AC\\uD83D\\uDE00\"")
+    assert(as_Some(json.string(all,0)) == "\"\\/\x08\x0c\n\r\t\0\x7fé€😀")
+    let nums = parsed("[9223372036854775807,-9223372036854775808,9223372036854775808,-9223372036854775809,1e400,1e-4000,1.25]")
+    assert(as_Some(json.integer(nums,1)) == 9223372036854775807)
+    assert(as_Some(json.integer(nums,2)) == -9223372036854775807 - 1)
+    assert(is_None(json.integer(nums,3)) and is_None(json.integer(nums,4)))
+    assert(is_None(json.number(nums,5)) and as_Some(json.number(nums,6)) == 0.0)
+    assert(as_Some(json.number(nums,7)) == 1.25)
+    assert(is_None(try_float("")) and is_None(try_float("1\0")) and is_None(try_float("nan")))
+    var number = "1."
+    for i in 0..128 {
+        assert(as_Some(try_float(number)) == 1.0)
+        assert(is_None(try_float(number + "x")))
+        number += "0"
+    }
+    var nested = "0"
+    for i in 0..128 { nested = "[" + nested + "]" }
+    assert(is_Ok(json.parse(nested)))
+    invalid("[" + nested + "]")
+    let controls = ["\t", "\n", "\r"]
+    var padding = ""
+    for i in 0..260 {
+        let input = "\"" + padding
+        invalid(input + "\x1f\"")
+        invalid(input + "\\bad\\x\"")
+        assert(is_Ok(json.parse(input + "\\\"\"")))
+        for control in controls {
+            invalid("[\n" + input + control + "\"\r]")
+            invalid("{\r" + input + control + "\":true\n}")
+            assert(is_Ok(json.parse("{\r" + input + "\":\ttrue\n}")))
+        }
+        padding += "a"
+    }
+    println("JSON OK")
+}

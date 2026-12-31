@@ -1,0 +1,429 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler_sha256": "da549c000e54cae1ce5691671f4cbe18559932cb67d184fb945857250279392c",
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+  "seed": 129442,
+  "rounds": 31,
+  "resamples": 4000,
+  "input_sha256": "48492ea61af4ce710fee8c0528ff4301bfedc29af544c35017f8945c8d3e841c",
+  "bytes": 8388608,
+  "sources_sha256": {
+    "checked": "89cf70e3f19529e4700d27ea5e2e4388774e5508b8b17ca7241132e912b9f6ec",
+    "verified": "dfb6148b351a2921b8ebd9866f9dda661d31ab367ac061a86314267f68148a2f",
+    "C": "cc16addd72837e1ac0542a41d437e2fc6026ba9733afea53c9717d2ae3655e53",
+    "Rust": "ee18517a04ac77d14a76ba98eb72f0adae629cc364899663e2fb890c896bb942"
+  },
+  "flags": {
+    "c": [
+      "clang",
+      "-std=c99",
+      "-O3",
+      "-march=native",
+      "-ffp-contract=off",
+      "-pthread"
+    ],
+    "rust": [
+      "rustc",
+      "--edition=2021",
+      "-O",
+      "-Ctarget-cpu=native"
+    ],
+    "superdeep": [
+      "--release",
+      "--no-cache",
+      "--workers",
+      "10"
+    ]
+  },
+  "bounds": {
+    "checked": {
+      "checked": 1,
+      "proven": 1
+    },
+    "verified": {
+      "checked": 0,
+      "proven": 2
+    }
+  },
+  "kernel": {
+    "samples_ns": {
+      "checked": [
+        62450886,
+        4888658,
+        3954837,
+        3628903,
+        4092282,
+        4023418,
+        4025676,
+        3950367,
+        6270604,
+        3694896,
+        4317304,
+        4508579,
+        4283676,
+        3771747,
+        10242641,
+        3996965,
+        3975052,
+        3649797,
+        4223452,
+        4274544,
+        4063467,
+        3954649,
+        3854012,
+        3362237,
+        4102501,
+        3700798,
+        3969366,
+        3576703,
+        3435905,
+        5191013,
+        3422829
+      ],
+      "verified": [
+        55434735,
+        4310721,
+        4003746,
+        3568483,
+        3489718,
+        3604084,
+        8227881,
+        3412762,
+        3939255,
+        4091086,
+        4220582,
+        4792201,
+        4261376,
+        3544667,
+        9023811,
+        3713137,
+        4789026,
+        4506482,
+        8274868,
+        7253624,
+        3696117,
+        3790748,
+        3521168,
+        3928096,
+        31789903,
+        4374645,
+        4369005,
+        4375482,
+        4086415,
+        3629733,
+        4851954
+      ],
+      "C": [
+        24265129,
+        9996601,
+        9082126,
+        7563185,
+        6936948,
+        20904964,
+        9481371,
+        7510635,
+        22199498,
+        8116225,
+        9084357,
+        12175709,
+        11790687,
+        10107609,
+        18333745,
+        8466420,
+        8979141,
+        7776076,
+        10458116,
+        6942952,
+        9415180,
+        7373368,
+        9884530,
+        7507417,
+        47454714,
+        9200104,
+        8627188,
+        8190299,
+        6881487,
+        7292941,
+        10139047
+      ],
+      "Rust": [
+        29551807,
+        12591749,
+        8764271,
+        7883846,
+        8384421,
+        25747239,
+        9332309,
+        8475827,
+        10482655,
+        9755513,
+        9419506,
+        9325078,
+        9141564,
+        10771315,
+        31822844,
+        11675541,
+        9364096,
+        9206791,
+        7784214,
+        9682672,
+        8777174,
+        10403361,
+        7922000,
+        8139249,
+        8943371,
+        11761662,
+        12452810,
+        8319829,
+        8055718,
+        7948039,
+        13083349
+      ]
+    },
+    "order": [
+      [
+        "C",
+        "verified",
+        "checked",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "C",
+        "checked",
+        "verified"
+      ],
+      [
+        "C",
+        "checked",
+        "verified",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "verified",
+        "checked",
+        "C"
+      ],
+      [
+        "Rust",
+        "checked",
+        "C",
+        "verified"
+      ],
+      [
+        "Rust",
+        "checked",
+        "verified",
+        "C"
+      ],
+      [
+        "checked",
+        "verified",
+        "C",
+        "Rust"
+      ],
+      [
+        "C",
+        "Rust",
+        "checked",
+        "verified"
+      ],
+      [
+        "C",
+        "checked",
+        "Rust",
+        "verified"
+      ],
+      [
+        "verified",
+        "checked",
+        "Rust",
+        "C"
+      ],
+      [
+        "C",
+        "checked",
+        "Rust",
+        "verified"
+      ],
+      [
+        "C",
+        "Rust",
+        "verified",
+        "checked"
+      ],
+      [
+        "C",
+        "verified",
+        "checked",
+        "Rust"
+      ],
+      [
+        "C",
+        "Rust",
+        "verified",
+        "checked"
+      ],
+      [
+        "Rust",
+        "checked",
+        "verified",
+        "C"
+      ],
+      [
+        "verified",
+        "C",
+        "Rust",
+        "checked"
+      ],
+      [
+        "verified",
+        "checked",
+        "Rust",
+        "C"
+      ],
+      [
+        "C",
+        "checked",
+        "Rust",
+        "verified"
+      ],
+      [
+        "checked",
+        "verified",
+        "C",
+        "Rust"
+      ],
+      [
+        "C",
+        "verified",
+        "Rust",
+        "checked"
+      ],
+      [
+        "checked",
+        "Rust",
+        "verified",
+        "C"
+      ],
+      [
+        "verified",
+        "C",
+        "Rust",
+        "checked"
+      ],
+      [
+        "verified",
+        "checked",
+        "C",
+        "Rust"
+      ],
+      [
+        "C",
+        "checked",
+        "verified",
+        "Rust"
+      ],
+      [
+        "checked",
+        "Rust",
+        "C",
+        "verified"
+      ],
+      [
+        "verified",
+        "checked",
+        "C",
+        "Rust"
+      ],
+      [
+        "C",
+        "verified",
+        "checked",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "C",
+        "checked",
+        "verified"
+      ],
+      [
+        "checked",
+        "verified",
+        "C",
+        "Rust"
+      ],
+      [
+        "checked",
+        "C",
+        "verified",
+        "Rust"
+      ],
+      [
+        "C",
+        "checked",
+        "Rust",
+        "verified"
+      ]
+    ],
+    "median_ms": {
+      "checked": 3.996965,
+      "verified": 4.220582,
+      "C": 9.084357,
+      "Rust": 9.332309
+    },
+    "output_sha256": {
+      "checked": "f2dbdc97f2efb8f9db620653bcd6d9ea7dfc98c9018bdbdfcdfaad3f27b2a8ed",
+      "verified": "f2dbdc97f2efb8f9db620653bcd6d9ea7dfc98c9018bdbdfcdfaad3f27b2a8ed",
+      "C": "f2dbdc97f2efb8f9db620653bcd6d9ea7dfc98c9018bdbdfcdfaad3f27b2a8ed",
+      "Rust": "f2dbdc97f2efb8f9db620653bcd6d9ea7dfc98c9018bdbdfcdfaad3f27b2a8ed"
+    },
+    "ratios": {
+      "checked": {
+        "reference": "verified",
+        "time_ratio": 0.9470174966390891,
+        "paired_95": [
+          0.893307906255922,
+          1.0388466854773302
+        ]
+      },
+      "C": {
+        "reference": "verified",
+        "time_ratio": 2.152394385418883,
+        "paired_95": [
+          1.9717114594460678,
+          2.4188757137980357
+        ]
+      },
+      "Rust": {
+        "reference": "verified",
+        "time_ratio": 2.2111426812700237,
+        "paired_95": [
+          2.0708634806485415,
+          2.5133220239382497
+        ]
+      }
+    },
+    "median_95_ms": {
+      "checked": [
+        3.950367,
+        4.102501
+      ],
+      "verified": [
+        3.928096,
+        4.375482
+      ],
+      "C": [
+        8.190299,
+        9.996601
+      ],
+      "Rust": [
+        8.777174,
+        10.403361
+      ]
+    }
+  }
+}

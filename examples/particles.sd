@@ -1,0 +1,20 @@
+// Each field has its own contiguous allocation. Reading one column never
+// requires constructing the other members of a row.
+struct Particle { x: float, velocity: float, active: bool }
+
+fn advance(inout particles: SoA[Particle], dt: float) {
+    for i in 0..len(particles) {
+        if particles.active[i] {
+            particles.x[i] += particles.velocity[i] * dt
+        }
+    }
+}
+
+fn main() {
+    var particles = SoA[Particle]()
+    push(inout particles, Particle(2.0, 4.0, true))
+    push(inout particles, Particle(8.0, 1.0, false))
+    advance(inout particles, 0.5)
+    let first = particles[0]
+    println(first.x, particles.x[1])
+}

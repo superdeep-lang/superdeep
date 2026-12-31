@@ -1,0 +1,209 @@
+import std.io
+import std.map
+import stream
+
+// All temperatures are signed tenths. The parser accepts [-]d[d].d,
+// separated from a nonempty station name by a semicolon.
+struct Stats { low: int, high: int, sum: int, count: int }
+struct Table { ids: Map[str,int], rows: Vec[Stats] }
+
+fn update(inout table: Table, name: str, x: int) {
+    let id = map.get(table.ids, name)
+    if is_None(id) {
+        let i = len(table.rows)
+        // Detach the new key so one station never pins an entire input block.
+        map.put(inout table.ids, "" + name, i)
+        push(inout table.rows, Stats(x, x, x, 1))
+    } else {
+        let i = as_Some(id)
+        var s = table.rows[i]
+        if x < s.low { s.low = x }
+        if x > s.high { s.high = x }
+        s.sum += x
+        s.count += 1
+        table.rows[i] = s
+    }
+}
+
+fn parse(inout table: Table, text: str) -> Result[int,str] {
+    var pos = 0
+    while pos < len(text) {
+        let start = pos
+        while pos < len(text) and text[pos] != ';' {
+            if text[pos] == '\n' { return Result.Err("missing semicolon") }
+            pos += 1
+        }
+        if pos == start or pos == len(text) { return Result.Err("invalid station") }
+        let name = text[start..pos]
+        pos += 1
+        let neg = pos < len(text) and text[pos] == '-'
+        if neg { pos += 1 }
+        if pos >= len(text) or not is_digit(text[pos]) {
+            return Result.Err("missing temperature")
+        }
+        var x = text[pos] - '0'
+        pos += 1
+        if pos < len(text) and is_digit(text[pos]) {
+            x = x * 10 + text[pos] - '0'
+            pos += 1
+        }
+        if pos + 1 >= len(text) or text[pos] != '.' or not is_digit(text[pos+1]) {
+            return Result.Err("expected one fractional digit")
+        }
+        x = x * 10 + text[pos+1] - '0'
+        pos += 2
+        if neg { x = -x }
+        if pos < len(text) and text[pos] == '\r' { pos += 1 }
+        if pos < len(text) and text[pos] != '\n' {
+            return Result.Err("trailing data after temperature")
+        }
+        pos += 1
+        update(inout table, name, x)
+    }
+    return Result.Ok(pos)
+}
+
+// Merge indices instead of moving records. Keys remain in insertion order.
+fn sort(ids: Map[str,int], inout order: [int], inout tmp: [int], lo: int, hi: int) {
+    if hi - lo < 2 { return }
+    let mid = lo + (hi - lo) / 2
+    sort(ids, inout order, inout tmp, lo, mid)
+    sort(ids, inout order, inout tmp, mid, hi)
+    var a = lo
+    var b = mid
+    for i in lo..hi {
+        if b == hi or (a < mid and compare(map.key_at(ids, order[a]), map.key_at(ids, order[b])) < 0) {
+            tmp[i] = order[a]
+            a += 1
+        } else {
+            tmp[i] = order[b]
+            b += 1
+        }
+    }
+    for i in lo..hi { order[i] = tmp[i] }
+}
+
+fn decimal(value: int) {
+    var n = value
+    if n < 0 { print("-") n = -n }
+    print(n / 10)
+    print(".")
+    print(n % 10)
+}
+
+fn output(table: Table) {
+    arena {
+        let n = len(table.rows)
+        var order = buffer(n, 0)
+        var tmp = buffer(n, 0)
+        for i in 0..n { order[i] = i }
+        sort(table.ids, inout order, inout tmp, 0, n)
+        print("{")
+        for i in 0..n {
+            if i != 0 { print(", ") }
+            let id = order[i]
+            let row = table.rows[id]
+            print(map.key_at(table.ids, id))
+            print("=")
+            decimal(row.low)
+            print("/")
+            // Nearest tenth. Ties round toward positive infinity.
+            var avg = row.sum / row.count
+            let twice = 2 * (row.sum % row.count)
+            if twice >= row.count { avg += 1 }
+            if twice < -row.count { avg -= 1 }
+            decimal(avg)
+            print("/")
+            decimal(row.high)
+        }
+        println("}")
+    }
+}
+
+struct Job { part: stream.Part, table: Table, error: str }
+
+fn aggregate_part(index: int, fd: int, inout job: Job) {
+    match stream.load(fd, job.part) {
+        Err(msg) => { job.error = msg }
+        Ok(text) => {
+            match parse(inout job.table, text) {
+                Ok(_) => {}
+                Err(msg) => { job.error = msg }
+            }
+        }
+    }
+}
+
+fn merge(inout table: Table, partial: Table) {
+    for i in 0..len(partial.rows) {
+        let key = map.key_at(partial.ids, i)
+        let row = partial.rows[i]
+        match map.get(table.ids, key) {
+            None => {
+                let id = len(table.rows)
+                map.put(inout table.ids, key, id)
+                push(inout table.rows, row)
+            }
+            Some(id) => {
+                var dest = table.rows[id]
+                if row.low < dest.low { dest.low = row.low }
+                if row.high > dest.high { dest.high = row.high }
+                dest.count += row.count
+                dest.sum += row.sum
+                table.rows[id] = dest
+            }
+        }
+    }
+}
+
+fn parallel(fd: int, size: int) -> Result[int,str] {
+    var table = Table(Map(), Vec())
+    var offset = 0
+    while offset < size {
+        let parts = stream.parts(fd, offset, size)?
+        var jobs = Vec[Job]()
+        for part in parts {
+            push(inout jobs, Job(part, Table(Map(), Vec()), ""))
+            offset = part.stop
+        }
+        par_for(aggregate_part, fd, inout jobs)
+        for job in jobs {
+            if len(job.error) != 0 { return Result.Err(job.error) }
+            merge(inout table, job.table)
+        }
+    }
+    output(table)
+    return Result.Ok(0)
+}
+
+fn aggregate(fd: int, size: int) -> Result[int,str] {
+    if size >= 8388608 and worker_count() > 1 { return parallel(fd, size) }
+    var table = Table(Map[str,int](), Vec[Stats]())
+    var input = stream.Reader(fd, "", "")
+    while true {
+        let batch = stream.next(inout input)?
+        if len(batch) == 0 { break }
+        let consumed = parse(inout table, batch)?
+    }
+    output(table)
+    return Result.Ok(0)
+}
+
+fn run(path: str) -> Result[int,str] {
+    if path == "-" { return aggregate(0, -1) }
+    let fd = io.open(path)?
+    let status = aggregate(fd, file_size(fd))
+    io.finish(fd)
+    return status
+}
+
+fn main() -> int {
+    if arg_count() != 1 { write(2, "usage: onebrc FILE|-\n") return 2 }
+    match run(arg(0)) {
+        Err(msg) => {
+            write(2, msg + "\n")
+            return 2
+        }
+        Ok(_) => { return 0 }
+    }
+}

@@ -1,0 +1,106 @@
+import std.postgres
+import std.net
+import std.http
+import std.service
+import std.time
+import std.webdriver
+
+fn count(socket: str, user: str) -> int {
+    let fd = as_Ok(postgres.connect(socket, user, "postgres"))
+    let rows = as_Ok(postgres.query(fd, "SELECT count(*) FROM orders"))
+    net.close(fd)
+    assert(not rows.failed and rows.rows == 1 and rows.status == "I")
+    return parse_int(rows.scalar)
+}
+
+fn database(socket: str, user: str) {
+    var initial = Vec[str]()
+    push(inout initial, "CREATE TABLE orders (id int PRIMARY KEY)")
+    push(inout initial, "INSERT INTO orders VALUES (1)")
+    assert(as_Ok(postgres.migrate(socket, user, "postgres", initial, true)))
+    var change = Vec[str]()
+    push(inout change, "INSERT INTO orders VALUES (2)")
+    assert(as_Ok(postgres.migrate(socket, user, "postgres", change, false)))
+    assert(count(socket, user) == 1)
+    push(inout change, "INSERT INTO orders VALUES (1)")
+    assert(is_Err(postgres.migrate(socket, user, "postgres", change, true)))
+    assert(count(socket, user) == 1)
+    let fd = as_Ok(postgres.connect(socket, user, "postgres"))
+    var params = Vec[str]()
+    push(inout params, "O'Reilly; SELECT 2; --")
+    push(inout params, " ✓")
+    let echo = as_Ok(postgres.query_params(fd, "SELECT $1::text || $2::text", params))
+    assert(not echo.failed and echo.rows == 1 and echo.scalar == params[0] + params[1])
+    assert(as_Ok(postgres.query(fd, "BEGIN")).status == "T")
+    let bad = as_Ok(postgres.query_params(fd, "SELECT $1::int + $2::int", params))
+    assert(bad.failed and bad.status == "E")
+    assert(as_Ok(postgres.query(fd, "ROLLBACK")).status == "I")
+    params[0] = "39"
+    params[1] = "3"
+    let total = as_Ok(postgres.query_params(fd, "SELECT $1::int + $2::int", params))
+    assert(not total.failed and total.status == "I" and total.scalar == "42")
+    params[1] = "a\0b"
+    assert(is_Err(postgres.query_params(fd, "SELECT $1 || $2", params)))
+    net.close(fd)
+    println("commit rollback fault reopen and parameter binding OK")
+}
+
+fn checked(value: Result[str, str]) -> str {
+    if is_Err(value) { fail(as_Err(value)) }
+    return as_Ok(value)
+}
+fn browser(binary: str, port: int) {
+    let ready = webdriver.firefox(binary, port, time.monotonic_ns() + 40000000000)
+    if is_Err(ready) { fail(as_Err(ready)) }
+    let s = as_Ok(ready)
+    let url = "{\"url\":\"data:text/html,<button onclick='this.textContent=42'>verify</button>\"}"
+    checked(webdriver.send(s, "POST", "/url", url))
+    let button = checked(webdriver.element(s, "button"))
+    checked(webdriver.send(s, "POST", button + "/click", "{}"))
+    let value = checked(webdriver.send(s, "GET", button + "/text", ""))
+    let screen = checked(webdriver.send(s, "GET", "/screenshot", ""))
+    checked(webdriver.quit(s))
+    assert(value == "\"42\"" and starts_with(screen, "\"iVBOR"))
+    println("Firefox", s.version, "screenshot OK")
+}
+pub struct Live { status: int }
+impl service.Handler for Live {
+    pub fn handle(inout self, req: http.Request) -> http.Response {
+        return as_Ok(http.json_response(self.status, req.body))
+    }
+}
+fn sample() -> http.Request { return http.Request("POST", "/", Vec[http.Header](), "{}") }
+
+fn main() {
+    var provider = service.stub()
+    provider.expect(sample(), 200, "{}")
+    var spans = Vec[service.Span]()
+    var live = Live(200)
+    let a = service.observe(inout provider, sample(), "42", "echo", inout spans)
+    let b = service.observe(inout live, sample(), "42", "echo", inout spans)
+    provider.finish()
+    assert(a.status == b.status and a.body == b.body and len(spans) == 2)
+    for span in spans { println(span.to_json()) }
+    if arg_count() == 0 { return }
+    if arg(0) == "wire" {
+        let fd = as_Ok(postgres.connect(arg(1), "tester", "local"))
+        var values = Vec[str]()
+        push(inout values, "a'b")
+        push(inout values, "")
+        let answer = postgres.query_params(fd, "SELECT $1 || $2", values)
+        net.close(fd)
+        if arg(2) == "success" {
+            let row = as_Ok(answer)
+            assert(row.scalar == "a'b" and not row.failed and row.status == "I")
+        } else { assert(is_Err(answer)) }
+    }
+    if arg(0) == "postgres" { database(arg(1), arg(2)) }
+    if arg(0) == "firefox" { browser(arg(1), parse_int(arg(2))) }
+    if arg(0) == "h2" {
+        let result = service.get_h2(arg(1), arg(2), arg(3), arg(4), arg(5))
+        if is_Err(result) { fail(as_Err(result)) }
+        let reply = as_Ok(move(result))
+        assert(reply.status == 200 and reply.body == "orders")
+        println("HTTP/2 OK")
+    }
+}

@@ -1,0 +1,71 @@
+import std.json
+import "../apps/stream.sd"
+
+// NDJSON transactions. Return -1 on malformed data, missing fields, negative
+// amounts, or signed overflow. An empty payload has a zero total.
+pub fn sum_active(payload: bytes) -> int {
+    var pos = 0
+    var total = 0
+    while pos < len(payload) {
+        var end = find_byte(payload, 10, pos)
+        if end < 0 { end = len(payload) }
+        let result = json.parse(payload[pos..end])
+        if is_Err(result) { return -1 }
+        let doc = as_Ok(move(result))
+        let flag = json.get(doc, 0, "active")
+        let amount = json.get(doc, 0, "amount")
+        if is_None(flag) or is_None(amount) { return -1 }
+        let enabled = json.boolean(doc, as_Some(flag))
+        let cents = json.integer(doc, as_Some(amount))
+        if is_None(enabled) or is_None(cents) { return -1 }
+        let n = as_Some(cents)
+        if n < 0 { return -1 }
+        if as_Some(enabled) {
+            if n > 9223372036854775807 - total { return -1 }
+            total += n
+        }
+        pos = end + 1
+    }
+    return total
+}
+
+struct Job { part: stream.Part, total: int, failed: bool }
+
+fn subtotal(i: int, fd: int, inout job: Job) {
+    match stream.load(fd, job.part) {
+        Err(msg) => { job.failed = true }
+        Ok(text) => { job.total = sum_active(text) }
+    }
+}
+
+fn sum_file(fd: int) -> int {
+    let size = file_size(fd)
+    if size < 8388608 or worker_count() == 1 { return sum_active(read_all(fd)) }
+    var offset = 0
+    var total = 0
+    while offset < size {
+        let result = stream.parts(fd, offset, size)
+        if is_Err(result) { fail("I/O error") }
+        let parts = as_Ok(move(result))
+        var jobs = Vec[Job]()
+        for part in parts {
+            push(inout jobs, Job(part, 0, false))
+            offset = part.stop
+        }
+        par_for(subtotal, fd, inout jobs)
+        for job in jobs {
+            if job.failed { fail("I/O error") }
+            if job.total < 0 or job.total > 9223372036854775807 - total { return -1 }
+            total += job.total
+        }
+    }
+    return total
+}
+
+fn main() {
+    let fd = open_read(arg(0))
+    if fd < 0 { fail("cannot open " + arg(0)) }
+    let total = sum_file(fd)
+    close(fd)
+    println(total)
+}

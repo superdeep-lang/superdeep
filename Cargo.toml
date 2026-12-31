@@ -1,0 +1,19 @@
+[package]
+name = "superdeep"
+default-run = "deep"
+version = "0.1.0-alpha.1"
+license = "MIT OR Apache-2.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "deep"
+path = "src/main.rs"
+
+[[bin]]
+name = "superdeep"
+path = "src/bin/superdeep.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

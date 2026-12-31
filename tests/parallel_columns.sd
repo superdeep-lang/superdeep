@@ -1,0 +1,16 @@
+struct P { x: int, v: int, flag: bool }
+fn advance(i: int, v: Vec[int], inout x: int) { x += v[i] }
+fn flip(i: int, seed: int, inout flag: bool) { flag = i % 3 == seed }
+
+fn main() {
+    var p = SoA[P]()
+    for i in 0..10007 { push(inout p, P(i, 2 * i, false)) }
+    for step in 0..8 { par_for(advance, p.v, inout p.x) }
+    par_for(flip, 1, inout p.flag)
+    for i in 0..len(p) {
+        assert(p.x[i] == 17 * i)
+        assert(p.v[i] == i * 2)
+        assert(p.flag[i] == (i % 3 == 1))
+    }
+    println(len(p))
+}

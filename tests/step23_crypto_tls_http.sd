@@ -1,0 +1,187 @@
+import std.crypto
+import std.tls
+import std.net
+import std.http
+import std.fs
+
+fn vectors() {
+    assert(crypto.sha256_hex("") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    assert(crypto.sha256_hex("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    assert(crypto.sha256_hex("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq") == "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1")
+    var million = ""
+    for i in 0..100000 { million += "aaaaaaaaaa" }
+    assert(crypto.sha256_hex(million) == "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0")
+    var key = ""
+    for i in 0..20 { key += "\x0b" }
+    assert(crypto.hmac_sha256_hex(key, "Hi There") == "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7")
+    assert(crypto.hmac_sha256_hex("Jefe", "what do ya want for nothing?") == "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843")
+    key = ""
+    for i in 0..131 { key += "\xaa" }
+    assert(crypto.hmac_sha256_hex(key, "Test Using Larger Than Block-Size Key - Hash Key First") == "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54")
+    let mac = crypto.hmac_sha256(key, "a\0b")
+    assert(len(mac) == 32 and crypto.ct_eq(mac, crypto.hmac_sha256(key, "a\0b")))
+    assert(not crypto.ct_eq(mac, crypto.sha256(key)) and not crypto.ct_eq("x", "xy"))
+    assert(not crypto.ct_eq("\0x", "\0y") and crypto.ct_eq("", ""))
+    assert(is_Err(crypto.random_bytes(-1)) and is_Err(crypto.random_bytes(16777217)))
+    assert(len(as_Ok(crypto.random_bytes(0))) == 0)
+    let data = as_Ok(crypto.random_bytes(1025))
+    assert(len(data) == 1025 and data != as_Ok(crypto.random_bytes(1025)))
+    let prefix = "HTTP/1.1 200 OK\r\n"
+    let chunks = "Transfer-Encoding: Chunked\r\n"
+    let suffixes = ["Content-Length: 3\r\n\r\nx", "Content-Length: 8388609\r\n\r\n", "Content-Length: 0\r\nContent-Length: 0\r\n\r\n", " bad: 1\r\n\r\n", "Transfer-Encoding: gzip\r\n\r\n"]
+    for suffix in suffixes {
+        assert(is_Err(http.parse_response(prefix + suffix)))
+    }
+    let bad_chunks = ["\r\nz\r\n", "\r\n1\r\nx\r\n", "Content-Length: 0\r\n\r\n0\r\n\r\n", "\r\n1\r\nxyz0\r\n\r\n", "\r\n800001\r\n"]
+    for bad in bad_chunks {
+        assert(is_Err(http.parse_response(prefix + chunks + bad)))
+    }
+    assert(is_Err(http.parse_response(prefix + million)))
+    assert(is_Err(http.parse_request("GET / HTTP/1.1\r\n\r\n")))
+    assert(is_Err(http.get("https://localhost/\r\nBad: x", 100)))
+    assert(is_Err(http.post_json("http://localhost/", "[", 100)))
+    let hinted = http.parse_response("HTTP/1.1 103 Early Hints\r\nX: y\r\n\r\n" + prefix + "Content-Length: 2\r\n\r\nok")
+    let final_response = as_Ok(move(hinted))
+    assert(final_response.body == "ok" and len(final_response.headers) == 1)
+    assert(is_Err(http.serialize(http.status(204, "invalid"))))
+    assert(is_Err(http.request_tls13("GET", "http://localhost", Vec[http.Header](), "", "", 100)))
+    let parsed = http.parse_response(prefix + chunks + "\r\n3;x=y\r\na\0b\r\n1\r\nc\r\n0\r\nExtra: 1\r\n\r\n")
+    let resp = as_Ok(move(parsed))
+    assert(resp.body == "a\0bc" and resp.status == 200)
+    assert(as_Some(http.header(resp.headers, "Transfer-Encoding")) == "Chunked")
+}
+
+fn dispatch(req: http.Request) -> http.Response {
+    var r = http.router()
+    http.add(inout r, "GET", "/users/:id", 1)
+    http.add(inout r, "GET", "/users/me", 2)
+    http.add(inout r, "POST", "/echo", 3)
+    http.add(inout r, "PUT", "/users/:id", 4)
+    http.add(inout r, "DELETE", "/users/:id", 5)
+    let id = http.resolve(r, req)
+    if id == 1 or id == 4 { return http.status(200, as_Some(http.param("/users/:id", req, "id"))) }
+    if id == 2 { return http.status(200, "self") }
+    if id == 3 {
+        let result = http.json_response(200, req.body)
+        if is_Err(result) { return http.status(400, "bad JSON") }
+        return as_Ok(move(result))
+    }
+    if id == 5 { return http.status(204, "") }
+    return http.status(404, "not found")
+}
+
+async fn handle(fd: int) {
+    let r = await http.read_request(fd, 5000)
+    if is_Ok(r) {
+        let request = as_Ok(move(r))
+        let response = dispatch(request)
+        let sent = await http.write_response(fd, move(response), 5000)
+        assert(is_Ok(sent))
+    }
+    net.close(fd)
+}
+
+fn descriptors() -> int {
+    let listing = fs.list_dir("/dev/fd")
+    let names = as_Ok(move(listing))
+    return len(names)
+}
+
+fn secure(host: str, count: int) {
+    let before = descriptors()
+    let listener = if arg_count() > 5 {
+        as_Ok(tls.listen_without_tickets(host, 0, arg(3), arg(4)))
+    } else { as_Ok(tls.listen_tls(host, 0, arg(3), arg(4))) }
+    println(as_Ok(tls.port(listener)))
+    flush()
+    for i in 0..count {
+        let c = tls.accept_tls(listener, 15000)
+        if is_Err(c) { continue }
+        let conn = as_Ok(c)
+        let req = http.read_tls(conn, 5000)
+        if is_Ok(req) {
+            let request = as_Ok(move(req))
+            assert(is_Ok(http.write_tls(conn, dispatch(request), 5000)))
+        }
+        assert(is_Ok(tls.close(conn)) and is_Err(tls.close(conn)))
+    }
+    assert(is_Ok(tls.close_listener(listener)))
+    assert(descriptors() == before)
+}
+
+async fn main() {
+    if arg_count() == 0 { vectors() println("step23 crypto HTTP OK") return }
+    if arg(0) == "server" {
+        let count = parse_int(arg(2))
+        if arg_count() > 3 { secure(arg(1), count) return }
+        let fd = as_Ok(net.listen(arg(1), 0))
+        println(as_Ok(net.port(fd)))
+        flush()
+        for i in 0..count {
+            let c = await net.async_accept(fd, 15000)
+            spawn handle(as_Ok(c))
+            if (i + 1) % 32 == 0 { async_join() }
+        }
+        net.close(fd)
+        async_join()
+        return
+    }
+    if arg(0) == "scoped" {
+        let before = descriptors()
+        let host = arg(1)
+        let port = parse_int(arg(2))
+        assert(is_Err(tls.client(arg(3) + ".missing")))
+        let cfg = as_Ok(tls.client(arg(3)))
+        assert(is_Err(tls.close(tls.Conn(cfg.id))))
+        assert(is_Err(tls.port(tls.Listener(cfg.id))))
+        assert(is_Err(http.request_tls13_with(cfg, "GET", "http://localhost", Vec[http.Header](), "", 100)))
+        assert(is_Err(tls.connect_with(cfg, host, port, "bad.invalid", 3000)))
+        for i in 0..2 {
+            let r = http.request_tls13_with(cfg, "GET", arg(4) + "/users/me", Vec[http.Header](), "", 4000)
+            let response = as_Ok(move(r))
+            assert(response.status == 200 and response.body == "self")
+        }
+        let peer = as_Ok(tls.connect_with(cfg, host, port, "localhost", 3000))
+        assert(is_Ok(tls.close_client(cfg)) and is_Err(tls.close_client(cfg)))
+        assert(is_Err(tls.connect_with(cfg, host, port, "localhost", 3000)))
+        assert(as_Ok(tls.version(peer)) == "TLSv1.3")
+        assert(is_Ok(tls.close(peer)) and descriptors() == before)
+        return
+    }
+    if arg(0) == "reject" {
+        let before = descriptors()
+        let r = tls.connect(arg(1), parse_int(arg(2)), arg(3), arg(4), 3000)
+        println(as_Err(r))
+        assert(descriptors() == before)
+        return
+    }
+    if arg(0) == "get" {
+        let r = http.get(arg(1), 3000)
+        let response = as_Ok(move(r))
+        println(response.body)
+        return
+    }
+    if arg(0) == "post" {
+        let r = http.post_json(arg(1), arg(2), 3000)
+        let response = as_Ok(move(r))
+        println(response.body)
+        return
+    }
+    // Darwin's first localhost lookup opens process-lifetime resolver
+    // descriptors. Only that fixture may establish a warm baseline.
+    let localhost = starts_with(arg(1), "https://localhost:")
+    let count = parse_int(arg(4))
+    assert(not localhost or count >= 2)
+    var initial = descriptors()
+    var h = Vec[http.Header]()
+    push(inout h, http.Header("Content-Type", "application/json"))
+    for i in 0..count {
+        let r = http.request("POST", arg(1), h, arg(2), arg(3), 5000)
+        if is_Err(r) { fail(as_Err(r)) }
+        let response = as_Ok(move(r))
+        assert(response.status == 200)
+        if i == 0 and localhost { initial = descriptors() }
+        else { assert(descriptors() == initial) }
+        println(response.body)
+    }
+}

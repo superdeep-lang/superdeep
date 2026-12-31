@@ -1,0 +1,35 @@
+import std.prop
+
+pub struct Limit { n: int }
+impl prop.Property[int] for Limit {
+    pub fn holds(self, input: int) -> bool { return input < self.n }
+}
+pub struct Length { n: int }
+impl prop.Property[str] for Length {
+    pub fn holds(self, input: str) -> bool { return len(input) < self.n }
+}
+pub struct Small { n: int }
+impl prop.Property[Vec[int]] for Small {
+    pub fn holds(self, input: Vec[int]) -> bool {
+        for v in input { if v > self.n { return false } }
+        return true
+    }
+}
+
+fn main() {
+    var a = prop.seed(37)
+    var b = prop.seed(37)
+    assert(prop.bytes(inout a, 256) == prop.bytes(inout b, 256))
+    assert(prop.bool(inout a) == prop.bool(inout b))
+    let s = prop.ascii_str(inout a, 64)
+    for c in s { assert(c >= 32 and c <= 126) }
+    assert(prop.shrink_int(Limit(7), 998) == 7)
+    assert(len(prop.shrink_str(Length(3), s)) == 3)
+    let v = prop.vec_int(inout a, 15, 27, 56)
+    let minimal = prop.shrink_vec(Small(6), v)
+    assert(len(minimal) == 1 and minimal[0] == 7)
+    prop.check_int(Limit(101), 6, 100, -100, 100)
+    prop.check_str(Length(65), 7, 100, 64)
+    prop.check_vec(Small(100), 8, 100, 8, 0, 100)
+    println("properties OK")
+}

@@ -1,0 +1,257 @@
+// Streaming MCP server for a bounded, balanced subset of HTML. Text is
+// kept in document order. No scripts, external entities or network I/O.
+import std.io
+import std.json
+
+// Store one element event per opening tag, with a range into the
+// concatenated document text. Query state depends only on nesting depth.
+struct Range { lo: int, hi: int }
+struct Tag { name: Range, id: Range, classes: Range }
+struct Node { tag: Tag, depth: int, start: int, end: int }
+struct Cursor { pos: int, texts: int, text: Vec[u8] }
+struct Page { html: str, nodes: Vec[Node], text: str, texts: int }
+struct Part { prefix: int, token: Range, direct: bool }
+struct State { parent: int, ancestors: int }
+
+fn peek(s: str, i: int) -> int {
+    if i >= 0 and i < len(s) { return s[i] }
+    return -1
+}
+fn span(s: str, start: int, end: int) -> str {
+    if start >= 0 and start <= end and end <= len(s) { return s[start..end] }
+    return ""
+}
+fn space(s: str, start: int) -> int {
+    var i = start
+    while i >= 0 and i < len(s) and s[i] <= 32 { i += 1 }
+    return i
+}
+fn name_end(s: str, start: int) -> int {
+    var i = start
+    while i >= 0 and i < len(s) {
+        let ch = s[i]
+        if ch <= 32 or ch == '=' or ch == '>' or ch == '/' { break }
+        i += 1
+    }
+    return i
+}
+fn children(s: str, tag: str, inout r: Cursor, inout nodes: Vec[Node], depth: int) -> Result[bool, str] {
+    if depth > 96 { return Result.Err("nesting limit") }
+    var closed = depth == 0
+    while r.pos < len(s) {
+        if r.texts + len(nodes) >= 100000 { return Result.Err("node limit") }
+        if peek(s, r.pos) != '<' {
+            var end = find_byte(s, '<', r.pos)
+            if end < 0 { end = len(s) }
+            let text = span(s, r.pos, end)
+            r.pos = end
+            r.texts += 1
+            extend_bytes(inout r.text, text)
+        } else if peek(s, r.pos + 1) == '/' {
+            let start = r.pos + 2
+            let end = name_end(s, start)
+            let last = space(s, end)
+            if depth == 0 or tag != span(s, start, end) or peek(s, last) != '>' { return Result.Err("unexpected closing tag") }
+            r.pos = last + 1
+            closed = true
+            break
+        } else if span(s, r.pos, r.pos + 4) == "<!--" {
+            var i = r.pos + 4
+            while i < len(s) and span(s, i, i + 3) != "-->" { i += 1 }
+            if i >= len(s) { return Result.Err("unclosed comment") }
+            r.pos = i + 3
+        } else {
+            let start = r.pos + 1
+            var p = name_end(s, start)
+            if p == start { return Result.Err("missing tag") }
+            let name = span(s, start, p)
+            var item = Tag(Range(start, p), Range(0, 0), Range(0, 0))
+            var leaf = name == "br" or name == "hr" or name == "img" or name == "meta" or name == "input" or name == "link"
+            while true {
+                p = space(s, p)
+                if peek(s, p) == '/' { leaf = true p += 1 }
+                if peek(s, p) == '>' { break }
+                let end = name_end(s, p)
+                if p == end { return Result.Err("invalid attribute") }
+                let key = span(s, p, end)
+                p = space(s, end)
+                if peek(s, p) == '=' {
+                    p = space(s, p + 1)
+                    let quote = peek(s, p)
+                    var finish = p
+                    if quote == 34 or quote == 39 {
+                        p += 1
+                        finish = find_byte(s, quote, p)
+                        if finish < 0 { return Result.Err("unclosed quote") }
+                    } else { finish = name_end(s, p) }
+                    let value = Range(p, finish)
+                    if key == "id" { item.id = value }
+                    if key == "class" { item.classes = value }
+                    p = finish
+                    if quote == 34 or quote == 39 { p += 1 }
+                }
+            }
+            r.pos = p + 1
+            let pos = len(nodes)
+            let start_text = len(r.text)
+            push(inout nodes, Node(move item, depth, start_text, start_text))
+            if not leaf {
+                let complete = children(s, name, inout r, inout nodes, depth + 1)?
+                if pos < 0 or pos >= len(nodes) { return Result.Err("invalid element") }
+                nodes[pos].end = len(r.text)
+            }
+        }
+    }
+    if not closed { return Result.Err("unclosed tag") }
+    return Result.Ok(true)
+}
+fn parse_html(html: str) -> Result[Page, str] {
+    var nodes = Vec[Node]()
+    var r = Cursor(0, 0, Vec[u8]())
+    reserve(inout nodes, if len(html) < 655360 { len(html) / 20 } else { 32768 })
+    let complete = children(html, "", inout r, inout nodes, 0)?
+    let content = byte_string(r.text)
+    return Result.Ok(Page(html, move nodes, content, r.texts))
+}
+
+fn selector(s: str) -> Vec[Part] {
+    var parts = Vec[Part]()
+    var i = space(s, 0)
+    while i < len(s) {
+        let direct = peek(s, i) == '>'
+        if direct {
+            if len(parts) == 0 { return Vec[Part]() }
+            i = space(s, i + 1)
+        }
+        let end = name_end(s, i)
+        if i == end or len(parts) >= 32 { return Vec[Part]() }
+        let prefix = peek(s, i)
+        if prefix == '#' or prefix == '.' { i += 1 }
+        push(inout parts, Part(prefix, Range(i, end), direct))
+        i = space(s, end)
+    }
+    return move parts
+}
+fn same(html: str, a: Range, query: str, b: Range) -> bool {
+    if a.hi - a.lo != b.hi - b.lo { return false }
+    return span(html, a.lo, a.hi) == span(query, b.lo, b.hi)
+}
+fn matches(html: str, tag: Tag, query: str, part: Part) -> bool {
+    let wanted = part.token
+    if wanted.lo == wanted.hi { return false }
+    if part.prefix == '#' { return same(html, tag.id, query, wanted) }
+    if part.prefix != '.' { return same(html, tag.name, query, wanted) }
+    let end = tag.classes.hi
+    let size = end - tag.classes.lo
+    if size < wanted.hi - wanted.lo { return false }
+    if size == wanted.hi - wanted.lo { return same(html, tag.classes, query, wanted) }
+    var i = tag.classes.lo
+    while i < end {
+        if peek(html, i) <= 32 { i += 1 }
+        else {
+            let start = i
+            while i < end and peek(html, i) > 32 { i += 1 }
+            if same(html, Range(start, i), query, wanted) { return true }
+        }
+    }
+    return false
+}
+
+// Two bitsets encode all prefixes matched at the parent and at any
+// ancestor. A node is emitted once even with repeated matching ancestors.
+fn select_text(page: Page, query: str, parts: Vec[Part]) -> str {
+    var stack = Vec[State]()
+    push(inout stack, State(0, 0))
+    var out = Vec[u8]()
+    for j in 0..len(page.nodes) {
+        let depth = page.nodes[j].depth
+        if depth < 0 or depth >= len(stack) { fail("invalid element depth") }
+        let prior = stack[depth]
+        var active = 0
+        for i in 0..len(parts) {
+            let source = if parts[i].direct { prior.parent } else { prior.ancestors }
+            if (i == 0 or (source & (1 << (i - 1))) != 0) and matches(page.html, page.nodes[j].tag, query, parts[i]) {
+                active |= 1 << i
+            }
+        }
+        if len(parts) > 0 and (active & (1 << (len(parts) - 1))) != 0 {
+            if len(out) > 0 { push(inout out, u8(10)) }
+            extend_bytes(inout out, span(page.text, page.nodes[j].start, page.nodes[j].end))
+        }
+        let next = State(active, prior.ancestors | active)
+        let child = depth + 1
+        if child >= 0 and child < len(stack) { stack[child] = next }
+        else { push(inout stack, next) }
+    }
+    return byte_string(out)
+}
+
+fn field(doc: json.Doc, id: int, key: str) -> int {
+    let v = json.get(doc, id, key)
+    if is_None(v) { return -1 }
+    return as_Some(v)
+}
+fn string(doc: json.Doc, id: int, key: str) -> str {
+    let v = json.string(doc, field(doc, id, key))
+    if is_None(v) { return "" }
+    return as_Some(v)
+}
+fn error(id: str, code: int, message: str) -> str {
+    return "{\"jsonrpc\":\"2.0\",\"id\":" + id + ",\"error\":{\"code\":" + to_str(code) + ",\"message\":" + json.quote(message) + "}}"
+}
+fn schema(name: str, key: str) -> str {
+    var fields = ""
+    if key != "" { fields = ",\"properties\":{" + json.quote(key) + ":{\"type\":\"string\"}},\"required\":[" + json.quote(key) + "]" }
+    return "{\"name\":" + json.quote(name) + ",\"inputSchema\":{\"type\":\"object\"" + fields + "}}"
+}
+fn request(line: str, inout page: Page) -> str {
+    let parsed = json.parse(line)
+    if is_Err(parsed) { return error("null", -32700, "Parse error") }
+    let doc = as_Ok(move parsed)
+    let raw = json.raw(doc, field(doc, 0, "id"))
+    let method = string(doc, 0, "method")
+    if string(doc, 0, "jsonrpc") != "2.0" or method == "" { return error("null", -32600, "Invalid Request") }
+    if is_None(raw) { return "" }
+    let id = as_Some(raw)
+    let prefix = "{\"jsonrpc\":\"2.0\",\"id\":" + id + ",\"result\":"
+    if method == "initialize" {
+        return prefix + "{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"superdeep-dom\",\"version\":\"1.0\"}}}"
+    }
+    if method == "tools/list" {
+        return prefix + "{\"tools\":[" + schema("parse_html", "html") + "," + schema("query_selector", "selector") + "," + schema("extract_text", "") + "," + schema("dom_stats", "") + "]}}"
+    }
+    if method != "tools/call" { return error(id, -32601, "Method not found") }
+    let params = field(doc, 0, "params")
+    let name = string(doc, params, "name")
+    let args = field(doc, params, "arguments")
+    var result = ""
+    if name == "parse_html" {
+        let text = json.string(doc, field(doc, args, "html"))
+        if is_None(text) { return error(id, -32602, "Expected html") }
+        let next = parse_html(as_Some(text))
+        if is_Err(next) { return error(id, -32602, as_Err(next)) }
+        page = as_Ok(move next)
+        result = "parsed " + to_str(len(page.nodes))
+    } else if name == "dom_stats" {
+        result = "elements=" + to_str(len(page.nodes)) + " text=" + to_str(page.texts)
+    } else if name == "query_selector" or name == "extract_text" {
+        if name == "extract_text" { result = page.text }
+        else {
+            let query = string(doc, args, "selector")
+            let parts = selector(query)
+            if len(parts) == 0 { return error(id, -32602, "Invalid selector") }
+            result = select_text(page, query, parts)
+        }
+    } else { return error(id, -32602, "Unknown tool") }
+    return prefix + "{\"content\":[{\"type\":\"text\",\"text\":" + json.quote(result) + "}]}}"
+}
+fn main() {
+    var input = io.buffered(0, 4194304)
+    var page = as_Ok(parse_html(""))
+    while true {
+        let line = as_Ok(io.read_line(inout input))
+        if len(line) == 0 { break }
+        let response = request(line, inout page)
+        if response != "" { println(response) flush() }
+    }
+}

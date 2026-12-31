@@ -1,0 +1,401 @@
+import lexer
+
+// Recursive descent recognizer. Retain the original spans for the printer.
+pub struct Parser { file: str, source: str, tokens: Vec[lexer.Token], i: int, depth: int }
+
+fn here(p: Parser) -> lexer.Tag { return p.tokens[p.i].tag }
+fn before_line(p: Parser) -> bool { return p.tokens[p.i].newline }
+fn problem(p: Parser, why: str) { lexer.error(p.file, p.source, int(p.tokens[p.i].lo), why) }
+
+fn enter(inout p: Parser) {
+    if p.depth >= 128 { problem(p, "syntax nesting limit") }
+    p.depth += 1
+}
+
+fn accept(inout p: Parser, text: lexer.Tag) -> bool {
+    if here(p) != text { return false }
+    p.i += 1
+    return true
+}
+
+fn need(inout p: Parser, expected: lexer.Tag, text: str) {
+    if not accept(inout p, expected) { problem(p, "expected " + text) }
+}
+
+fn name(inout p: Parser) {
+    let t = here(p)
+    if p.tokens[p.i].kind != lexer.Kind.Word or
+    t == lexer.Tag.Fn or t == lexer.Tag.Dyn or t == lexer.Tag.Let or t == lexer.Tag.Var or t == lexer.Tag.Inout or t == lexer.Tag.If or t == lexer.Tag.Else or
+    t == lexer.Tag.For or t == lexer.Tag.In or t == lexer.Tag.While or t == lexer.Tag.Return or t == lexer.Tag.Break or t == lexer.Tag.Continue or
+    t == lexer.Tag.Struct or t == lexer.Tag.Enum or t == lexer.Tag.True or t == lexer.Tag.False or t == lexer.Tag.And or t == lexer.Tag.Or or
+    t == lexer.Tag.Not or t == lexer.Tag.Import or t == lexer.Tag.Arena or t == lexer.Tag.Pub or t == lexer.Tag.Match or t == lexer.Tag.Impl or
+    t == lexer.Tag.Trait or t == lexer.Tag.Async or t == lexer.Tag.Await or (t == lexer.Tag.Spawn and (p.i == 0 or (p.tokens[p.i - 1].tag != lexer.Tag.Dot and p.tokens[p.i - 1].tag != lexer.Tag.Fn))) or t == lexer.Tag.Verified or
+    t == lexer.Tag.Requires or t == lexer.Tag.Ensures { problem(p, "expected identifier") }
+    p.i += 1
+}
+
+fn type_name(inout p: Parser) {
+    enter(inout p)
+    if accept(inout p, lexer.Tag.Fn) {
+        need(inout p, lexer.Tag.LParen, "(")
+        if not accept(inout p, lexer.Tag.RParen) {
+            type_name(inout p)
+            while accept(inout p, lexer.Tag.Comma) { type_name(inout p) }
+            need(inout p, lexer.Tag.RParen, ")")
+        }
+        if accept(inout p, lexer.Tag.Arrow) { type_name(inout p) }
+    } else if accept(inout p, lexer.Tag.Dyn) { type_name(inout p) }
+    else if accept(inout p, lexer.Tag.LSquare) {
+        type_name(inout p)
+        need(inout p, lexer.Tag.RSquare, "]")
+    } else {
+        name(inout p)
+        if accept(inout p, lexer.Tag.Dot) { name(inout p) }
+        if accept(inout p, lexer.Tag.LSquare) {
+            type_name(inout p)
+            while accept(inout p, lexer.Tag.Comma) { type_name(inout p) }
+            need(inout p, lexer.Tag.RSquare, "]")
+        }
+    }
+    p.depth -= 1
+}
+
+fn generics(inout p: Parser, bounds: bool) {
+    if not accept(inout p, lexer.Tag.LSquare) { return }
+    while true {
+        name(inout p)
+        if bounds and accept(inout p, lexer.Tag.Colon) { type_name(inout p) }
+        if not accept(inout p, lexer.Tag.Comma) { break }
+    }
+    need(inout p, lexer.Tag.RSquare, "]")
+}
+
+fn priority(op: lexer.Tag) -> int {
+    if op == lexer.Tag.Or or op == lexer.Tag.OrOr { return 1 }
+    if op == lexer.Tag.And or op == lexer.Tag.AndAnd { return 2 }
+    if op == lexer.Tag.Equal or op == lexer.Tag.Unequal { return 3 }
+    if op == lexer.Tag.Less or op == lexer.Tag.Greater or op == lexer.Tag.LessEq or op == lexer.Tag.GreaterEq { return 4 }
+    if op == lexer.Tag.Pipe { return 5 }
+    if op == lexer.Tag.Caret { return 6 }
+    if op == lexer.Tag.Amp { return 7 }
+    if op == lexer.Tag.Shl or op == lexer.Tag.Shr { return 8 }
+    if op == lexer.Tag.Plus or op == lexer.Tag.Minus { return 9 }
+    if op == lexer.Tag.Star or op == lexer.Tag.Slash or op == lexer.Tag.Percent { return 10 }
+    return 0
+}
+
+fn items(inout p: Parser, end: lexer.Tag, text: str, args: bool) {
+    while here(p) != end {
+        if args { accept(inout p, lexer.Tag.Inout) }
+        expr(inout p, 1)
+        if not accept(inout p, lexer.Tag.Comma) { break }
+    }
+    need(inout p, end, text)
+}
+
+fn condition(inout p: Parser, value: bool) {
+    while true {
+        need(inout p, lexer.Tag.If, "if")
+        expr(inout p, 1)
+        block(inout p)
+        if not accept(inout p, lexer.Tag.Else) {
+            if value { problem(p, "expected else in value expression") }
+            return
+        }
+        if here(p) != lexer.Tag.If { block(inout p) return }
+    }
+}
+
+fn cases(inout p: Parser) {
+    need(inout p, lexer.Tag.Match, "match")
+    expr(inout p, 1)
+    need(inout p, lexer.Tag.LBrace, "{")
+    var count = 0
+    while not accept(inout p, lexer.Tag.RBrace) {
+        count += 1
+        if count > 128 { problem(p, "too many match arms") }
+        name(inout p)
+        if accept(inout p, lexer.Tag.LParen) { name(inout p) need(inout p, lexer.Tag.RParen, ")") }
+        need(inout p, lexer.Tag.FatArrow, "=>")
+        if here(p) == lexer.Tag.LBrace { block(inout p) } else { expr(inout p, 1) }
+        accept(inout p, lexer.Tag.Comma)
+    }
+}
+
+fn spelling(p: Parser) -> str {
+    let token = p.tokens[p.i]
+    return p.source[int(token.lo)..int(token.hi)]
+}
+
+fn holes(p: Parser) {
+    let s = spelling(p)
+    if s[0] != 'f' { return }
+    var i = 2
+    while i < len(s) - 1 {
+        if s[i] == '\\' { i += 2 continue }
+        if s[i] != '{' { i += 1 continue }
+        if s[i + 1] == '{' { i += 2 continue }
+        let end = lexer.hole_end(p.file, s, i + 1)
+        let part = s[i + 1..end]
+        let tokens = lexer.scan(p.file, part)
+        var inner = Parser(p.file, part, move(tokens), 0, p.depth)
+        expr(inout inner, 1)
+        if here(inner) != lexer.Tag.Eof { problem(inner, "invalid interpolation") }
+        i = end + 1
+    }
+}
+
+fn atom(inout p: Parser) {
+    let t = here(p)
+    let kind = p.tokens[p.i].kind
+    if kind == lexer.Kind.Text { holes(p) }
+    if kind == lexer.Kind.Number or kind == lexer.Kind.Text or kind == lexer.Kind.Byte or t == lexer.Tag.True or t == lexer.Tag.False {
+        p.i += 1
+    } else if accept(inout p, lexer.Tag.LParen) {
+        expr(inout p, 1)
+        need(inout p, lexer.Tag.RParen, ")")
+    } else if accept(inout p, lexer.Tag.LSquare) { items(inout p, lexer.Tag.RSquare, "]", false) }
+    else if t == lexer.Tag.If { condition(inout p, true) }
+    else if t == lexer.Tag.Match { cases(inout p) }
+    else if t == lexer.Tag.Minus or t == lexer.Tag.Tilde or t == lexer.Tag.Bang or t == lexer.Tag.Not or t == lexer.Tag.Await or t == lexer.Tag.Spawn {
+        p.i += 1
+        expr(inout p, 11)
+    } else if t == lexer.Tag.Move and p.tokens[p.i + 1].kind == lexer.Kind.Word and not p.tokens[p.i + 1].newline {
+        p.i += 1
+        name(inout p)
+    } else if t == lexer.Tag.Move and (p.tokens[p.i + 1].tag == lexer.Tag.Pipe or p.tokens[p.i + 1].tag == lexer.Tag.OrOr) {
+        p.i += 1
+        expr(inout p, 11)
+    } else if t == lexer.Tag.Pipe or t == lexer.Tag.OrOr {
+        p.i += 1
+        if t == lexer.Tag.Pipe {
+            while true {
+                accept(inout p, lexer.Tag.Inout)
+                name(inout p)
+                if accept(inout p, lexer.Tag.Colon) { type_name(inout p) }
+                if not accept(inout p, lexer.Tag.Comma) { break }
+            }
+            need(inout p, lexer.Tag.Pipe, "|")
+        }
+        if accept(inout p, lexer.Tag.Arrow) { type_name(inout p) }
+        if here(p) == lexer.Tag.LBrace { block(inout p) } else { expr(inout p, 1) }
+    } else if (t == lexer.Tag.Forall or t == lexer.Tag.Exists) and p.i + 2 < len(p.tokens) and p.tokens[p.i + 2].tag == lexer.Tag.In {
+        p.i += 1
+        name(inout p)
+        need(inout p, lexer.Tag.In, "in")
+        expr(inout p, 1)
+        need(inout p, lexer.Tag.Range, "..")
+        expr(inout p, 1)
+        need(inout p, lexer.Tag.FatArrow, "=>")
+        expr(inout p, 1)
+    } else { name(inout p) }
+}
+
+fn expr(inout p: Parser, min: int) {
+    enter(inout p)
+    atom(inout p)
+    while not before_line(p) {
+        if accept(inout p, lexer.Tag.Question) { continue }
+        if accept(inout p, lexer.Tag.Dot) { name(inout p) continue }
+        if accept(inout p, lexer.Tag.LParen) { items(inout p, lexer.Tag.RParen, ")", true) continue }
+        if accept(inout p, lexer.Tag.LSquare) {
+            if here(p) == lexer.Tag.Fn or here(p) == lexer.Tag.Dyn { type_name(inout p) }
+            else { expr(inout p, 1) }
+            if accept(inout p, lexer.Tag.Range) { expr(inout p, 1) }
+            else { while accept(inout p, lexer.Tag.Comma) { type_name(inout p) } }
+            need(inout p, lexer.Tag.RSquare, "]")
+            continue
+        }
+        let prec = priority(here(p))
+        if prec < min { break }
+        p.i += 1
+        expr(inout p, prec + 1)
+    }
+    p.depth -= 1
+}
+
+fn statement(inout p: Parser) {
+    if accept(inout p, lexer.Tag.Let) or accept(inout p, lexer.Tag.Var) {
+        name(inout p)
+        if accept(inout p, lexer.Tag.Colon) { type_name(inout p) }
+        need(inout p, lexer.Tag.Assign, "=")
+        expr(inout p, 1)
+    } else if accept(inout p, lexer.Tag.For) {
+        name(inout p)
+        need(inout p, lexer.Tag.In, "in")
+        expr(inout p, 1)
+        if accept(inout p, lexer.Tag.Range) { expr(inout p, 1) }
+        block(inout p)
+    } else if accept(inout p, lexer.Tag.While) { expr(inout p, 1) block(inout p) }
+    else if accept(inout p, lexer.Tag.Arena) { block(inout p) }
+    else if here(p) == lexer.Tag.If { condition(inout p, false) }
+    else if here(p) == lexer.Tag.Match { cases(inout p) }
+    else if accept(inout p, lexer.Tag.Break) or accept(inout p, lexer.Tag.Continue) { return }
+    else if accept(inout p, lexer.Tag.Return) {
+        if not before_line(p) and here(p) != lexer.Tag.RBrace and here(p) != lexer.Tag.Semi { expr(inout p, 1) }
+    } else {
+        expr(inout p, 1)
+        let op = here(p)
+        if not before_line(p) and (op == lexer.Tag.Assign or op == lexer.Tag.PlusEq or op == lexer.Tag.MinusEq or op == lexer.Tag.StarEq or op == lexer.Tag.SlashEq or
+            op == lexer.Tag.ModEq or op == lexer.Tag.AmpEq or op == lexer.Tag.PipeEq or op == lexer.Tag.CaretEq) {
+            p.i += 1
+            expr(inout p, 1)
+        }
+    }
+}
+
+fn block(inout p: Parser) {
+    enter(inout p)
+    need(inout p, lexer.Tag.LBrace, "{")
+    while not accept(inout p, lexer.Tag.RBrace) {
+        if here(p) == lexer.Tag.Eof { problem(p, "missing }") }
+        statement(inout p)
+        accept(inout p, lexer.Tag.Semi)
+    }
+    p.depth -= 1
+}
+
+fn contract(inout p: Parser) {
+    need(inout p, lexer.Tag.LParen, "(")
+    expr(inout p, 1)
+    need(inout p, lexer.Tag.RParen, ")")
+}
+
+fn function(inout p: Parser, method: bool, signature: bool, foreign: bool) {
+    let start = p.i
+    while here(p) != lexer.Tag.Fn {
+        let mod = here(p)
+        if mod != lexer.Tag.Async and mod != lexer.Tag.Verified and mod != lexer.Tag.NoPanic and mod != lexer.Tag.Pure and mod != lexer.Tag.Total and mod != lexer.Tag.Checked {
+            problem(p, "expected fn")
+        }
+        for j in start..p.i { if mod == p.tokens[j].tag { problem(p, "duplicate modifier") } }
+        p.i += 1
+    }
+    p.i += 1
+    name(inout p)
+    generics(inout p, true)
+    need(inout p, lexer.Tag.LParen, "(")
+    var receiver = method
+    while here(p) != lexer.Tag.RParen {
+        if not accept(inout p, lexer.Tag.Inout) and here(p) == lexer.Tag.Move and p.tokens[p.i + 1].tag != lexer.Tag.Colon { p.i += 1 }
+        if receiver { need(inout p, lexer.Tag.Self, "self") receiver = false }
+        else { name(inout p) need(inout p, lexer.Tag.Colon, ":") type_name(inout p) }
+        if not accept(inout p, lexer.Tag.Comma) { break }
+    }
+    if receiver { problem(p, "missing receiver") }
+    need(inout p, lexer.Tag.RParen, ")")
+    if accept(inout p, lexer.Tag.Arrow) { type_name(inout p) }
+    while accept(inout p, lexer.Tag.Requires) or accept(inout p, lexer.Tag.Ensures) { contract(inout p) }
+    if foreign { need(inout p, lexer.Tag.Semi, ";") return }
+    if signature and here(p) != lexer.Tag.LBrace { accept(inout p, lexer.Tag.Semi) } else { block(inout p) }
+}
+
+fn record(inout p: Parser, variants: bool) {
+    p.i += 1
+    name(inout p)
+    generics(inout p, false)
+    need(inout p, lexer.Tag.LBrace, "{")
+    while here(p) != lexer.Tag.RBrace {
+        if not variants and here(p) == lexer.Tag.Invariant and p.tokens[p.i + 1].tag == lexer.Tag.LParen {
+            p.i += 1
+            contract(inout p)
+        } else {
+            name(inout p)
+            if not variants { need(inout p, lexer.Tag.Colon, ":") type_name(inout p) }
+            else if accept(inout p, lexer.Tag.LParen) { type_name(inout p) need(inout p, lexer.Tag.RParen, ")") }
+        }
+        if not accept(inout p, lexer.Tag.Comma) and here(p) != lexer.Tag.Invariant { break }
+    }
+    need(inout p, lexer.Tag.RBrace, "}")
+}
+
+fn declaration(inout p: Parser) {
+    var exported = accept(inout p, lexer.Tag.Pub)
+    var linked = false
+    while here(p) == lexer.Tag.At {
+        p.i += 1
+        let attr = spelling(p)
+        if attr == "derive" { p.i -= 1 break }
+        if attr != "link" and attr != "link_framework" { problem(p, "expected link or derive") }
+        linked = true
+        p.i += 1
+        need(inout p, lexer.Tag.LParen, "(")
+        let s = spelling(p)
+        if p.tokens[p.i].kind != lexer.Kind.Text or len(s) < 3 { problem(p, "expected link name") }
+        for j in 1..len(s) - 1 {
+            let c = s[j]
+            if not ((c >= 'a' and c <= 'z') or (c >= 'A' and c <= 'Z') or (c >= '0' and c <= '9') or
+                (j > 1 and (c == '_' or c == '+' or c == '-' or c == '.'))) { problem(p, "invalid link name") }
+        }
+        p.i += 1
+        if accept(inout p, lexer.Tag.Comma) {
+            let os = spelling(p)
+            if os != "\"macos\"" and (os != "\"linux\"" or attr == "link_framework") { problem(p, "invalid link platform") }
+            p.i += 1
+        }
+        need(inout p, lexer.Tag.RParen, ")")
+    }
+    if linked and not exported { exported = accept(inout p, lexer.Tag.Pub) }
+    if linked or spelling(p) == "extern" {
+        if spelling(p) != "extern" { problem(p, "expected extern") }
+        p.i += 1
+        if spelling(p) != "\"C\"" { problem(p, "expected C ABI") }
+        p.i += 1
+        if here(p) != lexer.Tag.Fn { problem(p, "expected fn") }
+        function(inout p, false, false, true)
+        return
+    }
+    if accept(inout p, lexer.Tag.At) {
+        if spelling(p) != "derive" { problem(p, "expected derive") }
+        p.i += 1
+        need(inout p, lexer.Tag.LParen, "(")
+        var seen = 0
+        while true {
+            let item = spelling(p)
+            var flag = 0
+            if item == "Eq" { flag = 1 }
+            if item == "Debug" { flag = 2 }
+            if item == "Json" { flag = 4 }
+            if flag == 0 or (seen & flag) != 0 { problem(p, "invalid derive") }
+            seen |= flag
+            p.i += 1
+            if not accept(inout p, lexer.Tag.Comma) { break }
+        }
+        need(inout p, lexer.Tag.RParen, ")")
+        if not exported { exported = accept(inout p, lexer.Tag.Pub) }
+        if here(p) != lexer.Tag.Struct and here(p) != lexer.Tag.Enum { problem(p, "expected struct or enum") }
+    }
+    if not exported and accept(inout p, lexer.Tag.Import) {
+        if p.tokens[p.i].kind == lexer.Kind.Text { p.i += 1 }
+        else {
+            name(inout p)
+            while accept(inout p, lexer.Tag.Dot) { name(inout p) }
+        }
+        accept(inout p, lexer.Tag.Semi)
+    } else if here(p) == lexer.Tag.Enum or here(p) == lexer.Tag.Struct {
+        let variants = here(p) == lexer.Tag.Enum
+        record(inout p, variants)
+    } else if here(p) == lexer.Tag.Trait or (not exported and here(p) == lexer.Tag.Impl) {
+        let signature = here(p) == lexer.Tag.Trait
+        p.i += 1
+        if signature { name(inout p) }
+        generics(inout p, false)
+        if not signature {
+            type_name(inout p)
+            if accept(inout p, lexer.Tag.For) { type_name(inout p) }
+        }
+        need(inout p, lexer.Tag.LBrace, "{")
+        if signature and here(p) == lexer.Tag.RBrace { problem(p, "expected method") }
+        while not accept(inout p, lexer.Tag.RBrace) {
+            if not signature { accept(inout p, lexer.Tag.Pub) }
+            function(inout p, true, signature, false)
+        }
+    } else { function(inout p, false, false, false) }
+}
+
+pub fn parse(file: str, source: str) -> Parser {
+    let tokens = lexer.scan(file, source)
+    var p = Parser(file, source, move(tokens), 0, 0)
+    while here(p) != lexer.Tag.Eof { declaration(inout p) }
+    return move(p)
+}

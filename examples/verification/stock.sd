@@ -1,0 +1,13 @@
+// Commit must observe the current stock even after a successful read.
+pub fn commit(observed: int, current: int) -> int requires(observed >= 0) requires(current >= 0) {
+    if observed > 0 and current > 0 { return 1 }
+    return 0
+}
+
+// A small, separately targetable module function for mutation experiments.
+pub fn charge(units: int, member: bool) -> int {
+    if units == 0 { return 0 }
+    var cost = units + 5
+    if member and units < 3 { cost -= 2 }
+    return cost
+}

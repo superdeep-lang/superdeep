@@ -1,0 +1,33 @@
+// Four disjoint root shards. No per-file allocation or work queue.
+import std.thread
+import std.fs
+
+fn plus(a: fs.Usage, b: fs.Usage) -> fs.Usage {
+    if b.files > 9223372036854775807 - a.files or b.bytes_used > 9223372036854775807 - a.bytes_used {
+        fail("directory usage overflow")
+    }
+    return fs.Usage(a.files + b.files, a.bytes_used + b.bytes_used)
+}
+fn main() {
+    let root = if arg_count() > 0 { arg(0) } else { "." }
+    let entries = as_Ok(fs.inventory(root))
+    let a = entries
+    let b = entries
+    let c = entries
+    let x = thread.spawn(move || -> fs.Usage { return as_Ok(fs.usage_shard(a, 0, 4)) })
+    let y = thread.spawn(move || -> fs.Usage { return as_Ok(fs.usage_shard(b, 1, 4)) })
+    let z = thread.spawn(move || -> fs.Usage { return as_Ok(fs.usage_shard(c, 2, 4)) })
+    let first = as_Ok(fs.usage_shard(entries, 3, 4))
+    let second = thread.join(move x)
+    let third = thread.join(move y)
+    let fourth = thread.join(move z)
+    let result = plus(plus(first, second), plus(third, fourth))
+    let files = result.files
+    let size = result.bytes_used
+    if arg_count() > 1 and arg(1) == "--json" {
+        println("{\"files\":" + to_str(files) + ",\"bytes\":" + to_str(size) + "}")
+    } else {
+        println("FILES\tBYTES\tDIRECTORY")
+        println(to_str(files) + "\t" + to_str(size) + "\t" + root)
+    }
+}

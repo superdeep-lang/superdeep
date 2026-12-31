@@ -1,0 +1,7 @@
+pure total fn score(data: bytes) -> int {
+    return data.filter(|b| b >= 97 and b <= 122).map(|b| b * 3 + 1).sum()
+}
+
+fn main() {
+    println(score(read_file(arg(0))))
+}

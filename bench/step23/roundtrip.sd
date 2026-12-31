@@ -1,0 +1,79 @@
+import std.fs
+import std.net
+import std.http
+import std.tls
+
+@derive(Json)
+struct Payload { id: int, text: str }
+
+fn echo(request: http.Request) -> http.Response {
+    var routes = http.router()
+    http.add(inout routes, "POST", "/echo", 1)
+    if http.resolve(routes, request) != 1 { return http.status(404, "") }
+    let parsed = Payload.from_json(request.body)
+    if is_Err(parsed) { return http.status(400, "") }
+    let msg = as_Ok(parsed)
+    var response = http.status(200, msg.to_json())
+    push(inout response.headers, http.Header("Content-Type", "application/json"))
+    return move(response)
+}
+
+async fn handle(fd: int) {
+    let r = await http.read_request(fd, 5000)
+    let request = as_Ok(move(r))
+    let response = echo(request)
+    let sent = await http.write_response(fd, move(response), 5000)
+    assert(is_Ok(sent))
+    net.close(fd)
+}
+
+fn client(url: str, ca: str, count: int) {
+    var h = Vec[http.Header]()
+    push(inout h, http.Header("Content-Type", "application/json"))
+    let scoped = arg_count() == 4 and ca != ""
+    var config = tls.Client(0)
+    if scoped { config = as_Ok(tls.client(ca)) }
+    for i in 0..count {
+        let body = Payload(i, "Superdeep loopback").to_json()
+        if ca == "" {
+            let r = http.request("POST", url, h, body, "", 5000)
+            if is_Err(r) { fail(as_Err(r)) }
+            let response = as_Ok(move(r))
+            assert(response.status == 200)
+            println(response.body)
+        } else {
+            let r = if scoped { http.request_tls13_with(config, "POST", url, h, body, 5000) } else { http.request_tls13("POST", url, h, body, ca, 5000) }
+            if is_Err(r) { fail(as_Err(r)) }
+            let response = as_Ok(move(r))
+            assert(response.status == 200)
+            println(response.body)
+        }
+    }
+    if scoped { as_Ok(tls.close_client(config)) }
+}
+
+async fn main() {
+    if arg_count() > 0 { client(arg(0), arg(1), parse_int(arg(2))) return }
+    if fs.is_file("chain.pem") {
+        let listener = if fs.is_file("no-tickets") { as_Ok(tls.listen_without_tickets("127.0.0.1", 0, "chain.pem", "leaf.key")) } else { as_Ok(tls.listen_tls("127.0.0.1", 0, "chain.pem", "leaf.key")) }
+        println(as_Ok(tls.port(listener)))
+        flush()
+        while true {
+            let c = as_Ok(tls.accept_tls(listener, 120000))
+            let r = http.read_tls(c, 5000)
+            let request = as_Ok(move(r))
+            assert(is_Ok(http.write_tls(c, echo(request), 5000)))
+            tls.close(c)
+        }
+    }
+    let fd = as_Ok(net.listen("127.0.0.1", 0))
+    println(as_Ok(net.port(fd)))
+    flush()
+    while true {
+        for i in 0..32 {
+            let c = await net.async_accept(fd, 120000)
+            spawn handle(as_Ok(c))
+        }
+        async_join()
+    }
+}

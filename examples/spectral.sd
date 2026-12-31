@@ -1,0 +1,55 @@
+// Estimate the spectral norm of an implicit matrix by power iteration.
+fn element(i: int, j: int) -> float {
+    let k = i + j
+    return 1.0 / float(k * (k + 1) / 2 + i + 1)
+}
+
+fn row(i: int, input: [float], inout out: float) {
+    var sum = 0.0
+    for j in 0..len(input) { sum += element(i, j) * input[j] }
+    out = sum
+}
+
+fn column(i: int, input: [float], inout out: float) {
+    var sum = 0.0
+    for j in 0..len(input) { sum += element(j, i) * input[j] }
+    out = sum
+}
+
+fn multiply(input: [float], inout output: [float], transpose: bool) {
+    if len(output) >= 512 and worker_count() > 1 {
+        if transpose { par_for(column, input, inout output) }
+        else { par_for(row, input, inout output) }
+        return
+    }
+    for i in 0..len(output) {
+        var sum = 0.0
+        for j in 0..len(input) {
+            if transpose { sum += element(j, i) * input[j] }
+            else { sum += element(i, j) * input[j] }
+        }
+        output[i] = sum
+    }
+}
+
+fn main() {
+    var n = 100
+    if arg_count() > 0 { n = parse_int(arg(0)) }
+    assert(n > 0)
+    var u = buffer(n, 1.0)
+    var v = buffer(n, 0.0)
+    var tmp = buffer(n, 0.0)
+    for step in 0..10 {
+        multiply(u, inout tmp, false)
+        multiply(tmp, inout v, true)
+        multiply(v, inout tmp, false)
+        multiply(tmp, inout u, true)
+    }
+    var uv = 0.0
+    var vv = 0.0
+    for i in 0..n {
+        uv += u[i] * v[i]
+        vv += v[i] * v[i]
+    }
+    println(sqrt(uv / vv))
+}

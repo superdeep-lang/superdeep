@@ -1,0 +1,1562 @@
+{
+  "baseline": "f748d11a1c47b35d9addfe2828855c915a66d416",
+  "baseline_sources_sha256": {
+    "Cargo.lock": "db6e2f08eb7de1a5b122fc0712805e9d0b371a5d1a5d52ed6648deadd688b368",
+    "Cargo.toml": "195c55d186acf5e87406484a6bcedf027b38146c093343e97e2d2a11035c63f0",
+    "build.rs": "762dddd54b565f635f61a203986431734b1ddd7f8766b10050d22bd5ed95914d",
+    "src/abi.rs": "66b7b9b3a9b6ad2d6fea72f5f94b2f4f2cc3f42a6cebb4f070be6571852aefd0",
+    "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds.rs": "cb14c4a9e44bb6c2573a8c6c23c2a04b8385a8c22db20b2e7d2ed22036ada00e",
+    "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+    "src/cache.rs": "d029e23397ff28f4ca30e838147578e128b040e1f351025f86d59688c36d93e2",
+    "src/check.rs": "b609ebe1ceaca911cfcb28c97e72b25b8ee4eff7a36baee2662a02ac6cb93d42",
+    "src/codegen.rs": "1e472d5003f3d51b6aaef7fb1d37ef48426d0e1ed040b35da4310200e4ee0bee",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+    "src/codegen/target.rs": "dcf8ecdcdd82a9f482f0095c01fea7fa301ca9f3034331c357a70357c6a67b4b",
+    "src/codegen/values.rs": "63a1a5edc0221aa49880a7b279d2991f370046d0701dc65f585c8a7c2d1ee514",
+    "src/codegen/vector.rs": "7b866883062a218e5aa6b720afb782b462856967d344f8573b7574b4415ee800",
+    "src/ctypes.py.in": "79cf0cce6c23094f15da81503200336f48ec1f0f5a6d6af139c48b90090c0b9d",
+    "src/lib.rs": "fd2ac5eb0861949bb1d6ecb908b729cb23cd24c7612f41c8aade27cb013cdeb1",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules.rs": "1c0300699142d1e5633518e2eae0fd20df9957dbb207936d5cbffad2818f490e",
+    "src/modules/infer.rs": "dbaf1fe92c0a88a140d75bca819f6f989d1c98ec3228c1be5ac2adceea3fe547",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules/scoped.rs": "6ef76f9f0bc4a8bdc0599fe969b20b474f7ab2cebdc079fe144d56f02d052ff8",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/pipeline.rs": "c61916087070c6112c77e665aa9a4178f940dae64fcaa031534be811b93b706f",
+    "src/project.rs": "1d37ec95c1a169ac6879208527b97f4ba654cbc5e5fbdda6148b62ffb1aa0e1c",
+    "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+    "src/report.rs": "d39563494c6235e0dde94ef0deca3d93e28b8271eb2c0535f031c15bcebdbf29",
+    "src/runtime.ll": "0a3a1ec7b79e778f3cf52351fc257fc4d6dc400b20349da90f6e8320b53259bb",
+    "src/sdir.rs": "349d919c7dd2156097d71123fd4c9b2a77cfd65ee98953c31f8d9362be48fd71",
+    "src/sdir/template.rs": "4f73974d961ef102ccec2bf5b88b61dd7cae1e13e5126359a764d2312aaac52a",
+    "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+    "src/syntax.rs": "cb04b702830a4faa8b7c9ef138b1e198cb340e75835704cfcf3f9505f2126bcd",
+    "src/syntax/format.rs": "406e43ed84f3dd63696478e2225c0b4fc2a0bbf6a46555e92c331e63a39018ef",
+    "std/core.sd": "de41dfd14fecf7ea15ce07970734949c7f378ff97bebf7f07d4b0bf1100385b7",
+    "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+    "std/fs.sd": "b6972bad775b845bf862f8f861bc5af9f7934788128d4f5fffad0ccedeb9770e",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "438e6ca37ee1406dac2da8cac2b2ed4a737fec0c4fd329e473f398a24cae9a11",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "std/net.sd": "8c831c3e1ffb65e56daa2b242b543901064f4395c2e43d3cfe2f3eb1b1be1a3d",
+    "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+    "std/process.sd": "8d009e6769eb2d66ccb4cb4793b97e081cfc041e614f94d19db6825b631dd792",
+    "std/time.sd": "b53403024e1139cc9c8c9b3e017ec510e3295bdc2237f9bda9d3f384752f2624"
+  },
+  "compiler_sha256": {
+    "v0.7": "bf860daa4444964ea16d80277a3a157ed030fd34f7672352708f37ec6b402a5d",
+    "step9": "019cfcb1cfe6080f801531cf8322155046496456944fbf08a122e72d8992a6d5"
+  },
+  "flags": {
+    "sdeep": [
+      "--release",
+      "--no-cache",
+      "--workers",
+      "10"
+    ],
+    "cargo": [
+      "cargo",
+      "build",
+      "--release",
+      "--bin",
+      "sdeep",
+      "--locked",
+      "--offline"
+    ]
+  },
+  "sources_sha256": {
+    "Cargo.toml": "195c55d186acf5e87406484a6bcedf027b38146c093343e97e2d2a11035c63f0",
+    "Cargo.lock": "db6e2f08eb7de1a5b122fc0712805e9d0b371a5d1a5d52ed6648deadd688b368",
+    "build.rs": "762dddd54b565f635f61a203986431734b1ddd7f8766b10050d22bd5ed95914d",
+    "apps/sgrep.sd": "f2443d167b34bd6ebcd63b54a1b6103fa37dd0c57137f34cee06f850380973ad",
+    "apps/stream.sd": "bb743bc93bc728aef15027155dd590c7c7693fbcd639bf5596663b8b0a81704f",
+    "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+    "src/abi.rs": "66b7b9b3a9b6ad2d6fea72f5f94b2f4f2cc3f42a6cebb4f070be6571852aefd0",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds.rs": "cb14c4a9e44bb6c2573a8c6c23c2a04b8385a8c22db20b2e7d2ed22036ada00e",
+    "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+    "src/cache.rs": "d029e23397ff28f4ca30e838147578e128b040e1f351025f86d59688c36d93e2",
+    "src/check.rs": "b609ebe1ceaca911cfcb28c97e72b25b8ee4eff7a36baee2662a02ac6cb93d42",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+    "src/codegen/target.rs": "dcf8ecdcdd82a9f482f0095c01fea7fa301ca9f3034331c357a70357c6a67b4b",
+    "src/codegen/values.rs": "63a1a5edc0221aa49880a7b279d2991f370046d0701dc65f585c8a7c2d1ee514",
+    "src/codegen/vector.rs": "7b866883062a218e5aa6b720afb782b462856967d344f8573b7574b4415ee800",
+    "src/codegen.rs": "1e472d5003f3d51b6aaef7fb1d37ef48426d0e1ed040b35da4310200e4ee0bee",
+    "src/ctypes.py.in": "79cf0cce6c23094f15da81503200336f48ec1f0f5a6d6af139c48b90090c0b9d",
+    "src/lib.rs": "13fd8c41fa21e018cf17841dbc6955aeeba4b9d768fea9ba462681727d8dd69a",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules/infer.rs": "dbaf1fe92c0a88a140d75bca819f6f989d1c98ec3228c1be5ac2adceea3fe547",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules/scoped.rs": "6ef76f9f0bc4a8bdc0599fe969b20b474f7ab2cebdc079fe144d56f02d052ff8",
+    "src/modules.rs": "1c0300699142d1e5633518e2eae0fd20df9957dbb207936d5cbffad2818f490e",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/pipeline.rs": "c61916087070c6112c77e665aa9a4178f940dae64fcaa031534be811b93b706f",
+    "src/project.rs": "1d37ec95c1a169ac6879208527b97f4ba654cbc5e5fbdda6148b62ffb1aa0e1c",
+    "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+    "src/report.rs": "d39563494c6235e0dde94ef0deca3d93e28b8271eb2c0535f031c15bcebdbf29",
+    "src/runtime.ll": "6a67f8c230f307610cf99a76bae9b353c6e82a09f5956c4bd6ea9a16d9fd6247",
+    "src/sdir/template.rs": "4f73974d961ef102ccec2bf5b88b61dd7cae1e13e5126359a764d2312aaac52a",
+    "src/sdir.rs": "349d919c7dd2156097d71123fd4c9b2a77cfd65ee98953c31f8d9362be48fd71",
+    "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+    "src/syntax/format.rs": "406e43ed84f3dd63696478e2225c0b4fc2a0bbf6a46555e92c331e63a39018ef",
+    "src/syntax.rs": "cb04b702830a4faa8b7c9ef138b1e198cb340e75835704cfcf3f9505f2126bcd",
+    "std/core.sd": "de41dfd14fecf7ea15ce07970734949c7f378ff97bebf7f07d4b0bf1100385b7",
+    "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+    "std/fs.sd": "b6972bad775b845bf862f8f861bc5af9f7934788128d4f5fffad0ccedeb9770e",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "438e6ca37ee1406dac2da8cac2b2ed4a737fec0c4fd329e473f398a24cae9a11",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "std/net.sd": "8c831c3e1ffb65e56daa2b242b543901064f4395c2e43d3cfe2f3eb1b1be1a3d",
+    "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+    "std/process.sd": "8d009e6769eb2d66ccb4cb4793b97e081cfc041e614f94d19db6825b631dd792",
+    "std/regex.sd": "6366ac4a21b4c567d86798876d1257f84665c19aa40f4ef17d981be1406f75a6",
+    "std/time.sd": "b53403024e1139cc9c8c9b3e017ec510e3295bdc2237f9bda9d3f384752f2624",
+    "examples/migrate/accel.sd": "b40eb8ea8efac758c95ab96eb4d2090433235555fc25c638eb12714c36728cb8",
+    "examples/migrate/common.py": "55ea09f43991e5effa91c7e09408ed52266b63a356887a24f1af401a6e0e6d8f",
+    "examples/migrate/pipeline_py.py": "bffd6e6dad343ec634b0698fae1db64f50978a754730ce30a46ab9abe04d479b",
+    "examples/migrate/pipeline_sdeep.py": "b1e94b911a377ad3dd2023a2fa4138528de0123a7de88687de702a9eae65fa27",
+    "bench/floats.sd": "e125b0640fe6e4587ec0f15233f2bb5309f5c44e8867e282a81fc79ae287b819",
+    "bench/float_control.py": "cf6fa01e6fecf6cfcf832a4c0d01e062920072863ed14aba92a8cdacc31dc733",
+    "bench/regex_control.py": "93d72b0e43d37f4d8597a6c3c3cdc275bc99176e09acb259e9bdaf2a51548d8d",
+    "bench/step9.py": "85cd8dd1f47ec50d89aed60cc9fedc09481737251865483b728c1601cf25f31f",
+    "bench/step7.py": "dd983c1e122fbb0f2696a9902e0285964898ecd2fd51650b47c81f2a8ce2e325",
+    "bench/step6.py": "fbaa4e6943297048432a4c5d527dde58cc69b1745e01dac2c24699bbcfa1604b",
+    "bench/step5.py": "c958d46256dd1d082e5ff4b4d316bf9d514e9f4a5c179a53efe6b4ad9f51409c",
+    "bench/step4.py": "6972a13aea3b9e964550d0fb96c5ae6b15ca74d474a2394548b39609af17a582",
+    "bench/apps.py": "f8b4f929f5e734db1f46df7f33551a6c516d856a856f843844c338f0bf8c36da",
+    "bench/corpus.py": "aace256b8a9b839d0668b836a2fa299625a3aab5ac4879935c7addafff54d0f7",
+    "bench/transactions_control.py": "e9f758fccdacfda5827f1c1ec0893f7675f8aacc35ddc06a2d8d6f60307994a8",
+    "bench/step6-results.json": "3aa6104097202b1e2d031aaf031a893e90d4a31e354618ddc109f9ce222682ee"
+  },
+  "artifacts_sha256": {
+    "sgrep": "9b55c0309e30b651b4de21c9a49b3144cdb47152031dd195d14978cdc2fdf386",
+    "rc/libfloats.so": "d1bceeee75ee355d925b84a57fda92100fa456112717d28c27a5eba80451ff11",
+    "rc/floats.py": "4270dc8de17330076d7faf031126a471625335841e2a74f14236cc9ac0054db9",
+    "v07/libfloats.so": "76afcff3e480aec075b912537759e98614de161ff036da61eec6da8e648f002c",
+    "v07/floats.py": "4270dc8de17330076d7faf031126a471625335841e2a74f14236cc9ac0054db9",
+    "migrate/libaccel.so": "4dd19e076f61b1f39a1907a5bb62cdf18e951a47197118d37b6a3c82265a4fa4",
+    "migrate/accel.py": "d028b269980c9cd73be34ba4597e2d2390ba4051c14bc89cfb723c30603d5be9"
+  },
+  "rounds": 31,
+  "bootstrap": 4000,
+  "warmup": 1,
+  "seed": 129442,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "versions": {
+    "sdeep": "sdeep 0.7.0",
+    "rustc": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "cargo": "cargo 1.89.0 (c24e10642 2025-06-23)",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "python3": "Python 3.12.14",
+    "grep": "grep (GNU grep) 3.11",
+    "rg": "ripgrep 15.2.0 (rev e89fff89ac)"
+  },
+  "cpu.max": "400000 100000",
+  "memory.max": "34359738368",
+  "floats": {
+    "rows": 100000,
+    "input_bytes": 985944,
+    "input_sha256": "b0f9a6856ec8782355025d3a90c7a087a279b8ce32cb616bbfe2ef69dc921e98",
+    "checksum": 195201726,
+    "samples_ns": {
+      "step9": [
+        7239413,
+        7953007,
+        8321241,
+        12358863,
+        12005507,
+        8281791,
+        9718164,
+        7301130,
+        7654873,
+        8920512,
+        8923659,
+        7111210,
+        8850914,
+        8825208,
+        7429110,
+        7382239,
+        8904785,
+        7752135,
+        7858792,
+        7063747,
+        6857709,
+        10827901,
+        7805317,
+        8668201,
+        8058320,
+        7805561,
+        7733504,
+        7589753,
+        6755688,
+        7152191,
+        9170027
+      ],
+      "v0.7": [
+        13649227,
+        15114151,
+        15261795,
+        21740481,
+        17619983,
+        21123683,
+        14871245,
+        14673145,
+        14644148,
+        14117192,
+        20809682,
+        14775154,
+        15302146,
+        14359499,
+        13767687,
+        13932023,
+        16611020,
+        18048069,
+        19374954,
+        14827407,
+        13345306,
+        13641276,
+        16594501,
+        15928884,
+        20251022,
+        15437439,
+        14701639,
+        14505188,
+        13884909,
+        15674424,
+        14643523
+      ],
+      "python": [
+        12818821,
+        10075472,
+        12565793,
+        10483060,
+        12506590,
+        12160736,
+        10413726,
+        11395802,
+        12060302,
+        11569037,
+        12492784,
+        12625162,
+        11629967,
+        11611767,
+        10974229,
+        12805301,
+        17404209,
+        10565250,
+        13448371,
+        12026024,
+        14294634,
+        14496972,
+        11239090,
+        10041358,
+        15622561,
+        12376090,
+        11700681,
+        13687586,
+        9748835,
+        11277349,
+        11171006
+      ]
+    },
+    "order": [
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "step9",
+        "python"
+      ],
+      [
+        "step9",
+        "python",
+        "v0.7"
+      ],
+      [
+        "python",
+        "v0.7",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "step9",
+        "python"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "python",
+        "v0.7",
+        "step9"
+      ],
+      [
+        "python",
+        "step9",
+        "v0.7"
+      ],
+      [
+        "python",
+        "v0.7",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "step9",
+        "python"
+      ],
+      [
+        "step9",
+        "python",
+        "v0.7"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "step9",
+        "python"
+      ],
+      [
+        "python",
+        "step9",
+        "v0.7"
+      ],
+      [
+        "step9",
+        "python",
+        "v0.7"
+      ],
+      [
+        "step9",
+        "python",
+        "v0.7"
+      ],
+      [
+        "python",
+        "step9",
+        "v0.7"
+      ],
+      [
+        "python",
+        "v0.7",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "step9",
+        "python"
+      ],
+      [
+        "v0.7",
+        "step9",
+        "python"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "python",
+        "v0.7",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "python",
+        "step9",
+        "v0.7"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "v0.7",
+        "python",
+        "step9"
+      ],
+      [
+        "step9",
+        "python",
+        "v0.7"
+      ],
+      [
+        "step9",
+        "python",
+        "v0.7"
+      ],
+      [
+        "python",
+        "v0.7",
+        "step9"
+      ]
+    ],
+    "median_ms": {
+      "step9": 7.858792,
+      "v0.7": 14.871245,
+      "python": 12.026024
+    },
+    "output_sha256": {
+      "step9": "fbdd4ea398697608580a8b6977661770021420e4189560e53e04e3715e59869e",
+      "v0.7": "fbdd4ea398697608580a8b6977661770021420e4189560e53e04e3715e59869e",
+      "python": "fbdd4ea398697608580a8b6977661770021420e4189560e53e04e3715e59869e"
+    },
+    "ratios": {
+      "python": {
+        "reference": "step9",
+        "time_ratio": 1.530263684291428,
+        "paired_95": [
+          1.349839603396368,
+          1.6115281790113305
+        ]
+      },
+      "v0.7": {
+        "reference": "step9",
+        "time_ratio": 1.8923067311108372,
+        "paired_95": [
+          1.7156091558098387,
+          1.994508061798811
+        ]
+      }
+    },
+    "median_95_ms": {
+      "step9": [
+        7.654873,
+        8.668201
+      ],
+      "v0.7": [
+        14.644148,
+        15.674424
+      ],
+      "python": [
+        11.395802,
+        12.50659
+      ]
+    }
+  },
+  "logs": {
+    "rows": 200000,
+    "input_bytes": 22719308,
+    "input_sha256": "9471fb0db6dcfe9d0f3dfd1f7a4e1e34911ecb68e7d2bcd195eff12f1fa5a992",
+    "sparse": {
+      "pattern": "correlation=orphan-[0-9]+",
+      "matching_lines": 41,
+      "output_bytes": 4509,
+      "samples_ns": {
+        "sgrep": [
+          11035863,
+          11086639,
+          61145897,
+          23883663,
+          12888891,
+          18749482,
+          18890941,
+          13438891,
+          10207106,
+          18233926,
+          9763831,
+          11784931,
+          10163767,
+          14824937,
+          16359457,
+          12481781,
+          22770277,
+          20159493,
+          13733793,
+          13705880,
+          14914691,
+          12938760,
+          16420208,
+          10119728,
+          15587282,
+          11326342,
+          9317934,
+          16361713,
+          13381506,
+          16680860,
+          11756487
+        ],
+        "grep": [
+          15018289,
+          20303389,
+          16764249,
+          16942166,
+          25401987,
+          13121823,
+          14979294,
+          15965629,
+          15804268,
+          15597158,
+          14794243,
+          14314455,
+          18498248,
+          14823115,
+          15286911,
+          13871279,
+          14383168,
+          15336461,
+          14184495,
+          29799894,
+          19255636,
+          15480089,
+          32174253,
+          13468914,
+          16893635,
+          13939878,
+          16362850,
+          14869166,
+          14801283,
+          16079709,
+          16420635
+        ],
+        "python": [
+          87234880,
+          115802981,
+          87274859,
+          90588460,
+          96289222,
+          170840570,
+          112048452,
+          86636957,
+          88360937,
+          134407232,
+          105724078,
+          83831064,
+          92047374,
+          96903373,
+          92340461,
+          116700501,
+          140152065,
+          82507132,
+          83511356,
+          79361115,
+          83891570,
+          86219824,
+          88942672,
+          82735582,
+          103078842,
+          84016763,
+          82600383,
+          86868997,
+          79843844,
+          87722557,
+          86031827
+        ],
+        "rg": [
+          6325792,
+          6003681,
+          7067901,
+          11160283,
+          6321233,
+          12236807,
+          6425820,
+          8487614,
+          6558864,
+          6995429,
+          10286702,
+          9261162,
+          7112959,
+          6530448,
+          7464345,
+          10696744,
+          6375570,
+          8348515,
+          9192608,
+          6713442,
+          8102641,
+          11916047,
+          17321275,
+          8182859,
+          9443339,
+          7948747,
+          7829831,
+          6769036,
+          8251577,
+          8492108,
+          6266507
+        ]
+      },
+      "order": [
+        [
+          "python",
+          "grep",
+          "sgrep",
+          "rg"
+        ],
+        [
+          "rg",
+          "python",
+          "sgrep",
+          "grep"
+        ],
+        [
+          "python",
+          "sgrep",
+          "grep",
+          "rg"
+        ],
+        [
+          "rg",
+          "grep",
+          "sgrep",
+          "python"
+        ],
+        [
+          "rg",
+          "sgrep",
+          "python",
+          "grep"
+        ],
+        [
+          "rg",
+          "sgrep",
+          "grep",
+          "python"
+        ],
+        [
+          "sgrep",
+          "grep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "rg",
+          "sgrep",
+          "grep"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "rg",
+          "python"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ],
+        [
+          "python",
+          "rg",
+          "grep",
+          "sgrep"
+        ],
+        [
+          "python",
+          "grep",
+          "sgrep",
+          "rg"
+        ],
+        [
+          "python",
+          "rg",
+          "grep",
+          "sgrep"
+        ],
+        [
+          "rg",
+          "sgrep",
+          "grep",
+          "python"
+        ],
+        [
+          "grep",
+          "python",
+          "rg",
+          "sgrep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "rg",
+          "python"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ],
+        [
+          "sgrep",
+          "grep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "grep",
+          "rg",
+          "sgrep"
+        ],
+        [
+          "sgrep",
+          "rg",
+          "grep",
+          "python"
+        ],
+        [
+          "grep",
+          "python",
+          "rg",
+          "sgrep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "sgrep",
+          "grep",
+          "rg"
+        ],
+        [
+          "sgrep",
+          "rg",
+          "python",
+          "grep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "grep",
+          "sgrep",
+          "rg"
+        ],
+        [
+          "rg",
+          "python",
+          "sgrep",
+          "grep"
+        ],
+        [
+          "sgrep",
+          "grep",
+          "python",
+          "rg"
+        ],
+        [
+          "sgrep",
+          "python",
+          "grep",
+          "rg"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ]
+      ],
+      "median_ms": {
+        "sgrep": 13.70588,
+        "grep": 15.480089,
+        "python": 87.722557,
+        "rg": 7.948747
+      },
+      "output_sha256": {
+        "sgrep": "f6ae8356ec0a305ec24a14ab520ab14a4d39fb92742ae651ec55bb19844a54f2",
+        "grep": "f6ae8356ec0a305ec24a14ab520ab14a4d39fb92742ae651ec55bb19844a54f2",
+        "python": "f6ae8356ec0a305ec24a14ab520ab14a4d39fb92742ae651ec55bb19844a54f2",
+        "rg": "f6ae8356ec0a305ec24a14ab520ab14a4d39fb92742ae651ec55bb19844a54f2"
+      },
+      "ratios": {
+        "grep": {
+          "reference": "sgrep",
+          "time_ratio": 1.1294487475448494,
+          "paired_95": [
+            0.9374676066571158,
+            1.2695312575767768
+          ]
+        },
+        "python": {
+          "reference": "sgrep",
+          "time_ratio": 6.4003593348256365,
+          "paired_95": [
+            5.43602445538557,
+            7.257654977282489
+          ]
+        },
+        "rg": {
+          "reference": "sgrep",
+          "time_ratio": 0.5799515974165832,
+          "paired_95": [
+            0.4563309369779799,
+            0.6559835718415057
+          ]
+        }
+      },
+      "median_95_ms": {
+        "sgrep": [
+          12.481781,
+          16.359457
+        ],
+        "grep": [
+          14.869166,
+          16.36285
+        ],
+        "python": [
+          86.219824,
+          92.340461
+        ],
+        "rg": [
+          6.995429,
+          8.487614
+        ]
+      }
+    },
+    "alternation": {
+      "pattern": "(WARN|ERROR) service=(auth|edge) http_status=5[0-9][0-9]",
+      "matching_lines": 2006,
+      "output_bytes": 227163,
+      "samples_ns": {
+        "sgrep": [
+          13229334,
+          15565589,
+          11980346,
+          11047176,
+          13264397,
+          24638363,
+          12759117,
+          14906990,
+          13739411,
+          10845110,
+          16190929,
+          15906103,
+          17271180,
+          12344855,
+          16205968,
+          13504513,
+          17774698,
+          18876977,
+          15889440,
+          11873046,
+          18476312,
+          14550159,
+          15975563,
+          14039393,
+          14091051,
+          112127860,
+          23227890,
+          17948016,
+          19000797,
+          13644025,
+          11222011
+        ],
+        "grep": [
+          19983042,
+          23193161,
+          27642202,
+          16299592,
+          21107773,
+          20556297,
+          18330268,
+          19069307,
+          19961331,
+          17469302,
+          18111167,
+          22498898,
+          19473633,
+          18827831,
+          48344186,
+          19900361,
+          16181296,
+          17381423,
+          17761374,
+          18800378,
+          21140922,
+          19809321,
+          17451228,
+          23245599,
+          20294914,
+          19629980,
+          19096720,
+          18813583,
+          18468607,
+          21073405,
+          17697427
+        ],
+        "python": [
+          217174040,
+          256708108,
+          246027660,
+          208519470,
+          219933967,
+          270758384,
+          210445459,
+          193380125,
+          207662414,
+          228708768,
+          197905804,
+          222152027,
+          269721573,
+          228755149,
+          241115496,
+          211502468,
+          201883813,
+          223858590,
+          256046430,
+          208693386,
+          214625370,
+          252188689,
+          204901006,
+          218628649,
+          233795677,
+          236966858,
+          199252205,
+          230295393,
+          215854230,
+          259289762,
+          215496802
+        ],
+        "rg": [
+          20934643,
+          12887273,
+          13398276,
+          10858854,
+          11107060,
+          10854833,
+          12998258,
+          15315727,
+          10688756,
+          13722793,
+          16108423,
+          12100061,
+          11812881,
+          12311254,
+          12123952,
+          10933631,
+          13177571,
+          18500797,
+          11793748,
+          10677792,
+          13160428,
+          12342111,
+          12514358,
+          12041563,
+          13059900,
+          12301616,
+          13673805,
+          13626154,
+          12221183,
+          10688068,
+          14403400
+        ]
+      },
+      "order": [
+        [
+          "python",
+          "grep",
+          "sgrep",
+          "rg"
+        ],
+        [
+          "rg",
+          "python",
+          "sgrep",
+          "grep"
+        ],
+        [
+          "python",
+          "sgrep",
+          "grep",
+          "rg"
+        ],
+        [
+          "rg",
+          "grep",
+          "sgrep",
+          "python"
+        ],
+        [
+          "rg",
+          "sgrep",
+          "python",
+          "grep"
+        ],
+        [
+          "rg",
+          "sgrep",
+          "grep",
+          "python"
+        ],
+        [
+          "sgrep",
+          "grep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "rg",
+          "sgrep",
+          "grep"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "rg",
+          "python"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ],
+        [
+          "python",
+          "rg",
+          "grep",
+          "sgrep"
+        ],
+        [
+          "python",
+          "grep",
+          "sgrep",
+          "rg"
+        ],
+        [
+          "python",
+          "rg",
+          "grep",
+          "sgrep"
+        ],
+        [
+          "rg",
+          "sgrep",
+          "grep",
+          "python"
+        ],
+        [
+          "grep",
+          "python",
+          "rg",
+          "sgrep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "rg",
+          "python"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ],
+        [
+          "sgrep",
+          "grep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "grep",
+          "rg",
+          "sgrep"
+        ],
+        [
+          "sgrep",
+          "rg",
+          "grep",
+          "python"
+        ],
+        [
+          "grep",
+          "python",
+          "rg",
+          "sgrep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "sgrep",
+          "grep",
+          "rg"
+        ],
+        [
+          "sgrep",
+          "rg",
+          "python",
+          "grep"
+        ],
+        [
+          "grep",
+          "sgrep",
+          "python",
+          "rg"
+        ],
+        [
+          "python",
+          "grep",
+          "sgrep",
+          "rg"
+        ],
+        [
+          "rg",
+          "python",
+          "sgrep",
+          "grep"
+        ],
+        [
+          "sgrep",
+          "grep",
+          "python",
+          "rg"
+        ],
+        [
+          "sgrep",
+          "python",
+          "grep",
+          "rg"
+        ],
+        [
+          "python",
+          "sgrep",
+          "rg",
+          "grep"
+        ]
+      ],
+      "median_ms": {
+        "sgrep": 14.90699,
+        "grep": 19.473633,
+        "python": 219.933967,
+        "rg": 12.342111
+      },
+      "output_sha256": {
+        "sgrep": "88373e4948c1ba3f0ff0181c6b50395a40a6c2d4f8a17ed3d727c1817b65bfdb",
+        "grep": "88373e4948c1ba3f0ff0181c6b50395a40a6c2d4f8a17ed3d727c1817b65bfdb",
+        "python": "88373e4948c1ba3f0ff0181c6b50395a40a6c2d4f8a17ed3d727c1817b65bfdb",
+        "rg": "88373e4948c1ba3f0ff0181c6b50395a40a6c2d4f8a17ed3d727c1817b65bfdb"
+      },
+      "ratios": {
+        "grep": {
+          "reference": "sgrep",
+          "time_ratio": 1.306342393736093,
+          "paired_95": [
+            1.176820998421151,
+            1.4528520181833122
+          ]
+        },
+        "python": {
+          "reference": "sgrep",
+          "time_ratio": 14.753747537229179,
+          "paired_95": [
+            13.489152275885363,
+            16.343379425707848
+          ]
+        },
+        "rg": {
+          "reference": "sgrep",
+          "time_ratio": 0.827941187322189,
+          "paired_95": [
+            0.7603797163214044,
+            0.9379785640010332
+          ]
+        }
+      },
+      "median_95_ms": {
+        "sgrep": [
+          13.644025,
+          16.190929
+        ],
+        "grep": [
+          18.800378,
+          19.983042
+        ],
+        "python": [
+          214.62537,
+          230.295393
+        ],
+        "rg": [
+          12.100061,
+          13.160428
+        ]
+      }
+    }
+  },
+  "migration": {
+    "rows": 50000,
+    "input_bytes": 5391943,
+    "input_sha256": "32a56786bc200ae149362e72112728ee158cd5ae4e974aab94542bc52120127e",
+    "expected": {
+      "events": 50000,
+      "selected": 12522,
+      "errors": 2467,
+      "score": 41861
+    },
+    "peak_rss_kib": {
+      "native": [
+        14592,
+        14596,
+        14592,
+        14592,
+        14596,
+        14592,
+        14592,
+        14596,
+        14596,
+        14592,
+        14596,
+        14596,
+        14592,
+        14592,
+        14592,
+        14596,
+        14592,
+        14592,
+        14592,
+        14596,
+        14592,
+        14596,
+        14592,
+        14592,
+        14592,
+        14596,
+        14596,
+        14596,
+        14592,
+        14592,
+        14596
+      ],
+      "python": [
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952,
+        13952
+      ]
+    },
+    "median_rss_kib": {
+      "native": 14592,
+      "python": 13952
+    },
+    "rss_95_kib": {
+      "native": [
+        14592.0,
+        14596.0
+      ],
+      "python": [
+        13952.0,
+        13952.0
+      ]
+    },
+    "samples_ns": {
+      "native": [
+        87061663,
+        85856623,
+        91379869,
+        90772225,
+        83385754,
+        84566469,
+        87599473,
+        95133996,
+        87842857,
+        76885878,
+        89387527,
+        81647741,
+        131140919,
+        98842845,
+        140774451,
+        73381666,
+        75182696,
+        84218328,
+        76038481,
+        97993479,
+        74893230,
+        106292103,
+        81850250,
+        80230644,
+        74550197,
+        87183856,
+        88146708,
+        116069545,
+        77646417,
+        79502323,
+        92398776
+      ],
+      "python": [
+        190631878,
+        200814434,
+        182425358,
+        192916029,
+        194411014,
+        212901361,
+        197708351,
+        176918423,
+        185647526,
+        176769909,
+        208912918,
+        180693463,
+        233068481,
+        202225436,
+        205099550,
+        201727991,
+        205535119,
+        175957016,
+        201650150,
+        204356900,
+        216850573,
+        209856805,
+        192344945,
+        178779035,
+        200378326,
+        181005153,
+        185797771,
+        173283814,
+        221822254,
+        180096784,
+        219230473
+      ]
+    },
+    "order": [
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "native",
+        "python"
+      ],
+      [
+        "python",
+        "native"
+      ],
+      [
+        "python",
+        "native"
+      ]
+    ],
+    "median_ms": {
+      "native": 87.061663,
+      "python": 197.708351
+    },
+    "output_sha256": {
+      "native": "78c32743f2af2fe71ab835301de96f0eda13fec0fc42b43b9fe9c3f13e327e58",
+      "python": "78c32743f2af2fe71ab835301de96f0eda13fec0fc42b43b9fe9c3f13e327e58"
+    },
+    "ratios": {
+      "python": {
+        "reference": "native",
+        "time_ratio": 2.270900235388336,
+        "paired_95": [
+          2.129379618171511,
+          2.4481089062037076
+        ]
+      }
+    },
+    "median_95_ms": {
+      "native": [
+        81.85025,
+        89.387527
+      ],
+      "python": [
+        185.797771,
+        202.225436
+      ]
+    }
+  }
+}

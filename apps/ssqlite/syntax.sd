@@ -1,0 +1,232 @@
+import row
+import std.bytes
+
+pub verified fn at(t: Vec[str], i: int) -> str {
+    if i >= 0 and i < len(t) { return t[i] }
+    return ""
+}
+
+fn letter(c: int) -> bool { return c == '_' or (c >= 'a' and c <= 'z') or (c >= 'A' and c <= 'Z') }
+
+pub verified fn name(s: str) -> bool {
+    return len(s) > 0 and letter(s[0]) and s != "true" and s != "false"
+}
+
+// Quoted text keeps its leading quote as a type tag. Other tokens are
+// ASCII-folded identifiers, numbers or punctuation.
+pub verified fn lex(s: str) -> Result[Vec[str], str] {
+    var t = Vec[str]()
+    var i = 0
+    while i >= 0 and i < len(s) {
+        let c = s[i]
+        let first = i
+        i += 1
+        if is_space(c) { continue }
+        if c == '-' and i >= 0 and i < len(s) and s[i] == '-' {
+            while i >= 0 and i < len(s) and s[i] != 10 { i += 1 }
+            continue
+        }
+        if c == 39 {
+            var word = "'"
+            var closed = false
+            while i >= 0 and i < len(s) {
+                let ch = s[i]
+                let one = s[i..i + 1]
+                i += 1
+                if ch == 39 {
+                    if i < 0 or i >= len(s) or s[i] != 39 { closed = true break }
+                    i += 1
+                }
+                word += one
+            }
+            if not closed { return Result.Err("unterminated string") }
+            push(inout t, word)
+            continue
+        }
+        if letter(c) {
+            var word = bytes.new(16)
+            i = first
+            while i >= 0 and i < len(s) {
+                let ch = s[i]
+                if not letter(ch) and not is_digit(ch) { break }
+                word.push_byte(if ch >= 'A' and ch <= 'Z' { ch + 32 } else { ch })
+                i += 1
+            }
+            push(inout t, word.finish())
+            continue
+        }
+        if is_digit(c) {
+            while i >= 0 and i < len(s) and is_digit(s[i]) { i += 1 }
+            if i >= 0 and i < len(s) and s[i] == '.' {
+                i += 1
+                while i >= 0 and i < len(s) and is_digit(s[i]) { i += 1 }
+            }
+            if i >= 0 and i < len(s) and (s[i] == 'e' or s[i] == 'E') {
+                i += 1
+                if i >= 0 and i < len(s) and (s[i] == '-' or s[i] == '+') { i += 1 }
+                let start = i
+                while i >= 0 and i < len(s) and is_digit(s[i]) { i += 1 }
+                if i == start { return Result.Err("expected exponent") }
+            }
+        } else {
+            if find("(),;+-*/=<>!", s[first..first + 1]) < 0 { return Result.Err("unexpected SQL character") }
+            if i >= 0 and i < len(s) and ((s[i] == '=' and (c == '!' or c == '<' or c == '>')) or (s[i] == '>' and c == '<')) { i += 1 }
+        }
+        if first >= 0 and first <= i and i <= len(s) { push(inout t, s[first..i]) }
+    }
+    return Result.Ok(move(t))
+}
+
+pub verified fn integer(s: str) -> bool {
+    let negative = starts_with(s, "-")
+    let start = if negative { 1 } else { 0 }
+    if start < 0 or len(s) <= start { return false }
+    let last = if negative { 8 } else { 7 }
+    var n = 0
+    for i in start..len(s) {
+        let d = s[i] - '0'
+        if d < 0 or d > 9 or n < -922337203685477580 or (n == -922337203685477580 and d > last) { return false }
+        n = n * 10 - d
+    }
+    return true
+}
+
+pub struct Value { kind: str, data: str }
+
+pub fn literal(s: str) -> Result[Value, str] {
+    if starts_with(s, "'") and len(s) >= 1 { return Result.Ok(Value("text", s[1..len(s)])) }
+    if s == "true" or s == "false" { return Result.Ok(Value("bool", s)) }
+    if integer(s) { return Result.Ok(Value("int", to_str(parse_int(s)))) }
+    if find(s, ".") >= 0 or find(s, "e") >= 0 or find(s, "E") >= 0 {
+        match try_float(s) {
+            Some(f) => { return Result.Ok(Value("float", if f == 0.0 { "0" } else { to_str(f) })) }
+            None => {}
+        }
+    }
+    return Result.Err("expected literal or integer out of range: " + s)
+}
+
+pub fn coerce(kind: str, v: Value) -> Result[str, str] {
+    if kind == v.kind { return Result.Ok(v.data) }
+    if kind == "float" and v.kind == "int" { return Result.Ok(to_str(float(parse_int(v.data)))) }
+    return Result.Err("expected " + kind + ", found " + v.kind)
+}
+
+fn precedence(op: str) -> int {
+    if op == "or" { return 1 }
+    if op == "and" { return 2 }
+    if op == "=" or op == "!=" or op == "<>" or op == "<" or op == ">" or op == "<=" or op == ">=" { return 3 }
+    if op == "+" or op == "-" { return 4 }
+    if op == "*" or op == "/" { return 5 }
+    return 0
+}
+
+fn boolean(x: bool) -> Value { return Value("bool", if x { "true" } else { "false" }) }
+
+pub fn apply(a: Value, op: str, b: Value) -> Result[Value, str] {
+    let p = precedence(op)
+    if p <= 2 {
+        if a.kind != "bool" or b.kind != "bool" { return Result.Err("boolean operands required") }
+        if op == "and" { return Result.Ok(boolean(a.data == "true" and b.data == "true")) }
+        return Result.Ok(boolean(a.data == "true" or b.data == "true"))
+    }
+    let kind = if a.kind == "float" or b.kind == "float" { "float" } else { a.kind }
+    let left = coerce(kind, a)?
+    let right = coerce(kind, b)?
+    if p == 3 {
+        let cmp = row.cmp(kind, left, right)
+        if op == "=" { return Result.Ok(boolean(cmp == 0)) }
+        if op == "<" { return Result.Ok(boolean(cmp < 0)) }
+        if op == ">" { return Result.Ok(boolean(cmp > 0)) }
+        if op == "<=" { return Result.Ok(boolean(cmp <= 0)) }
+        if op == ">=" { return Result.Ok(boolean(cmp >= 0)) }
+        return Result.Ok(boolean(cmp != 0))
+    }
+    if kind == "int" and op != "/" {
+        let x = parse_int(left)
+        let y = parse_int(right)
+        let high = 9223372036854775807
+        let low = -9223372036854775807 - 1
+        if op == "+" {
+            if (y > 0 and x > high - y) or (y < 0 and x < low - y) { return Result.Err("integer overflow") }
+            return Result.Ok(Value(kind, to_str(x + y)))
+        }
+        if op == "-" {
+            if (y < 0 and x > high + y) or (y > 0 and x < low + y) { return Result.Err("integer overflow") }
+            return Result.Ok(Value(kind, to_str(x - y)))
+        }
+        if x == 0 or y == 0 { return Result.Ok(Value(kind, "0")) }
+        if (x > 0 and ((y > 0 and x > high / y) or (y < 0 and y < low / x))) or (x < 0 and ((y > 0 and x < low / y) or (y < 0 and x < high / y))) { return Result.Err("integer overflow") }
+        return Result.Ok(Value(kind, to_str(x * y)))
+    }
+    if kind != "int" and kind != "float" { return Result.Err("numeric operands required") }
+    let x = as_Some(try_float(left))
+    let y = as_Some(try_float(right))
+    if op == "/" and y == 0.0 { return Result.Err("division by zero") }
+    var z = 0.0
+    if op == "+" { z = x + y }
+    else if op == "-" { z = x - y }
+    else if op == "*" { z = x * y }
+    else { z = x / y }
+    let text = if z == 0.0 { "0" } else { to_str(z) }
+    if is_None(try_float(text)) { return Result.Err("float out of range") }
+    return Result.Ok(Value("float", text))
+}
+
+// Split at the last operator of lowest precedence outside parentheses.
+pub fn eval(t: Vec[str], lo: int, hi: int, names: Vec[str], kinds: Vec[str], values: Vec[str], depth: int) -> Result[Value, str] {
+    if lo >= hi or depth > 64 or hi - lo > 512 { return Result.Err("empty or oversized expression") }
+    let first = at(t, lo)
+    if hi - lo == 1 {
+        if name(first) {
+            let i = row.position(names, first)
+            if i < 0 { return Result.Err("unknown column " + first) }
+            if len(values) == 0 { return Result.Ok(Value(row.cell(kinds, i), "")) }
+            return Result.Ok(Value(row.cell(kinds, i), row.cell(values, i)))
+        }
+        return literal(first)
+    }
+    var level = 0
+    var best = 6
+    var split = -1
+    for i in lo..hi {
+        let op = at(t, i)
+        if op == "(" { level += 1 }
+        if op == ")" { level -= 1 }
+        if level < 0 { return Result.Err("unmatched parenthesis") }
+        let p = precedence(op)
+        if level == 0 and p > 0 and p <= best and i > lo and precedence(at(t, i - 1)) == 0 {
+            split = i
+            best = p
+        }
+    }
+    if level != 0 { return Result.Err("unmatched parenthesis") }
+    if split > lo {
+        let a = eval(t, lo, split, names, kinds, values, depth + 1)?
+        let b = eval(t, split + 1, hi, names, kinds, values, depth + 1)?
+        if len(values) == 0 {
+            if best <= 2 {
+                if a.kind != "bool" or b.kind != "bool" { return Result.Err("boolean operands required") }
+                return Result.Ok(boolean(true))
+            }
+            let numeric = (a.kind == "int" or a.kind == "float") and (b.kind == "int" or b.kind == "float")
+            if best == 3 {
+                if not numeric and a.kind != b.kind { return Result.Err("incompatible comparison") }
+                return Result.Ok(boolean(true))
+            }
+            if not numeric { return Result.Err("numeric operands required") }
+            let real = a.kind == "float" or b.kind == "float" or at(t, split) == "/"
+            return Result.Ok(Value(if real { "float" } else { "int" }, ""))
+        }
+        return apply(a, at(t, split), b)
+    }
+    if first == "(" and at(t, hi - 1) == ")" { return eval(t, lo + 1, hi - 1, names, kinds, values, depth + 1) }
+    if first == "-" {
+        if hi - lo == 2 and not name(at(t, lo + 1)) { return literal("-" + at(t, lo + 1)) }
+        let v = eval(t, lo + 1, hi, names, kinds, values, depth + 1)?
+        if v.kind != "int" and v.kind != "float" { return Result.Err("expected number after minus") }
+        if len(values) == 0 { return Result.Ok(v) }
+        return apply(Value("int", "0"), "-", v)
+    }
+    return Result.Err("invalid expression near " + first)
+}

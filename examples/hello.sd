@@ -1,0 +1,7 @@
+fn main() {
+    if arg_count() == 0 {
+        println("Hello, world!")
+    } else {
+        println("Hello, " + arg(0) + "!")
+    }
+}

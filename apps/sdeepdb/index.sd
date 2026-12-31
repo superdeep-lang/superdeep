@@ -1,0 +1,95 @@
+// Rows stay in unsigned byte order. Tombstones hold their position until compaction.
+pub struct Row { key: str, value: str, live: bool }
+
+pub verified fn lower_bound(rows: Vec[Row], key: str) -> int {
+    var lo = 0
+    var hi = len(rows)
+    while lo < hi {
+        invariant(0 <= lo and lo <= hi and hi <= len(rows))
+        let mid = lo + (hi - lo) / 2
+        if compare(rows[mid].key, key) < 0 { lo = mid + 1 }
+        else { hi = mid }
+    }
+    return lo
+}
+
+pub verified fn apply(inout rows: Vec[Row], row: Row) {
+    let last = len(rows) - 1
+    if last < 0 or (last < len(rows) and compare(rows[last].key, row.key) < 0) {
+        if row.live { push(inout rows, row) }
+        return
+    }
+    var i = lower_bound(rows, row.key)
+    if i >= 0 and i < len(rows) and rows[i].key == row.key {
+        rows[i] = row
+        return
+    }
+    if not row.live { return }
+    // Carry the displaced row to the next slot.
+    var carry = row
+    while i >= 0 and i < len(rows) {
+        carry = replace_at(inout rows, i, carry)
+        i += 1
+    }
+    push(inout rows, carry)
+}
+
+pub verified fn get(rows: Vec[Row], key: str) -> Option[str] {
+    let i = lower_bound(rows, key)
+    if i >= 0 and i < len(rows) {
+        let row = rows[i]
+        if row.live and row.key == key { return Option.Some(row.value) }
+    }
+    return Option.None
+}
+
+pub verified fn scan(rows: Vec[Row], start: str, stop: Option[str]) -> Vec[Row] {
+    var found = Vec[Row]()
+    var i = lower_bound(rows, start)
+    while i >= 0 and i < len(rows) {
+        let row = rows[i]
+        match stop {
+            Some(end) => { if compare(row.key, end) >= 0 { break } }
+            None => { if not starts_with(row.key, start) { break } }
+        }
+        if row.live { push(inout found, row) }
+        i += 1
+    }
+    return move(found)
+}
+
+// Build a disposable point-lookup accelerator over stable sorted positions.
+// Zero is empty. Keep load <= 1/2 and probe linearly across collisions.
+pub verified fn directory(rows: Vec[Row]) -> Vec[int] {
+    var slots = Vec[int]()
+    if len(rows) < 32 { return move(slots) }
+    var size = 64
+    while size / 2 < len(rows) { size *= 2 }
+    resize(inout slots, size)
+    for i in 0..len(rows) {
+        let row = rows[i]
+        if not row.live { continue }
+        var at = hash(row.key) & (size - 1)
+        while at >= 0 and at < len(slots) {
+            if slots[at] == 0 {
+                slots[at] = i + 1
+                break
+            }
+            at = (at + 1) & (size - 1)
+        }
+    }
+    return move(slots)
+}
+
+pub verified fn lookup(rows: Vec[Row], slots: Vec[int], key: str) -> Option[str] {
+    if len(slots) == 0 { return get(rows, key) }
+    let mask = len(slots) - 1
+    var at = hash(key) & mask
+    while at >= 0 and at < len(slots) {
+        let i = slots[at] - 1
+        if i < 0 or i >= len(rows) { break }
+        if rows[i].key == key { return Option.Some(rows[i].value) }
+        at = (at + 1) & mask
+    }
+    return Option.None
+}

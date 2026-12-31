@@ -1,0 +1,26 @@
+import std.map
+import std.regex
+
+trait Score { fn points(self) -> int }
+struct Item { n: int }
+impl Score for Item { fn points(self) -> int { return self.n } }
+fn score[T: Score](t: T) -> int { return t.points() }
+fn increment(i: int, amount: int, inout v: int) { v += amount + i }
+
+pub fn transform(s: str, inout values: [int]) -> str {
+    let re = as_Ok(regex.compile("^[a-z]+$"))
+    if not re.is_match(s) { fail("bad label: " + s) }
+    var table = map.new[str, int]()
+    map.put(inout table, s, score(Item(len(s))))
+    let n = match map.get(table, s) { Some(x) => x, None => 0 }
+    par_for(increment, n, inout values)
+    return s + ":" + to_str(n)
+}
+
+pub fn echo(s: str) -> str { return s }
+
+pub fn decimal(s: str) -> float {
+    let n = try_float(s)
+    if is_None(n) { fail("invalid decimal") }
+    return as_Some(n)
+}

@@ -1,0 +1,50 @@
+// An intentionally small test provider. Faults are selected by the test,
+// never by a caller over the network. All writes use a single owner.
+import std.service
+import std.http
+import std.sql
+import std.dbtest
+
+@derive(Json)
+struct Input { id: int, units: int }
+
+pub struct Orders { store: sql.Engine, fault: str }
+
+pub fn create(file: str, fault: str) -> Orders {
+    let store = dbtest.fresh(file, "CREATE TABLE orders (id INT PRIMARY KEY, units INT); CREATE TABLE reservations (id INT)")
+    return Orders(move(store), fault)
+}
+
+fn reply(code: int, text: str) -> http.Response {
+    let r = http.json_response(code, text)
+    return as_Ok(move(r))
+}
+
+pub fn lookup(inout app: Orders, id: int) -> str {
+    return dbtest.run(inout app.store, "SELECT units FROM orders WHERE id=" + to_str(id))
+}
+
+impl service.Handler for Orders {
+    pub fn handle(inout self, req: http.Request) -> http.Response {
+        if req.method != "POST" or req.path != "/orders" { return http.status(404, "") }
+        let input = Input.from_json(req.body)
+        if is_Err(input) { return reply(400, "{\"error\":\"invalid order\"}") }
+        let order = as_Ok(input)
+        if order.id <= 0 or order.units <= 0 { return reply(400, "{\"error\":\"invalid order\"}") }
+        let id = to_str(order.id)
+        let units = to_str(order.units)
+        let prior = lookup(inout self, order.id)
+        let reserve = "INSERT INTO reservations VALUES (" + id + ");"
+        if prior != "" and prior != units + "\n" {
+            let end = if self.fault == "commit-rejected" { "COMMIT" } else { "ROLLBACK" }
+            dbtest.run(inout self.store, "BEGIN;" + reserve + end)
+            return reply(if self.fault == "status" { 200 } else { 409 }, "{\"error\":\"conflict\"}")
+        }
+        if prior == "" {
+            dbtest.run(inout self.store, "BEGIN; INSERT INTO orders VALUES (" + id + "," + units + ");" + reserve + "COMMIT")
+        } else if self.fault == "duplicate" { dbtest.run(inout self.store, reserve) }
+        let field = if self.fault == "rename" { "qty" } else { "units" }
+        let value = if self.fault == "null" { "null" } else { units }
+        return reply(if prior == "" { 201 } else { 200 }, "{\"id\":" + id + ",\"" + field + "\":" + value + ",\"accepted\":true}")
+    }
+}

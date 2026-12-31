@@ -1,0 +1,21 @@
+import std.json
+
+fn parse_numbers(i: int, input: str, inout count: int) {
+    for j in 0..1000 {
+        let result = json.parse(input)
+        let doc = as_Ok(move(result))
+        assert(as_Some(json.number(doc, 1)) == -125.0)
+        assert(as_Some(json.number(doc, 2)) == 0.125)
+        assert(is_None(json.number(doc, 3)))
+        count += 1
+    }
+}
+
+fn main() {
+    assert(worker_count() == 10)
+    var counts = Vec[int]()
+    resize(inout counts, 10)
+    par_for(parse_numbers, "[\n -1.25e2, 0.125, 1e400\r\n]", inout counts)
+    for n in counts { assert(n == 1000) }
+    println("parallel JSON OK")
+}

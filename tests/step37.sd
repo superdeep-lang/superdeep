@@ -1,0 +1,37 @@
+// Turn an exact abstract counterexample into a directed fault campaign
+// against the actual stock implementation, with no change to that policy.
+import "step35.sd"
+import std.explore
+import std.model
+import std.sim
+
+@derive(Json)
+struct Witness { actions: Vec[int] }
+
+fn test_counterexample() {
+    let cap = explore.Limits(8, 128, 1000000, 5000)
+    let p = explore.Policy("last-item/v1", 4, true, false, -1)
+    let stale = explore.exhaust(step35.Stock(true, false), p, cap)
+    assert(stale.status == "violated" and stale.reason == "sold-twice")
+    let found = as_Ok(Witness.from_json("{\"actions\":" + stale.path + "}"))
+    var plan = Vec[int]()
+    for a in found.actions {
+        // Insert the crash between A and B committing.
+        if a == 3 {
+            push(inout plan, 3)
+            push(inout plan, 4)
+        } else { push(inout plan, a) }
+    }
+    push(inout plan, 5)
+    var race = step35.Race(sim.scheduler(), 0, 0, 0)
+    model.schedule(inout race, "last-item/witness-v1", "stock=1;A,B", "lost response after sync", 7, plan)
+    assert(race.sold == 1 and race.receipts == 1)
+    let fixed = explore.exhaust(step35.Stock(false, false), p, cap)
+    assert(fixed.status == "proved" and fixed.reached)
+    println(stale.to_json())
+    println(fixed.to_json())
+    model.check(inout race, 7, 703, 64, 20)
+    println("{\"model\":\"last-item/witness-v1\",\"status\":\"sampled\",\"seed\":703,\"trials\":64,\"depth\":20}")
+}
+
+fn main() { test_counterexample() }

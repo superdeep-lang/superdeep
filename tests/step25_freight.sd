@@ -1,0 +1,19 @@
+// Deliberately faulty replay fixture. Empty orders are free. Other orders cost at most 5.
+import std.prop
+
+fn freight(n: int) -> int {
+    if n >= 50 { return 9 }
+    return 5
+}
+
+pub struct Cap { max: int }
+impl prop.Rule for Cap {
+    pub fn violation(self, n: int) -> str {
+        if n == 0 and freight(n) > 0 { return "empty-order" }
+        if freight(n) > self.max { return "fee-cap" }
+        return ""
+    }
+}
+
+fn test_freight() { prop.check_rule(Cap(5), 23, 50, 0, 99) }
+fn test_other() { assert(true) }

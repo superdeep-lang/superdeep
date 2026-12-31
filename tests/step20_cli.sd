@@ -1,0 +1,37 @@
+import std.cli
+
+fn main() {
+    var schema = cli.specs()
+    push(inout schema, cli.flag("verbose", "v"))
+    push(inout schema, cli.integer("limit", "n", 12))
+    push(inout schema, cli.text("out", "o", "default"))
+    var argv = Vec[str]()
+    let defaults = as_Ok(cli.parse(schema, argv))
+    assert(defaults.get("out") == "default" and defaults.number("limit") == 12)
+    assert(not defaults.enabled("verbose") and not defaults.help)
+    push(inout argv, "-v")
+    push(inout argv, "--out=a=b")
+    push(inout argv, "-n")
+    assert(is_Err(cli.parse(schema, argv)))
+    push(inout argv, "-17")
+    push(inout argv, "file")
+    push(inout argv, "--")
+    push(inout argv, "--help")
+    let a = as_Ok(cli.parse(schema, argv))
+    assert(a.enabled("verbose") and a.get("out") == "a=b" and a.number("limit") == -17)
+    assert(len(a.positional) == 2 and a.positional[1] == "--help" and not a.help)
+    let errors = ["--unknown", "--verbose=yes", "--out", "--limit=", "--limit=2a", "--limit=9223372036854775808"]
+    for bad in errors {
+        var v = Vec[str]()
+        push(inout v, bad)
+        assert(is_Err(cli.parse(schema, v)))
+    }
+    let names = ["-h", "--help"]
+    for help in names {
+        var h = Vec[str]()
+        push(inout h, help)
+        let parsed = as_Ok(cli.parse(schema, h))
+        assert(parsed.help and find(cli.usage("demo", schema), "--limit INT") >= 0)
+    }
+    println("cli OK")
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Tool inputs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui;color:#142b31}
+#fields{display:grid;gap:18px}label{display:block;font-weight:550}small{color:#647579;margin-left:8px;font:12px ui-monospace,monospace}
+input,select,button{font:inherit;display:block;border-radius:8px;padding:11px 14px}input,select{width:100%;border:1px solid #bbcecb;color:#142b31;background:white;margin-top:6px}
+button{cursor:pointer;background:#006b59;border:0;color:white;font-weight:600;justify-self:start}button:disabled{opacity:.5}
+output{white-space:pre-wrap;overflow-wrap:anywhere;display:block;margin-top:18px;font:14px/1.6 ui-monospace,monospace}
+</style></head>
+<body><div id="fields" role="group" aria-label="Tool arguments"></div><output id="feedback" aria-live="polite">Connecting to the host…</output>
+<script type="application/json" id="catalog">__SCHEMAS__</script>
+<script>
+"use strict";
+const form=document.querySelector("#fields"), feedback=document.querySelector("output"), catalog=JSON.parse(document.querySelector("#catalog").textContent);
+const send=m=>parent.postMessage({jsonrpc:"2.0",...m},"*");
+let tool, pending, serial=1;
+function render(args){
+  form.replaceChildren();
+  for(const [key,field] of Object.entries(tool.inputSchema.properties)){
+    const label=document.createElement("label"), hint=document.createElement("small");
+    label.textContent=key; hint.textContent=field.type;
+    const input=document.createElement(field.type==="boolean"?"select":"input");
+    if(field.type==="boolean"){for(const v of ["true","false"])input.add(new Option(v,v))}
+    if(field.type==="integer"){input.inputMode="numeric";input.pattern="-?[0-9]+"}
+    input.name=key;input.required=field.type!=="string";
+    if(Object.hasOwn(args,key))input.value=field.type==="object"?JSON.stringify(args[key]):String(args[key]);
+    label.append(hint,input);form.append(label);
+  }
+  const button=document.createElement("button");button.textContent="Review call →";button.onclick=submit;form.append(button);feedback.textContent="";
+}
+form.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")submit()});
+function submit(){
+  if(!tool||pending||form.querySelector("button")?.disabled)return;
+  const args=Object.create(null);
+  for(const input of form.querySelectorAll("input,select")){
+    if(!input.reportValidity())return;
+    const k=input.name,v=input.value;
+    const type=tool.inputSchema.properties[k].type;
+    if(type==="integer"&&!Number.isSafeInteger(Number(v))){feedback.textContent="Use the CLI for integers outside the browser’s safe range.";return}
+    if(type==="object"){try{args[k]=JSON.parse(v)}catch{feedback.textContent="Expected a JSON object for "+k;return}continue}
+    args[k]=type==="integer"?Number(v):type==="boolean"?v==="true":v;
+  }
+  pending=++serial;form.querySelector("button").disabled=true;feedback.textContent="Waiting for approval…";
+  send({id:pending,method:"tools/call",params:{name:tool.name,arguments:args}});
+}
+addEventListener("message",event=>{
+  const m=event.data;if(event.source!==parent||m?.jsonrpc!=="2.0")return;
+  if(m.method==="ui/resource-teardown"){form.replaceChildren();send({id:m.id,result:{}});return}
+  if(m.id===1&&m.result&&!tool){
+    const name=m.result.hostContext?.toolInfo?.tool?.name;
+    tool=catalog.find(t=>t.name===name)??catalog[0];render({});
+    send({method:"ui/notifications/initialized",params:{}});return;
+  }
+  if(!tool)return;
+  if(m.method==="ui/notifications/tool-input-partial"&&!pending){
+    render(m.params?.arguments??{});form.querySelector("button").disabled=true;
+    feedback.textContent="Waiting for complete arguments…";return;
+  }
+  if(m.method==="ui/notifications/tool-input"&&!pending){render(m.params?.arguments??{});return}
+  if(m.method==="ui/notifications/tool-cancelled"){
+    pending=undefined;render({});feedback.textContent=m.params?.reason??"Cancelled";return;
+  }
+  if(m.method==="ui/notifications/tool-result"||(pending&&m.id===pending)){
+    const result=m.result||m.params;
+    feedback.textContent=m.error?.message??JSON.stringify(result?.structuredContent??result?.content,null,2);
+    pending=undefined;const button=form.querySelector("button");if(button)button.disabled=false;
+  }
+});
+send({id:1,method:"ui/initialize",params:{protocolVersion:"2026-01-26",appInfo:{name:"Superdeep tools",version:"1"},appCapabilities:{}}});
+</script></body></html>

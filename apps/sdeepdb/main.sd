@@ -1,0 +1,40 @@
+import db
+import index
+
+fn show(rows: Vec[index.Row]) {
+    for row in rows {
+        print(row.key)
+        print("\t")
+        println(row.value)
+    }
+}
+
+fn main() -> int {
+    let n = arg_count()
+    if n < 2 { fail("usage: sdeepdb FILE put|get|delete|scan|prefix|compact|flush [KEY [VALUE|END]]") }
+    let op = arg(1)
+    var store = db.open(arg(0))
+    if op == "put" and n == 4 {
+        db.put(inout store, arg(2), arg(3))
+    } else if op == "delete" and n == 3 {
+        db.delete(inout store, arg(2))
+    } else if op == "get" and n == 3 {
+        match db.get(store, arg(2)) {
+            Some(v) => { println(v) return 0 }
+            None => { return 2 }
+        }
+    } else if op == "prefix" and n == 3 {
+        show(db.prefix(store, arg(2)))
+        return 0
+    } else if op == "scan" and n == 4 {
+        show(db.scan(store, arg(2), arg(3)))
+        return 0
+    } else if op == "compact" and n == 2 {
+        db.compact(inout store)
+        return 0
+    } else if op != "flush" or n != 2 {
+        fail("unknown operation or wrong argument count")
+    }
+    db.flush_log(inout store)
+    return 0
+}

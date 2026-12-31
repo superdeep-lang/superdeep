@@ -1,0 +1,33 @@
+import std.net
+
+fn receive(fd: int, n: int) -> str {
+    var text = ""
+    while len(text) < n {
+        let s = as_Ok(net.read(fd, n - len(text)))
+        assert(len(s) > 0)
+        text += s
+    }
+    return text
+}
+
+fn main() {
+    let host = arg(0)
+    assert(is_Err(net.listen(host, 65536)) and is_Err(net.connect(host + "\0bad", 1)))
+    let listener = as_Ok(net.listen(host, 0))
+    let port = as_Ok(net.port(listener))
+    assert(port > 0 and port <= 65535)
+    assert(is_Err(net.listen(host, port)))
+    let client = as_Ok(net.connect(host, port))
+    let server = as_Ok(net.accept(listener))
+    assert(as_Ok(net.port(server)) == port)
+    assert(as_Ok(net.write(client, "hello\0")) == 6)
+    assert(receive(server, 6) == "hello\0")
+    assert(as_Ok(net.write(server, "reply")) == 5)
+    assert(receive(client, 5) == "reply")
+    assert(is_Ok(net.close(client)))
+    assert(len(as_Ok(net.read(server, 10))) == 0)
+    assert(is_Ok(net.close(server)) and is_Ok(net.close(listener)))
+    assert(is_Err(net.port(listener)) and is_Err(net.read(-1, 1)))
+    assert(is_Err(net.accept(-1)) and is_Err(net.write(-1, "")) and is_Err(net.close(-1)))
+    println("TCP OK")
+}

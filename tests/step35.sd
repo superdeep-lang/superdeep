@@ -1,0 +1,177 @@
+import std.explore
+import std.sim
+import std.time
+import std.model
+import "../examples/verification/stock.sd"
+
+// Two readers hold a stale snapshot of the last available item.
+// Bits 0..1 are reads, 2..3 commits, 4..5 successful sales.
+pub struct Stock { stale: bool, slow: bool }
+impl explore.Graph for Stock {
+    pub fn initial(self) -> str { return "0" }
+    pub fn edge(self, state: str, a: int) -> Option[str] {
+        if self.slow { time.sleep_ms(4) }
+        let n = parse_int(state)
+        assert(a >= 0 and a < 4)
+        let bit = 1 << a
+        if (n & bit) != 0 { return Option.None }
+        if a < 2 {
+            if n >= 16 { return Option.None }
+            return Option.Some(to_str(n | bit))
+        }
+        if (n & (bit >> 2)) == 0 { return Option.None }
+        if self.stale or n < 16 { return Option.Some(to_str(n | bit | (bit << 2))) }
+        return Option.Some(to_str(n | bit))
+    }
+    pub fn violation(self, state: str) -> str {
+        if parse_int(state) >= 48 { return "sold-twice" }
+        return ""
+    }
+    pub fn target(self, state: str) -> bool { return (parse_int(state) & 12) == 12 }
+    pub fn pending(self, state: str) -> bool { return false }
+}
+pub struct Wake { stuck: bool }
+impl explore.Graph for Wake {
+    pub fn initial(self) -> str { return "waiting" }
+    pub fn edge(self, state: str, a: int) -> Option[str] {
+        if state == "done" or self.stuck { return Option.None }
+        if a == 0 { return Option.Some(state) }
+        return Option.Some("done")
+    }
+    pub fn violation(self, state: str) -> str { return "" }
+    pub fn target(self, state: str) -> bool { return state == "done" }
+    pub fn pending(self, state: str) -> bool { return state == "waiting" }
+}
+fn limits() -> explore.Limits { return explore.Limits(8, 64, 100000, 5000) }
+fn test_closed() {
+    let p = explore.Policy("stock/v1", 4, true, false, -1)
+    let witness = explore.exhaust(Stock(true, false), p, limits())
+    assert(witness.status == "violated" and witness.reason == "sold-twice" and witness.path == "[0,1,2,3]")
+    let ok = Stock(false, false)
+    let result = explore.exhaust(ok, p, limits())
+    assert(result.status == "proved" and result.reached)
+    assert(explore.exhaust(ok, p, explore.Limits(4, result.states, result.retained, 5000)).status == "proved")
+    assert(explore.exhaust(ok, p, explore.Limits(3, 64, 100000, 5000)).reason == "depth")
+    assert(explore.exhaust(ok, p, explore.Limits(8, 1, 100000, 5000)).reason == "states")
+    assert(explore.exhaust(ok, p, explore.Limits(8, 64, 600, 5000)).reason == "memory")
+    assert(explore.exhaust(Stock(false, true), p, explore.Limits(8, 64, 100000, 1)).reason == "time")
+    assert(explore.exhaust(ok, p, explore.Limits(8, 0, 100000, 5000)).status == "infrastructure")
+    let wake = explore.Policy("wake/v1", 2, true, true, 1)
+    assert(explore.exhaust(Wake(false), wake, limits()).status == "proved")
+    assert(explore.exhaust(Wake(true), wake, limits()).reason == "unreachable")
+    let any = explore.Policy("wake/v1", 2, false, true, -1)
+    assert(explore.exhaust(Wake(false), any, limits()).cycle == "[0]")
+    assert(explore.exhaust(Wake(true), any, limits()).reason == "pending-deadlock")
+}
+
+pub struct Reserve { item: int }
+impl explore.Spec for Reserve {
+    pub fn initial(self) -> str { return "" }
+    pub fn apply(self, state: str, request: str, reply: str) -> Option[str] {
+        if state == "" and reply == "201" { return Option.Some(request) }
+        if state == request and reply == "200" { return Option.Some(state) }
+        if state != "" and request != state and reply == "409" { return Option.Some(state) }
+        return Option.None
+    }
+}
+fn test_history() {
+    let spec = Reserve(1)
+    var h = Vec[explore.Call]()
+    push(inout h, explore.Call(0, 4, "B", "409"))
+    push(inout h, explore.Call(1, 3, "A", "201"))
+    push(inout h, explore.Call(4, 5, "A", "200"))
+    assert(not explore.refines(spec, h))
+    assert(explore.linearize(spec, h, limits()).path == "[1,0,2]")
+    assert(explore.linearize(spec, h, explore.Limits(1, 10, 4096, 5000)).status == "inconclusive")
+    assert(len(h) == 3)
+    h[0] = explore.Call(0, 1, "B", "409")
+    assert(explore.linearize(spec, h, limits()).status == "violated")
+    h[0] = explore.Call(0, 0, "B", "409")
+    assert(explore.linearize(spec, h, limits()).status == "infrastructure")
+    h[0] = explore.Call(0, 1, "A", "201")
+    h[1] = explore.Call(1, 3, "B", "409")
+    assert(explore.refines(spec, h))
+}
+fn test_faults() {
+    var s = sim.scheduler()
+    let a = s.enqueue("wire", "a", 1)
+    let b = s.enqueue("wire", "b", 0)
+    let c = s.duplicate(b)
+    assert(is_None(s.deliver(a)))
+    assert(as_Some(s.deliver(c)) == "b")
+    s.tick(1)
+    s.partition("wire", true)
+    assert(not s.ready(a))
+    s.partition("wire", false)
+    assert(as_Some(s.deliver(a)) == "a")
+    assert(s.discard(b) and not s.discard(b))
+    s.write("db", "first")
+    assert(s.sync("db"))
+    s.write("db", "second")
+    s.write("log", "abc")
+    assert(s.persist("log", 2) and not s.persist("log", 4))
+    let local = s.enqueue("", "task", 0)
+    s.crash()
+    assert(not s.ready(local))
+    assert(as_Some(s.read("db")) == "first" and as_Some(s.read("log")) == "ab")
+}
+
+// 0/1 read, 2 commit A, 3 lose reply and crash, 4 commit B,
+// 5 retry A, 6 unrelated timer. The shrinker must preserve enabledness.
+pub struct Race { s: sim.Scheduler, stage: int, sold: int, receipts: int }
+impl model.Machine for Race {
+    pub fn reset(inout self) {
+        self.s = sim.scheduler()
+        self.stage = 0
+        self.sold = 0
+        self.receipts = 0
+    }
+    pub fn enabled(self, a: int) -> bool { return a == 6 or a == self.stage }
+    pub fn step(inout self, a: int) -> str {
+        if a == 6 { self.s.tick(1) return "" }
+        if a < 2 { assert(is_None(self.s.read("owner"))) }
+        if a == 2 {
+            self.sold = stock.commit(1, 1)
+            self.s.write("owner", "A")
+            assert(self.s.sync("owner"))
+            self.s.enqueue("client", "201", 0)
+        }
+        if a == 3 { self.s.crash() }
+        if a == 4 {
+            assert(as_Some(self.s.read("owner")) == "A")
+            self.sold += stock.commit(1, 0)
+        }
+        if a == 5 {
+            assert(is_None(self.s.deliver(0)))
+            let id = self.s.enqueue("client", "200", 0)
+            if as_Some(self.s.deliver(id)) == "200" { self.receipts += 1 }
+        }
+        self.stage += 1
+        return ""
+    }
+    pub fn invariant(self) -> str {
+        if self.sold > 1 { return "sold-twice" }
+        if self.stage >= 3 and self.sold != 1 { return "missing-sale" }
+        if self.stage == 6 and self.receipts != 1 { return "receipts" }
+        return ""
+    }
+}
+fn test_schedule() {
+    var race = Race(sim.scheduler(), 0, 0, 0)
+    var plan = Vec[int]()
+    for i in 0..5 {
+        push(inout plan, 6)
+        push(inout plan, i)
+    }
+    model.schedule(inout race, "last-item/v1", "A,B;stock=1", "drop-after-sync;restart", 7, plan)
+    assert(race.enabled(5))
+    assert(race.step(5) == "" and race.invariant() == "")
+}
+
+fn main() {
+    test_closed()
+    test_history()
+    test_faults()
+    test_schedule()
+    println("step35 OK")
+}

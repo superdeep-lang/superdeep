@@ -1,0 +1,16 @@
+import std.fs
+import std.flate
+
+fn main() {
+    if fs.exists("input") {
+        let encoded = as_Ok(flate.gzip(read_file("input")))
+        print(byte_string(encoded))
+    } else {
+        let entries = as_Ok(fs.walk("tree"))
+        var total = 0
+        for e in entries {
+            if e.meta.is_file { total += e.meta.size }
+        }
+        println(total)
+    }
+}

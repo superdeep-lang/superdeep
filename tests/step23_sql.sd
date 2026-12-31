@@ -1,0 +1,67 @@
+import "../apps/ssqlite/sql.sd"
+import "../apps/ssqlite/row.sd"
+import std.fs
+
+fn run(inout e: sql.Engine, script: str) -> str {
+    let r = sql.execute(inout e, script)
+    if is_Err(r) { fail(script + " -> " + as_Err(r)) }
+    return as_Ok(r)
+}
+
+fn main() {
+    let file = arg(0)
+    var fields = Vec[str]()
+    push(inout fields, "")
+    push(inout fields, "a\0:\nb")
+    let decoded = row.decode(row.encode(fields))
+    assert(len(decoded) == 2 and decoded[0] == "" and decoded[1] == "a\0:\nb")
+    var e = sql.open(file)
+    run(inout e, "BEGIN; CREATE TABLE items (id INT PRIMARY KEY, name TEXT, qty INT, cost FLOAT, ok BOOL);")
+    run(inout e, "INSERT INTO ITEMS VALUES (1,'a;''s',2,0.5,true),(20,'b',7,1.5,false),(3,'b',4,2,true)")
+    run(inout e, "CREATE INDEX by_name ON items(name); COMMIT;")
+    assert(run(inout e, "SELECT id, name FROM items WHERE name='b' ORDER BY id ASC") == "3\tb\n20\tb\n")
+    assert(e.last_plan == "secondary")
+    assert(run(inout e, "SELECT name FROM items WHERE id=1") == "a;'s\n")
+    assert(e.last_plan == "primary")
+    assert(run(inout e, "SELECT * FROM items WHERE ok and (qty>2 or id=1) ORDER BY qty DESC LIMIT 1") == "3\tb\t4\t2\ttrue\n")
+    assert(run(inout e, "SELECT COUNT(*) FROM items; SELECT SUM(qty) FROM items; SELECT MIN(name) FROM items; SELECT MAX(id) FROM items; SELECT SUM(cost) FROM items") == "3\n13\na;'s\n20\n4\n")
+    run(inout e, "BEGIN; UPDATE items SET qty=qty+2*3 WHERE name='b'; DELETE FROM items WHERE id=1;")
+    assert(run(inout e, "SELECT SUM(qty) FROM items") == "23\n")
+    assert(is_Err(sql.compact(inout e)))
+    run(inout e, "rollback")
+    assert(run(inout e, "SELECT SUM(qty) FROM items") == "13\n")
+    let invalid = ["commit", "rollback", "create table items (a int)", "create table bad(x string)", "create table bad(x int,x text)", "create table bad(x int primary key,y int primary key)", "create index i on items(unknown)", "select from items", "select * from missing", "select xx from items", "select * from items where nope=1", "select * from items where qty >", "select * from items where name=12", "select sum(name) from items", "select * from items order by qty limit -1", "delete from items where", "insert into items values (2,'a',1,3.0,1)", "insert into items values (9,'x',2,1,true),(1,'dupe',0,1,true)", "update items set qty=9223372036854775807+1", "update items set id=1", "insert into items values ('bad", "drop table items"]
+    for bad in invalid {
+        let result = sql.execute(inout e, bad)
+        if is_Ok(result) { fail("accepted " + bad) }
+        assert(len(as_Err(result)) > 0)
+    }
+    assert(run(inout e, "select count(*) from items") == "3\n")
+    let before = read_file(file)
+    run(inout e, "begin; update items set name='new' where id=3; delete from items where name='b'; commit")
+    let after = read_file(file)
+    assert(len(after) > len(before))
+    var reopened = sql.open(file)
+    assert(run(inout reopened, "select count(*) from items where name='b';select id from items where name='new'") == "0\n3\n")
+    // Every incomplete outer frame must recover the preceding transaction.
+    let scratch = file + ".cut"
+    for stop in len(before)..len(after) {
+        as_Ok(fs.write_file(scratch, after[0..stop]))
+        var recovered = sql.open(scratch)
+        assert(run(inout recovered, "select count(*) from items where name='b'") == "2\n")
+        assert(read_file(scratch) == before)
+    }
+    assert(as_Ok(sql.compact(inout reopened)))
+    assert(len(read_file(file)) < len(after))
+    var saved = sql.open(file)
+    assert(run(inout saved, "select id from items order by id") == "1\n3\n")
+    run(inout saved, "begin; delete from items")
+    var restart = sql.open(file)
+    assert(run(inout restart, "select count(*) from items") == "2\n")
+    var mem = sql.open(":memory:")
+    assert(run(inout mem, "-- duplicates\ncreate table t(v int); insert into t values(-1),(-1),(2); select sum(v) from t;") == "0\n")
+    run(inout mem, "create table empty_table (num int)")
+    assert(is_Err(sql.execute(inout mem, "select * from empty_table where num >")))
+    assert(is_Err(sql.execute(inout mem, "update empty_table set num = 'text'")))
+    println("step23 SQL OK")
+}

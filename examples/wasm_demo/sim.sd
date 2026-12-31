@@ -1,0 +1,31 @@
+// Rotate a swarm about a moving focus. A pair of shears preserves area,
+// so a frame does not pull every particle into the centre.
+struct Particle { x: float, y: float }
+
+pub verified fn advance(inout x: [float], inout y: [float], cx: float, cy: float, steps: int) {
+    if len(x) != len(y) { fail("unequal columns") }
+    var swarm = SoA[Particle]()
+    resize(inout swarm, len(x))
+    for i in 0..len(swarm) {
+        if i < len(x) and i < len(y) {
+            swarm.x[i] = x[i]
+            swarm.y[i] = y[i]
+        }
+    }
+    for tick in 0..steps {
+        for i in 0..len(swarm) {
+            let dx = swarm.x[i] - cx
+            let dy = swarm.y[i] - cy
+            let speed = 0.03125 / (1.0 + dx * dx + dy * dy)
+            let nx = dx - speed * dy
+            swarm.x[i] = cx + nx
+            swarm.y[i] = cy + dy + speed * nx
+        }
+    }
+    for i in 0..len(swarm) {
+        if i < len(x) and i < len(y) {
+            x[i] = swarm.x[i]
+            y[i] = swarm.y[i]
+        }
+    }
+}

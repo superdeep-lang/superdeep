@@ -1,0 +1,131 @@
+import std.mcp
+import std.service
+import std.io
+import std.json
+import std.http
+import std.net
+import std.contract
+
+pub struct Catalog { label: str }
+
+fn info() -> str { return "{\"name\":\"superdeep\",\"version\":\"1\"}" }
+fn schema() -> str {
+    return "{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"],\"additionalProperties\":false}"
+}
+
+impl mcp.Provider for Catalog {
+    pub fn call(self, method: str, params: str) -> Result[str, int] {
+        let p = as_Ok(json.parse(params))
+        if mcp.member(p, "cursor") != "" { return Result.Err(-32602) }
+        if method == "server/discover" {
+            return Result.Ok("{\"supportedVersions\":[\"2026-07-28\"],\"capabilities\":{\"tools\":{},\"resources\":{},\"prompts\":{}}}")
+        }
+        if method == "tools/list" {
+            return Result.Ok("{\"tools\":[{\"name\":\"echo\",\"inputSchema\":" + schema() + ",\"outputSchema\":" + schema() + "}]}")
+        }
+        if method == "tools/call" and mcp.string_field(p, "name") == "echo" {
+            let args = mcp.member(p, "arguments")
+            if contract.problem(schema(), args) != "" { return Result.Err(-32602) }
+            let value = mcp.string_field(as_Ok(json.parse(args)), "text")
+            return Result.Ok("{\"content\":[{\"type\":\"text\",\"text\":" + json.quote(value) + "}],\"structuredContent\":" + args + "}")
+        }
+        if method == "resources/list" { return Result.Ok("{\"resources\":[{\"name\":\"app\",\"uri\":\"app://version\"}]}") }
+        if method == "resources/templates/list" { return Result.Ok("{\"resourceTemplates\":[]}") }
+        if method == "resources/read" and mcp.string_field(p, "uri") == "app://version" {
+            return Result.Ok("{\"contents\":[{\"uri\":\"app://version\",\"text\":" + json.quote(self.label) + "}]}")
+        }
+        if method == "prompts/list" { return Result.Ok("{\"prompts\":[{\"name\":\"hello\"}]}") }
+        if method == "prompts/get" and mcp.string_field(p, "name") == "hello" {
+            return Result.Ok("{\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"Hello\"}}]}")
+        }
+        return Result.Err(-32602)
+    }
+}
+
+fn legacy() {
+    var s = mcp.session(1024, 2)
+    let body = "{\"protocolVersion\":\"2025-11-25\"}"
+    let request = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":" + body + "}"
+    assert(is_Ok(mcp.receive(inout s, request)))
+    assert(is_Err(mcp.reply(inout s, "1", "{\"protocolVersion\":\"2025-06-18\"}")))
+    assert(is_Ok(mcp.reply(inout s, "1", body)))
+    let n = len(mcp.writable(s))
+    assert(mcp.written(inout s, n))
+    assert(mcp.disconnect(inout s))
+}
+
+fn frame(line: str) -> str {
+    if len(line) > 0 and line[len(line) - 1] == 10 { return line[0..len(line) - 1] }
+    return line
+}
+
+async fn main() {
+    legacy()
+    var task = as_Ok(mcp.task("job", 1, 100))
+    assert(is_Err(mcp.advance(inout task, 101, "completed", "{}")))
+    assert(is_Ok(mcp.advance(inout task, 2, "input_required", "{}")))
+    assert(is_Ok(mcp.advance(inout task, 3, "working", "")))
+    assert(is_Ok(mcp.advance(inout task, 4, "cancelled", "")))
+    assert(is_Err(mcp.advance(inout task, 5, "completed", "{}")))
+    var events = mcp.Stream(4, "tools/list", "t", -1, false)
+    let progress = "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"t\",\"progress\":1}}"
+    assert(is_None(as_Ok(mcp.event(inout events, progress))))
+    assert(is_Err(mcp.event(inout events, progress)))
+    let tools = mcp.dispatch(Catalog("1"), as_Ok(mcp.request(4, "tools/list", "{}", "{}")), info())
+    assert(is_Some(as_Ok(mcp.event(inout events, tools))))
+    assert(events.done and is_Err(mcp.event(inout events, tools)))
+    let frames = ": start\r\nid: part\r\ndata: " + progress + "\r\n\r\nid: final\ndata:" + tools + "\n\n"
+    var decoder = mcp.events(4, "tools/list", "t")
+    for i in 0..len(frames) {
+        assert(as_Ok(mcp.decode(inout decoder, frames[i..i + 1])))
+    }
+    let result = as_Ok(mcp.finish(decoder))
+    assert(result.cursor == "final" and result.progress == 1)
+    assert(is_Err(mcp.decode(inout decoder, frames)))
+    assert(is_Err(mcp.finish(decoder)))
+    let catalog = Catalog("1")
+    if arg_count() > 0 and arg(0) == "http" {
+        let listener = service.loopback()
+        for i in 0..128 {
+            let peer = await net.async_accept(listener, 15000)
+            if is_Err(peer) { break }
+            let fd = as_Ok(peer)
+            let received = await http.read_request(fd, 4000)
+            if is_Ok(received) {
+                let req = as_Ok(move(received))
+                let reply = mcp.post(catalog, req, info(), req.path == "/mcp", "")
+                let sent = await http.write_response(fd, move(reply), 4000)
+            }
+            net.close(fd)
+        }
+        net.close(listener)
+        return
+    }
+    let args = "{\"name\":\"echo\",\"arguments\":{\"text\":\"client\"}}"
+    if arg_count() > 0 and arg(0) == "events" {
+        let completion = as_Ok(mcp.send_progress(arg(1), 3, "tools/call", args, "", 4000, "token"))
+        println(completion.cursor, completion.progress)
+        println(completion.value)
+        return
+    }
+    if arg_count() > 0 and arg(0) == "post" {
+        println(as_Ok(mcp.send(arg(1), 3, "tools/call", args, "", 4000)))
+        return
+    }
+    var input = io.buffered(0, 1048577)
+    if arg_count() > 0 and arg(0) == "client" {
+        println(as_Ok(mcp.request(3, "tools/call", args, "{}")))
+        flush()
+        let line = as_Ok(io.read_line(inout input))
+        let reply = mcp.response(frame(line), 3, "tools/call")
+        if is_Err(reply) { fail(as_Err(reply)) }
+        println(as_Ok(reply))
+        return
+    }
+    while true {
+        let line = as_Ok(io.read_line(inout input))
+        if len(line) == 0 { break }
+        println(mcp.dispatch(catalog, frame(line), info()))
+        flush()
+    }
+}

@@ -1,0 +1,12 @@
+verified fn sample(s: str, i: int) -> int requires(0 <= i and i < len(s)) {
+    return s[i]
+}
+
+verified fn test_sample() {
+    assert(sample("ok", 1) == 107)
+}
+
+fn main() {
+    test_sample()
+    println("step32 OK")
+}

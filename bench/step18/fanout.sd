@@ -1,0 +1,15 @@
+import std.time
+
+async fn tick(i: int, ms: int) {
+    let token = "task-" + to_str(i)
+    let status = await time.async_sleep_ms(ms)
+    assert(is_Ok(status) and token == "task-" + to_str(i))
+    println(i)
+}
+
+async fn main() {
+    var ms = 1
+    if arg_count() > 0 { ms = parse_int(arg(0)) }
+    for i in 0..10000 { spawn tick(i, ms) }
+    async_join()
+}

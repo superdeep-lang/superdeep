@@ -1,0 +1,52 @@
+import std.qa
+import std.prop
+import std.time
+
+struct Order { id: int, reservations: int }
+struct Attempt { id: int, lost_response: bool }
+
+fn fixture() -> Order { return Order(0, 0) }
+
+fn submit(inout order: Order, attempt: Attempt) -> bool {
+    if order.id != attempt.id {
+        order.id = attempt.id
+        order.reservations += 1
+    }
+    if attempt.lost_response {
+        qa.event("lost-response")
+        return false
+    }
+    return true
+}
+
+// qa: Retrying a lost response reserves the order once
+fn test_retry() {
+    var order = fixture()
+    var requests = Vec[Attempt]()
+    push(inout requests, Attempt(7, true))
+    push(inout requests, Attempt(7, false))
+    for request in requests {
+        let delivered = submit(inout order, request)
+        assert(delivered != request.lost_response)
+        qa.equal("order id", order.id, 7)
+        qa.equal("reservations", order.reservations, 1)
+    }
+    let before = order.reservations
+    assert(submit(inout order, Attempt(7, false)))
+    qa.unchanged("reservations", before, order.reservations)
+}
+
+pub struct Band { low: int, high: int }
+impl prop.Property[int] for Band {
+    pub fn holds(self, value: int) -> bool { return self.low <= value and value <= self.high }
+}
+
+// qa: Generated quantities stay in the allowed band
+fn test_quantity() { prop.check_int(Band(60, 99), 23, 100, 60, 99) }
+
+// qa: A timer resumes the awaiting task
+async fn test_timer() {
+    let ready = await time.async_sleep_ms(1)
+    assert(is_Ok(ready))
+    qa.event("resumed")
+}

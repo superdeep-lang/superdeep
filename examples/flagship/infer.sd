@@ -1,0 +1,161 @@
+// SDQ1 | width (u32le) | rows of scale (f32le) and signed bytes.
+// The same square projection is tied across generation steps.
+import std.fs
+import std.gpu
+import std.thread
+import std.sync
+import std.simd
+import std.math
+
+fn word(data: bytes, i: int) -> u32 {
+    let end = i + 3
+    if end < 3 or end >= len(data) { fail("truncated word") }
+    return u32(data[end - 3] | (data[end - 2] << 8) | (data[end - 1] << 16) | (data[end] << 24))
+}
+fn weights(data: bytes, n: int, lo: int, hi: int) -> Vec[f32] {
+    var matrix = Vec[f32]()
+    reserve(inout matrix, (hi - lo) * n)
+    for row in lo..hi {
+        let base = 8 + row * (4 + n)
+        let scale = math.f32_from_bits(word(data, base))
+        if not math.is_finite(scale) or scale <= f32(0) { fail("bad scale") }
+        for col in 0..n {
+            let i = base + 4 + col
+            if i < 0 or i >= len(data) { fail("truncated row") }
+            var q = data[i]
+            if q >= 128 { q -= 256 }
+            push(inout matrix, f32(q) * scale)
+        }
+    }
+    return move matrix
+}
+
+fn encode(token: int, step: int, n: int) -> Vec[f32] {
+    var x = Vec[f32]()
+    reserve(inout x, n)
+    var sum = f32(0)
+    for i in 0..n {
+        let v = f32(((i + 1) * (token + 7) + i * i) % 101 - 50) / f32(50)
+        push(inout x, v)
+        sum += v * v
+    }
+    let gain = f32(1) / math.sqrt(sum / f32(n) + f32(0.00001))
+    for i in 0..len(x) {
+        if i % 2 == 0 and i + 1 < len(x) {
+            let a = x[i] * gain
+            let b = x[i + 1] * gain
+            let angle = f32(step) / f32(i + 1)
+            let c = math.cos(angle)
+            let s = math.sin(angle)
+            x[i] = c * a - s * b
+            x[i + 1] = s * a + c * b
+        }
+    }
+    return move x
+}
+
+verified fn project(matrix: Vec[f32], x: Vec[f32], lo: int, hi: int) -> Vec[f32] {
+    var out = Vec[f32]()
+    reserve(inout out, hi - lo)
+    for i in lo..hi {
+        var acc = f32x8.splat(f32(0))
+        var j = 0
+        while j >= 0 and j <= len(x) - 8 {
+            let p = i * len(x) + j
+            if p >= 0 and p <= len(matrix) - 8 {
+                acc = simd.fma(f32x8.load(matrix, p), f32x8.load(x, j), acc)
+            }
+            j += 8
+        }
+        push(inout out, simd.hsum(acc))
+    }
+    return move out
+}
+
+fn generate(inout logits: Vec[f32]) -> int {
+    var winner = 0
+    var peak = -math.INF32
+    for i in 0..len(logits) {
+        let x = logits[i]
+        let v = x / (f32(1) + math.exp(-x))
+        logits[i] = v
+        if v > peak { winner = i peak = v }
+    }
+    var sum = f32(0)
+    for i in 0..len(logits) {
+        let e = math.exp(logits[i] - peak)
+        logits[i] = e
+        sum += e
+    }
+    if not math.is_finite(sum) or sum <= f32(0) { fail("invalid distribution") }
+    for i in 0..len(logits) { logits[i] = logits[i] / sum }
+    if winner < 0 or winner >= len(logits) { fail("empty vocabulary") }
+    println(to_str(winner) + " " + to_str(int(math.f32_to_bits(logits[winner]))))
+    return winner
+}
+
+// Two persistent workers reuse their weights across the whole sequence.
+fn worker(data: bytes, n: int, lo: int, hi: int, tasks: sync.Channel[Vec[f32]], results: sync.Channel[Vec[f32]]) -> int {
+    let matrix = weights(data, n, lo, hi)
+    while true {
+        let next = sync.recv(tasks)
+        if is_None(next) { break }
+        let x = as_Some(move next)
+        assert(sync.send(results, project(matrix, x, 0, hi - lo)))
+    }
+    return hi - lo
+}
+fn cpu(data: bytes, n: int) {
+    let left = sync.channel[Vec[f32]](1)
+    let right = sync.channel[Vec[f32]](1)
+    let first = sync.channel[Vec[f32]](1)
+    let last = sync.channel[Vec[f32]](1)
+    let a = left
+    let b = right
+    let p = first
+    let q = last
+    let u = data
+    let v = data
+    let w = n
+    let z = n
+    let x = thread.spawn(move || -> int { return worker(u, w, 0, w / 2, a, p) })
+    let y = thread.spawn(move || -> int { return worker(v, z, z / 2, z, b, q) })
+    var token = 3
+    for step in 0..24 {
+        assert(sync.send(left, encode(token, step, n)))
+        assert(sync.send(right, encode(token, step, n)))
+        var logits = as_Some(sync.recv(first))
+        let tail = as_Some(sync.recv(last))
+        for value in tail { push(inout logits, value) }
+        token = generate(inout logits)
+    }
+    sync.close(left)
+    sync.close(right)
+    assert(thread.join(move x) + thread.join(move y) == n)
+}
+fn accelerate(data: bytes, n: int, device: str) {
+    let d = as_Ok(gpu.open(device))
+    let k = as_Ok(gpu.kernel(d, ""))
+    var a = as_Ok(gpu.alloc_f32(d, n * n))
+    var b = as_Ok(gpu.alloc_f32(d, n))
+    var c = as_Ok(gpu.alloc_f32(d, n))
+    assert(a.upload(0, weights(data, n, 0, n)))
+    var token = 3
+    for step in 0..24 {
+        assert(b.upload(0, encode(token, step, n)))
+        assert(gpu.matmul_f32(k, a, b, inout c, n, 1, n))
+        var logits = as_Ok(c.download(0, n))
+        token = generate(inout logits)
+    }
+}
+fn main() {
+    let path = if arg_count() > 0 { arg(0) } else { "weights.sdq" }
+    let data = as_Ok(fs.mmap(path))
+    if len(data) < 8 or data[0..4] != "SDQ1" { fail("invalid model header") }
+    let n = int(word(data, 4))
+    if n < 8 or n > 1024 or n % 8 != 0 or len(data) != 8 + n * (4 + n) { fail("invalid model shape") }
+    if arg_count() > 1 and arg(1) == "--gpu" {
+        let backend = if arg_count() > 2 { arg(2) } else { "auto" }
+        accelerate(data, n, backend)
+    } else { cpu(data, n) }
+}

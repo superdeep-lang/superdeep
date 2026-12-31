@@ -1,0 +1,44 @@
+import std.bytes
+import std.regex
+
+fn main() {
+    var b = bytes.new(0)
+    b.push_str("")
+    b.push_byte(0)
+    b.push_slice("abc", 1, 3)
+    let snapshot = b.as_str()
+    for i in 0..2000 { b.push_str(snapshot) }
+    b.push_slice(snapshot, 3, 3)
+    b.push_byte(255)
+    let result = b.finish()
+    assert(snapshot == "\0bc" and len(result) == 6004 and result[6003] == 255)
+    assert(result[6000..6003] == snapshot)
+    assert(load_le64("x12345678", 1) == 4050765991979987505)
+
+    // Candidate pairs on either side of every vector and scalar seam.
+    let r = as_Ok(regex.compile("(WARN|ERROR)[0-9]+"))
+    var padding = ""
+    for i in 0..98 {
+        let line = padding + "ER ERRO WARNx ERROR7"
+        assert(regex.count_lines(r, line + "\nWARN\nWARN8") == 2)
+        assert(find_pairs(padding + "WA", 0, 'E', 'R', 'W', 'A') == i)
+        padding += "x"
+    }
+    // A suffix test whose unanchored subsets encode eight recent bits.
+    // No path accepts until a '#'. Enumerate enough subsets to saturate.
+    let suffix = as_Ok(regex.compile("a[ab][ab][ab][ab][ab][ab][ab][#]"))
+    var corpus = ""
+    var expected = 0
+    for i in 0..256 {
+        var line = ""
+        for j in 0..8 { line += if ((i >> j) & 1) == 0 { "a" } else { "b" } }
+        line += "#"
+        if suffix.is_match(line) { expected += 1 }
+        corpus += line + "\n"
+    }
+    assert(expected == 128 and regex.count_lines(suffix, corpus) == expected)
+    let empty = as_Ok(regex.compile("(a?)*"))
+    assert(regex.count_lines(empty, "b\n\nxyz") == 3)
+    assert(is_Err(suffix.is_match_limited(corpus, 100)))
+    println("step21 OK")
+}

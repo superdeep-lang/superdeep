@@ -1,0 +1,6 @@
+// A library entry point for an existing caller-owned vector of doubles.
+pub fn energy(samples: [float]) -> float {
+    var result = 0.0
+    for x in samples { result += x * x }
+    return result
+}

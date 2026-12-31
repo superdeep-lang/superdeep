@@ -1,0 +1,15 @@
+import std.prop
+
+fn freight(items: int) -> int {
+    if items >= 50 { return 9 }
+    return 5
+}
+
+pub struct Cap { maximum: int }
+
+impl prop.Property[int] for Cap {
+    pub fn holds(self, items: int) -> bool { return freight(items) <= self.maximum }
+}
+
+fn test_freight_cap() { prop.check_int(Cap(5), 23, 50, 0, 99) }
+fn test_empty_basket() { assert(freight(0) == 5) }

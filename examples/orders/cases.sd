@@ -1,0 +1,17 @@
+// Consumer-owned examples. No import of provider types or SQL.
+import std.contract
+
+pub fn order(state: str, code: int) -> contract.Example {
+    let schema = "{\"type\":\"object\",\"required\":[\"id\",\"units\"],\"properties\":{\"id\":{\"type\":\"integer\",\"const\":7},\"units\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":99,\"const\":3}}}"
+    return contract.Example(state, "POST", "/orders", "{\"id\":7,\"units\":3}", code, schema)
+}
+
+pub fn conflict() -> contract.Example {
+    let schema = "{\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\",\"const\":\"conflict\"}}}"
+    return contract.Example("conflict", "POST", "/orders", "{\"id\":7,\"units\":9}", 409, schema)
+}
+
+pub fn invalid() -> contract.Example {
+    let schema = "{\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\",\"const\":\"invalid order\"}}}"
+    return contract.Example("invalid", "POST", "/orders", "{\"id\":8}", 400, schema)
+}

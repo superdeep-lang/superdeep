@@ -1,0 +1,68 @@
+@derive(Eq, Debug, Json)
+struct Point { x: int, y: int }
+
+@derive(Debug, Json, Eq)
+enum Event { Empty, Here(Point), List(Vec[str]) }
+
+@derive(Json, Eq, Debug)
+struct Row { label: str, values: Vec[int], event: Event, x: Option[Point], y: Result[int, str] }
+
+@derive(Json, Eq)
+struct Scalars { flag: bool, small: u8, signed: i32, large: u64, value: float }
+
+fn bench_point() {
+    let p = Point(1, 2)
+    assert(p == as_Ok(Point.from_json(p.to_json())))
+}
+
+fn bench_label() {
+    let n = 6
+    assert(f"label {n * 7}" == "label 42")
+}
+
+fn main() {
+    bench_point()
+    bench_label()
+    let p = Point(1, 2)
+    assert(p != Point(1, 3))
+    assert(p.debug() == "Point(x=1, y=2)")
+    assert(p.to_json() == "{\"x\":1,\"y\":2}")
+    assert(p == as_Ok(Point.from_json("{ \"y\":2, \"x\":1 }")))
+    assert(is_Err(Point.from_json("{\"y\":1}")))
+    assert(is_Err(Point.from_json("{\"x\":false,\"y\":1}")))
+    assert(is_Err(Point.from_json("{\"x\":1.5,\"y\":1}")))
+    assert(is_Err(Point.from_json("[]")))
+    assert(is_Err(Point.from_json("null")))
+    assert(is_Err(Point.from_json("{")))
+    assert(Event.Empty == as_Ok(Event.from_json("{\"Empty\":null}")))
+    assert(Event.Empty != Event.Here(p))
+    assert(Event.Here(p) == as_Ok(Event.from_json(Event.Here(p).to_json())))
+    assert(is_Err(Event.from_json("{\"Else\":null}")))
+    assert(is_Err(Event.from_json("{\"Empty\":false}")))
+    assert(is_Err(Event.from_json("{\"List\":[\"ok\",2]}")))
+    assert(is_Err(Event.from_json("{\"List\":[],\"Empty\":null}")))
+    let s = Scalars(true, u8(255), i32(-4), u64(0) - u64(1), 1.25)
+    assert(s == as_Ok(Scalars.from_json(s.to_json())))
+    assert(is_Err(Scalars.from_json("{\"flag\":true,\"small\":256,\"signed\":0,\"large\":0,\"value\":0}")))
+    let name = "a\n\"\\\0猫" + to_str(p.x)
+    assert(f"hello {name}, total={p.x + p.y}\n{{{p}}}" == "hello " + name + ", total=3\n{Point(x=1, y=2)}")
+    assert(f"{len("a}b")} {true} {{}}" == "3 true {}")
+    assert(f"" == "")
+    var v = Vec[int]()
+    push(inout v, 4)
+    var ss = Vec[str]()
+    push(inout ss, name)
+    let r = Row(name, move(v), Event.List(move(ss)), Option.Some(p), Result.Err("oops"))
+    let encoded = r.to_json()
+    assert(find_from(encoded, "\\u000a\\\"\\\\\\u0000", 0) >= 0)
+    for i in 0..20 {
+        let back = as_Ok(Row.from_json(encoded))
+        assert(r == back)
+        assert(r.debug() == back.debug())
+        assert(back.to_json() == encoded)
+    }
+    let empty = Row("", Vec[int](), Event.Empty, Option.None, Result.Ok(0))
+    assert(empty == as_Ok(Row.from_json(empty.to_json())))
+    assert(empty != r)
+    println("step22 OK")
+}

@@ -1,0 +1,52 @@
+import std.agent
+import std.json
+import std.toolkit
+import std.time
+
+pub struct Proposer { index: int }
+impl agent.Model for Proposer {
+    pub fn next(inout self, transcript: str, remaining_ms: int) -> Result[str, str] {
+        self.index += 1
+        if self.index == 3 { return Result.Ok("{\"final\":\"Done\"}") }
+        if self.index == 2 { assert(find(transcript, "try again") >= 0) }
+        return Result.Ok("{\"id\":\"" + to_str(self.index) + "\",\"tool\":\"apply\",\"arguments\":{\"n\":" + to_str(self.index) + "}}")
+    }
+}
+
+pub struct Limit { mode: int }
+impl agent.Verifier for Limit {
+    pub fn review(self, proposal: str, remaining_ms: int) -> Result[toolkit.Verdict, str] {
+        if self.mode == 1 {
+            time.sleep_ms(remaining_ms + 10)
+            return Result.Ok(toolkit.Verdict(true, "late"))
+        }
+        if self.mode == 2 { return Result.Err("review offline") }
+        let n = toolkit.get(toolkit.get(proposal, "arguments"), "n")
+        return Result.Ok(toolkit.Verdict(n == "2", if n == "2" { "accepted" } else { "try again" }))
+    }
+}
+pub struct Apply { mode: int }
+impl toolkit.Runner for Apply {
+    pub fn invoke(self, name: str, doc: json.Doc) -> Result[str, str] {
+        assert(self.mode == 0)
+        assert(toolkit.raw(doc, "n") == "2")
+        return Result.Ok("{\"value\":2}")
+    }
+}
+fn exercise(mode: int, attempts: int) -> Result[agent.Outcome, str] {
+    let schema = "{\"type\":\"object\",\"properties\":{\"n\":{\"type\":\"integer\"}},\"required\":[\"n\"],\"additionalProperties\":false}"
+    let out = "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"integer\"}},\"required\":[\"value\"],\"additionalProperties\":false}"
+    let catalog = "[{\"name\":\"apply\",\"inputSchema\":" + schema + ",\"outputSchema\":" + out + "}]"
+    let kit = toolkit.Kit(catalog, "", "", "")
+    var model = Proposer(0)
+    let deadline = if mode == 1 { 100 } else { 5000 }
+    return agent.repair(inout model, Apply(mode), kit, agent.Allow("apply"), "propose", agent.Limits(5, 65536, deadline), Limit(mode), "apply", attempts)
+}
+fn main() {
+    assert(as_Ok(exercise(0, 2)).turns == 3)
+    assert(starts_with(as_Err(exercise(0, 1)), "verification limit"))
+    assert(starts_with(as_Err(exercise(1, 2)), "deadline"))
+    assert(as_Err(exercise(2, 2)) == "review offline")
+    assert(is_Err(exercise(0, 0)))
+    println("Step 93 verifier passed")
+}

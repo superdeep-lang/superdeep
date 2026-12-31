@@ -1,0 +1,26 @@
+import "../../apps/sdeepdb/db.sd"
+
+// Fixed-width workload tapes. Keys are 8 bytes, values are 16 bytes.
+fn main() {
+    var store = db.open("wal")
+    let input = read_file("inserts")
+    for i in 0..len(input) / 24 {
+        let pos = i * 24
+        db.put(inout store, input[pos..pos + 8], input[pos + 8..pos + 24])
+    }
+    db.flush_log(inout store)
+    let keys = read_file("queries")
+    for i in 0..len(keys) / 8 {
+        let pos = i * 8
+        print(as_Some(db.get(store, keys[pos..pos + 8])))
+    }
+    let ranges = read_file("ranges")
+    for i in 0..len(ranges) / 16 {
+        let pos = i * 16
+        let rows = db.scan(store, ranges[pos..pos + 8], ranges[pos + 8..pos + 16])
+        for row in rows {
+            print(row.key)
+            print(row.value)
+        }
+    }
+}

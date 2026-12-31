@@ -1,0 +1,93 @@
+import orders
+import std.http
+import std.dbtest
+import std.net
+import std.service
+import std.tls
+
+fn secure(inout app: orders.Orders) {
+    let listener = service.loopback_tls(arg(1), arg(2))
+    for i in 0..4 {
+        let conn = as_Ok(tls.accept_tls(listener, 10000))
+        let incoming = http.read_tls(conn, 4000)
+        let req = as_Ok(move(incoming))
+        let sent = http.write_tls(conn, app.handle(req), 4000)
+        as_Ok(tls.close(conn))
+        assert(is_Ok(sent))
+    }
+    as_Ok(tls.close_listener(listener))
+}
+
+fn start(mode: str) -> orders.Orders {
+    if mode == "restart" {
+        let store = dbtest.reopen("case.wal")
+        return orders.Orders(move(store), mode)
+    }
+    return orders.create("case.wal", mode)
+}
+
+async fn main() {
+    let mode = arg(0)
+    var app = start(mode)
+    if mode == "tls" { secure(inout app) return }
+    let listener = service.loopback()
+    if mode == "crash" {
+        let incoming = await service.receive(listener, 10000)
+        let p = as_Ok(move(incoming))
+        let reply = app.handle(p.request)
+        assert(reply.status == 201)
+        println("committed before reply")
+        flush()
+        // Hold the reply while the external test terminates the process.
+        let wait = await net.async_read(p.fd, 1, 10000)
+        fail("expected process termination")
+    }
+    if mode == "overlap" or mode == "stale" {
+        // Both clients must reach the barrier before either can commit.
+        let one = await service.receive(listener, 10000)
+        let a = as_Ok(move(one))
+        let before = orders.lookup(inout app, 7)
+        let two = await service.receive(listener, 10000)
+        let b = as_Ok(move(two))
+        let other = orders.lookup(inout app, 7)
+        assert(before == "" and other == "" and a.request.body == b.request.body)
+        println("both observed empty")
+        let first = app.handle(a.request)
+        // The stale variant reserves again on the basis of the old read.
+        if mode == "stale" and other == "" { app.fault = "duplicate" }
+        let second = app.handle(b.request)
+        let sent = await service.respond(a.fd, move(first), 4000)
+        let again = await service.respond(b.fd, move(second), 4000)
+        assert(is_Ok(sent) and is_Ok(again))
+        net.close(listener)
+        return
+    }
+    if mode == "cancel" {
+        // The first request ends mid-frame. The second never completes.
+        let cancelled = await service.receive(listener, 10000)
+        assert(is_Err(cancelled))
+        println("cancelled")
+        flush()
+        let late = await service.receive(listener, 1500)
+        assert(is_Err(late))
+        println("expired")
+        flush()
+        assert(orders.lookup(inout app, 7) == "")
+    }
+    var count = if mode == "load" { 36 } else { 4 }
+    if mode == "restart" { count = 3 }
+    for i in 0..count {
+        let incoming = await service.receive(listener, 10000)
+        let p = as_Ok(move(incoming))
+        let response = app.handle(p.request)
+        if i == 0 and (mode == "lost" or mode == "duplicate") {
+            assert(response.status == 201)
+            as_Ok(net.close(p.fd))
+            println("dropped after commit")
+        } else {
+            let sent = await service.respond(p.fd, move(response), 4000)
+            assert(is_Ok(sent))
+        }
+    }
+    as_Ok(net.close(listener))
+}

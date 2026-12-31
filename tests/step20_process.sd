@@ -1,0 +1,36 @@
+import std.process
+
+fn python(source: str) -> Vec[str] {
+    var args = Vec[str]()
+    push(inout args, "-c")
+    push(inout args, source)
+    return move(args)
+}
+
+fn main() {
+    let args = python("import sys;sys.stdout.write('o'*262145);sys.stderr.write('e'*262147);sys.exit(19)")
+    let output = as_Ok(process.run("python3", args))
+    assert(output.code == 19 and not output.timed_out)
+    assert(len(output.stdout) == 262145 and output.stdout[262144] == 'o')
+    assert(len(output.stderr) == 262147 and output.stderr[262146] == 'e')
+    let empty = Vec[str]()
+    assert(is_Err(process.run("sdeep-missing-89acfe", empty)))
+    assert(is_Err(process.run("echo\0xx", empty)))
+    assert(is_Err(process.run_timeout("true", empty, 0)))
+    var literal = Vec[str]()
+    push(inout literal, "%s")
+    push(inout literal, "a b; $(echo unsound)")
+    assert(as_Ok(process.run("printf", literal)).stdout == "a b; $(echo unsound)")
+    push(inout literal, "\0")
+    assert(is_Err(process.run("printf", literal)))
+    let exit = python("import sys;sys.exit(127)")
+    assert(as_Ok(process.run("python3", exit)).code == 127)
+    let pause = python("import os,time;os.close(1);os.close(2);time.sleep(8)")
+    for i in 0..3 {
+        let timed = as_Ok(process.run_timeout("python3", pause, 60))
+        assert(timed.timed_out and timed.code == 137)
+    }
+    let spam = python("import sys;sys.stdout.buffer.write(b'x'*(16777216+1))")
+    assert(is_Err(process.run("python3", spam)))
+    println("process OK")
+}

@@ -1,0 +1,205 @@
+import "../sdeepdb/index.sd"
+import catalog
+import row
+import syntax
+
+struct Plan {
+    cols: Vec[str], aggregate: str, start: int, stop: int, order: int,
+    descending: bool, limit: int, access: str, key: str
+}
+
+fn locate(t: Vec[str], first: int, what: str) -> int {
+    for i in first..len(t) { if syntax.at(t, i) == what { return i } }
+    return len(t)
+}
+
+fn plan(t: Vec[str], schema: catalog.Table, rows: Vec[index.Row], from: int, selecting: bool) -> Result[Plan, str] {
+    var p = Plan(Vec[str](), "", 0, 0, -1, false, 9223372036854775807, "scan", catalog.prefix(schema.name))
+    if selecting {
+        let first = syntax.at(t, 1)
+        if first == "*" and from == 2 {
+            for col in schema.names { push(inout p.cols, col) }
+        } else if syntax.at(t, 2) == "(" {
+            if from != 5 or syntax.at(t, 4) != ")" { return Result.Err("expected aggregate(column)") }
+            let col = syntax.at(t, 3)
+            let i = row.position(schema.names, col)
+            if first == "count" {
+                if col != "*" { return Result.Err("expected COUNT(*)") }
+            } else {
+                if first != "sum" and first != "min" and first != "max" { return Result.Err("unknown aggregate " + first) }
+                if i < 0 { return Result.Err("unknown column " + col) }
+                let kind = row.cell(schema.kinds, i)
+                if first == "sum" and kind != "int" and kind != "float" { return Result.Err("SUM needs a numeric column") }
+            }
+            p.aggregate = first
+            push(inout p.cols, col)
+        } else {
+            var j = 1
+            while j < from {
+                let col = syntax.at(t, j)
+                if row.position(schema.names, col) < 0 { return Result.Err("unknown column " + col) }
+                push(inout p.cols, col)
+                j += 1
+                if j == from { break }
+                if syntax.at(t, j) != "," or j + 1 == from { return Result.Err("invalid projection") }
+                j += 1
+            }
+        }
+        if len(p.cols) == 0 { return Result.Err("empty projection") }
+    }
+    var pos = from + 2
+    if syntax.at(t, pos) == "where" {
+        pos += 1
+        p.start = pos
+        while pos < len(t) and syntax.at(t, pos) != "order" and syntax.at(t, pos) != "limit" { pos += 1 }
+        p.stop = pos
+        if p.start == pos { return Result.Err("empty WHERE clause") }
+        let checked = syntax.eval(t, p.start, pos, schema.names, schema.kinds, Vec[str](), 0)?
+        if checked.kind != "bool" { return Result.Err("WHERE requires a boolean expression") }
+        // Only an equality between a column and a canonical literal is
+        // eligible. The executor rechecks the predicate on every candidate.
+        if pos - p.start == 3 and syntax.at(t, p.start + 1) == "=" and not syntax.name(syntax.at(t, pos - 1)) {
+            let col = syntax.at(t, p.start)
+            let i = row.position(schema.names, col)
+            if i >= 0 {
+                let literal = syntax.literal(syntax.at(t, pos - 1))?
+                let kind = row.cell(schema.kinds, i)
+                if literal.kind == kind or (kind == "float" and literal.kind == "int") {
+                    let v = syntax.coerce(kind, literal)?
+                    if schema.primary == i {
+                        p.access = "primary"
+                        p.key = catalog.prefix(schema.name) + v
+                    } else if catalog.get(rows, "x:" + schema.name + ":" + col) != "" {
+                        p.access = "secondary"
+                        p.key = catalog.secondary(schema.name, col, v)
+                    }
+                }
+            }
+        }
+    }
+    if selecting and syntax.at(t, pos) == "order" {
+        if syntax.at(t, pos + 1) != "by" { return Result.Err("expected ORDER BY") }
+        p.order = row.position(schema.names, syntax.at(t, pos + 2))
+        if p.order < 0 { return Result.Err("unknown ORDER BY column") }
+        pos += 3
+        p.descending = syntax.at(t, pos) == "desc"
+        if p.descending or syntax.at(t, pos) == "asc" { pos += 1 }
+    }
+    if selecting and syntax.at(t, pos) == "limit" {
+        let n = syntax.at(t, pos + 1)
+        if not syntax.integer(n) { return Result.Err("invalid LIMIT") }
+        p.limit = parse_int(n)
+        pos += 2
+    }
+    if pos != len(t) { return Result.Err("unexpected token " + syntax.at(t, pos)) }
+    return Result.Ok(move(p))
+}
+
+fn candidates(rows: Vec[index.Row], p: Plan) -> Vec[index.Row] {
+    if p.access == "scan" { return index.scan(rows, p.key, Option.None) }
+    var found = Vec[index.Row]()
+    if p.access == "primary" {
+        match index.get(rows, p.key) {
+            Some(data) => { push(inout found, index.Row(p.key, data, true)) }
+            None => {}
+        }
+    } else {
+        let refs = index.scan(rows, p.key, Option.None)
+        for item in refs {
+            match index.get(rows, item.value) {
+                Some(data) => { push(inout found, index.Row(item.value, data, true)) }
+                None => { fail("dangling secondary index") }
+            }
+        }
+    }
+    return move(found)
+}
+
+fn matches(t: Vec[str], p: Plan, schema: catalog.Table, values: Vec[str]) -> Result[bool, str] {
+    if p.start == p.stop { return Result.Ok(true) }
+    let v = syntax.eval(t, p.start, p.stop, schema.names, schema.kinds, values, 0)?
+    if v.kind != "bool" { return Result.Err("WHERE requires a boolean expression") }
+    return Result.Ok(v.data == "true")
+}
+
+pub fn select_rows(rows: Vec[index.Row], t: Vec[str], inout access: str) -> Result[str, str] {
+    let from = locate(t, 1, "from")
+    if from >= len(t) { return Result.Err("expected FROM") }
+    let schema = catalog.table(rows, syntax.at(t, from + 1))?
+    let p = plan(t, schema, rows, from, true)?
+    access = p.access
+    let input = candidates(rows, p)
+    var hits = Vec[row.Hit]()
+    var count = 0
+    var total = ""
+    for item in input {
+        let values = row.decode(item.value)
+        let yes = matches(t, p, schema, values)?
+        if not yes { continue }
+        count += 1
+        if p.aggregate == "count" { continue }
+        if p.aggregate != "" {
+            let i = row.position(schema.names, row.cell(p.cols, 0))
+            let kind = row.cell(schema.kinds, i)
+            let value = row.cell(values, i)
+            if count == 1 { total = value }
+            else if p.aggregate == "sum" {
+                let sum = syntax.apply(syntax.Value(kind, total), "+", syntax.Value(kind, value))?
+                total = sum.data
+            } else {
+                let cmp = row.cmp(kind, value, total)
+                if (p.aggregate == "min" and cmp < 0) or (p.aggregate == "max" and cmp > 0) { total = value }
+            }
+            continue
+        }
+        var line = ""
+        var first = true
+        for col in p.cols {
+            if not first { line += "\t" }
+            line += row.cell(values, row.position(schema.names, col))
+            first = false
+        }
+        if p.order < 0 { push(inout hits, row.Hit("", line)) }
+        else {
+            let hit = row.Hit(row.cell(values, p.order), line)
+            row.ordered(inout hits, hit, row.cell(schema.kinds, p.order), p.descending)
+        }
+    }
+    if p.limit == 0 { return Result.Ok("") }
+    if p.aggregate == "count" { return Result.Ok(to_str(count) + "\n") }
+    if p.aggregate != "" { return Result.Ok(total + "\n") }
+    return Result.Ok(row.render(hits, p.limit))
+}
+
+pub fn modify(inout rows: Vec[index.Row], t: Vec[str]) -> Result[str, str] {
+    let updating = syntax.at(t, 0) == "update"
+    let name = syntax.at(t, if updating { 1 } else { 2 })
+    let schema = catalog.table(rows, name)?
+    var col = -1
+    var end = 3
+    if updating {
+        col = row.position(schema.names, syntax.at(t, 3))
+        if syntax.at(t, 2) != "set" or syntax.at(t, 4) != "=" or col < 0 { return Result.Err("expected SET column = expression") }
+        end = locate(t, 5, "where")
+        if end <= 5 { return Result.Err("empty assignment") }
+        let v = syntax.eval(t, 5, end, schema.names, schema.kinds, Vec[str](), 0)?
+        let target = row.cell(schema.kinds, col)
+        if v.kind != target and not (target == "float" and v.kind == "int") { return Result.Err("invalid assignment type") }
+    } else if syntax.at(t, 1) != "from" { return Result.Err("expected DELETE FROM") }
+    let p = plan(t, schema, rows, end - 2, false)?
+    let input = candidates(rows, p)
+    for item in input {
+        var values = row.decode(item.value)
+        let yes = matches(t, p, schema, values)?
+        if not yes { continue }
+        let removed = catalog.write_row(inout rows, schema, item.key, values, false)?
+        if updating {
+            let result = syntax.eval(t, 5, end, schema.names, schema.kinds, values, 0)?
+            let data = syntax.coerce(row.cell(schema.kinds, col), result)?
+            row.replace(inout values, col, data)
+            let key = if col == schema.primary { catalog.prefix(name) + data } else { item.key }
+            let saved = catalog.write_row(inout rows, schema, key, values, true)?
+        }
+    }
+    return Result.Ok("")
+}

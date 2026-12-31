@@ -1,0 +1,208 @@
+import "../examples/orders/orders.sd"
+import "../examples/orders/cases.sd"
+import std.service
+import std.contract
+import std.http
+import std.net
+import std.dbtest
+import std.sql
+import std.qa
+import std.load
+
+// qa: A consumer can retry and reject conflicting orders
+fn test_handler() {
+    var app = orders.create(":memory:", qa.provider())
+    let examples = [cases.order("empty", 201), cases.order("existing", 200), cases.conflict(), cases.invalid()]
+    for c in examples {
+        qa.example(c.state)
+        service.exercise(inout app, c)
+    }
+    qa.text("original order", orders.lookup(inout app, 7), "3\n")
+    qa.text("reservations", dbtest.run(inout app.store, "SELECT COUNT(*) FROM reservations"), "1\n")
+}
+
+fn test_schema() {
+    let s = "{\"type\":\"object\",\"properties\":{\"units\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":99}},\"required\":[\"units\"]}"
+    let valid = [1, 42, 99]
+    for n in valid { qa.text("compatible", contract.problem(s, "{\"units\":" + to_str(n) + ",\"other\":1}"), "") }
+    qa.text("null", contract.problem(s, "{\"units\":null}"), "$.units expected integer, got null")
+    qa.text("renamed", contract.problem(s, "{\"qty\":3}"), "missing required $.units")
+    qa.text("minimum", contract.problem(s, "{\"units\":0}"), "$.units below minimum")
+    qa.text("maximum", contract.problem(s, "{\"units\":100}"), "$.units above maximum")
+    let bad = ["{\"units\":1.0}", "{\"units\":true}", "{\"units\":\"1\"}", "{\"units\":9223372036854775808}", "{\"units\":3,\"\\u0075nits\":4}", "[]", "{"]
+    for text in bad { assert(contract.problem(s, text) != "") }
+    let unsupported = ["{\"type\":\"object\",\"properties\":{\"missing\":{\"type\":\"string\",\"pattern\":\"x\"}}}", "{\"type\":\"object\",\"oneOf\":[]}", "{\"type\":\"object\",\"$ref\":\"other\"}", "{\"type\":\"object\",\"required\":[\"x\"]}", "{\"type\":\"object\",\"type\":\"object\"}", "{\"type\":\"object\",\"properties\":[]}", "{\"type\":\"object\",\"additionalProperties\":{}}"]
+    for schema in unsupported { assert(contract.problem(schema, "{}") != "") }
+    let nested = "{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"object\",\"additionalProperties\":false}}}"
+    qa.text("nested", contract.problem(nested, "{\"data\":{\"x\":3}}"), "unexpected $.data.x")
+    let err = cases.conflict()
+    assert(contract.problem(err.schema, "{\"error\":\"unrelated\"}") != "")
+    var headers = Vec[http.Header]()
+    push(inout headers, http.Header("Content-Type", "application/json"))
+    assert(http.unique_header(headers, "CONTENT-TYPE", "application/json"))
+    push(inout headers, http.Header("content-type", "application/json"))
+    assert(not http.unique_header(headers, "Content-Type", "application/json"))
+}
+
+fn outbound(path: str, key: str, body: str) -> http.Request {
+    var headers = Vec[http.Header]()
+    push(inout headers, http.Header("Idempotency-Key", key))
+    return http.Request("POST", path, move(headers), body)
+}
+
+pub struct Checkout { client: service.Stub, mode: str }
+impl service.Handler for Checkout {
+    pub fn handle(inout self, req: http.Request) -> http.Response {
+        let path = if self.mode == "extra" { "/charge" } else { "/reserve" }
+        let key = if self.mode == "header" { "8" } else { "7" }
+        let data = if self.mode == "body" { "{}" } else { req.body }
+        let sent = outbound(path, key, data)
+        return self.client.handle(sent)
+    }
+}
+
+// qa: Checkout can call only the expected inventory operation
+fn test_outbound() {
+    let c = cases.order("checkout", 201)
+    var stub = service.stub()
+    let expected = outbound("/reserve", "7", c.body)
+    stub.expect(move(expected), 201, c.body)
+    var checkout = Checkout(move(stub), qa.provider())
+    if checkout.mode != "missing" { service.exercise(inout checkout, c) }
+    if checkout.mode == "again" { service.exercise(inout checkout, c) }
+    checkout.client.finish()
+}
+
+fn test_recovery() {
+    let file = "recovery.wal"
+    let query = "SELECT id, qty FROM stock ORDER BY id"
+    var e = dbtest.fresh(file, "CREATE TABLE stock(id INT PRIMARY KEY, qty INT); INSERT INTO stock VALUES(7,4)")
+    dbtest.run(inout e, "BEGIN; UPDATE stock SET qty=0; ROLLBACK")
+    qa.text("rollback", dbtest.run(inout e, query), "7\t4\n")
+    let before = read_file(file)
+    let split = if qa.provider() == "torn" { "COMMIT; BEGIN;" } else { "" }
+    dbtest.run(inout e, "BEGIN; UPDATE stock SET qty=1;" + split + "INSERT INTO stock VALUES(8,3); COMMIT")
+    dbtest.interrupted(file, before, "cut.wal", query, "7\t4\n")
+    qa.event("torn-recovery")
+    var reader = dbtest.reopen(file)
+    qa.text("complete", dbtest.run(inout reader, query), "7\t1\n8\t3\n")
+    assert(as_Ok(sql.compact(inout reader)))
+    var small = dbtest.reopen(file)
+    qa.text("compact", dbtest.run(inout small, query), "7\t1\n8\t3\n")
+}
+
+fn test_migration() {
+    let files = [":memory:", "migration.wal"]
+    for file in files {
+        var db = dbtest.fresh(file, "CREATE TABLE items(id INT PRIMARY KEY, qty INT); INSERT INTO items VALUES(7,3)")
+        dbtest.run(inout db, "BEGIN; CREATE TABLE versions(v INT); INSERT INTO versions VALUES(2); CREATE INDEX by_qty ON items(qty); COMMIT")
+        let query = "SELECT v FROM versions; SELECT id FROM items WHERE qty=3"
+        qa.text("migrated", dbtest.run(inout db, query), "2\n7\n")
+        if file != ":memory:" {
+            var reader = dbtest.reopen(file)
+            qa.text("migration survived restart", dbtest.run(inout reader, query), "2\n7\n")
+            qa.event("migration-reopened")
+        } else if qa.provider() == "fake-restart" {
+            let invalid = dbtest.reopen(file)
+            fail("unexpected memory restart")
+        }
+    }
+}
+
+fn test_workload_math() {
+    var ns = Vec[int]()
+    for i in 0..100 { push(inout ns, 100 - i) }
+    let n = if qa.provider() == "short" { 101 } else { 100 }
+    let r = load.summarize("known", 2, 5, n, 3000, 1, move(ns))
+    assert(r.p50_ns == 50 and r.p95_ns == 95 and r.p99_ns == 99 and r.max_ns == 100)
+    assert(r.error_ppm == 10000 and r.errors == 1)
+    let ppm = if qa.provider() == "errors" { 9999 } else { 10000 }
+    let limit = if qa.provider() == "latency" { 94 } else { 95 }
+    load.require(r, ppm, limit)
+}
+
+fn test_openapi() {
+    let c = cases.order("empty", 201)
+    let media = "\"content\":{\"application/json\":{\"schema\":" + c.schema + "}}"
+    let response = "{\"description\":\"created\"," + media + "}"
+    let prefix = "{\"operationId\":\"submitOrder\",\"requestBody\":{\"required\":true," + media + "},\"responses\":{\"201\":" + response
+    let text = prefix + "}}"
+    let fixture = as_Ok(contract.operation(text, "empty", "POST", "/orders", c.body, 201))
+    var app = orders.create(":memory:", "clean")
+    service.exercise(inout app, fixture)
+    let missing = contract.operation(text, "different", "POST", "/orders", c.body, 409)
+    qa.text("undocumented response", as_Err(missing), "submitOrder missing response status 409")
+    let invalid = contract.operation(text, "invalid", "POST", "/orders", "{\"id\":7}", 201)
+    qa.text("invalid request", as_Err(invalid), "submitOrder request missing required $.units")
+    let extra = prefix + ",\"409\":{\"description\":\"error\",\"content\":{\"application/json\":{\"schema\":{\"type\":\"object\",\"oneOf\":[]}}}}}}"
+    let other = contract.operation(extra, "empty", "POST", "/orders", c.body, 201)
+    qa.text("unselected schema", as_Err(other), "submitOrder response 409 $ unsupported or invalid schema keyword oneOf")
+    assert(is_Err(contract.operation(prefix + "},\"security\":[]}", "empty", "POST", "/orders", c.body, 201)))
+}
+
+// Exercise a real connection from the same test executable. The full
+// four-exchange client and an independent reader also run out of process.
+async fn retry_client(port: int) {
+    let c = cases.order("retry", 200)
+    let wire = "POST /orders HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: " + to_str(len(c.body)) + "\r\n\r\n" + c.body
+    for i in 0..2 {
+        let fd = as_Ok(await net.async_connect("127.0.0.1", port, 4000))
+        assert(as_Ok(await net.async_write(fd, wire, 4000)) == len(wire))
+        var bytes = ""
+        while true {
+            let part = as_Ok(await net.async_read(fd, 4096, 4000))
+            if len(part) == 0 { break }
+            bytes += part
+            assert(len(bytes) <= 16384)
+        }
+        as_Ok(net.close(fd))
+        if i == 0 {
+            qa.equal("lost reply bytes", len(bytes), 0)
+            qa.event("lost-reply")
+        } else {
+            let parsed = http.parse_response(bytes)
+            let reply = as_Ok(move(parsed))
+            contract.expect(c, reply)
+            qa.event("retry-accepted")
+        }
+    }
+}
+
+// qa: A committed order survives a lost reply and an HTTP retry
+async fn test_reply_loss() {
+    var app = orders.create("retry.wal", qa.provider())
+    let listener = as_Ok(net.listen("127.0.0.1", 0))
+    spawn retry_client(as_Ok(net.port(listener)))
+    for i in 0..2 {
+        let incoming = await service.receive(listener, 4000)
+        let peer = as_Ok(move(incoming))
+        let reply = app.handle(peer.request)
+        if i == 0 {
+            qa.equal("committed", reply.status, 201)
+            as_Ok(net.close(peer.fd))
+        } else {
+            let sent = await service.respond(peer.fd, move(reply), 4000)
+            assert(is_Ok(sent))
+        }
+    }
+    as_Ok(net.close(listener))
+    async_join()
+    var db = dbtest.reopen("retry.wal")
+    let rows = dbtest.run(inout db, "SELECT COUNT(*) FROM reservations WHERE id=7")
+    assert(len(rows) > 0)
+    qa.equal("durable reservations", parse_int(rows[0..len(rows) - 1]), 1)
+    qa.event("reservation-reopened")
+}
+
+// Also run the fixtures in a standalone, sanitizer-instrumented process.
+async fn main() {
+    test_handler()
+    test_schema()
+    test_outbound()
+    test_recovery()
+    test_migration()
+    test_workload_math()
+    test_openapi()
+    await test_reply_loss()
+    println("step26 fixtures OK")
+}

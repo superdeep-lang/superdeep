@@ -1,0 +1,14 @@
+import sql
+
+fn main() -> int {
+    if arg_count() < 1 or arg_count() > 2 {
+        write(2, "usage: ssqlite FILE|:memory: [SQL]\n")
+        return 2
+    }
+    var engine = sql.open(arg(0))
+    let script = if arg_count() == 2 { arg(1) } else { stdin() }
+    let result = sql.execute(inout engine, script)
+    if is_Err(result) { write(2, "SQL error: " + as_Err(result) + "\n") return 1 }
+    print(as_Ok(result))
+    return 0
+}

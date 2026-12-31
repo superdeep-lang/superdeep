@@ -1,0 +1,309 @@
+import std.thread
+import std.sync
+import std.net
+import std.tls
+import std.http
+import std.ws
+import std.tty
+import std.fs
+import std.io
+import std.flate
+
+fn produce(q: sync.Channel[int], m: sync.Mutex[int], a: sync.AtomicInt) -> int {
+    for i in 0..2000 {
+        assert(sync.send(q, i))
+        var g = sync.lock(m)
+        g.value += 1
+        sync.fetch_add(a, 1)
+    }
+    return 2000
+}
+
+fn consume(q: sync.Channel[int]) -> int {
+    var total = 0
+    while true {
+        let item = sync.recv(q)
+        if is_None(item) { break }
+        total += as_Some(item)
+    }
+    return total
+}
+
+fn stress(capacity: int) {
+    let q = sync.channel[int](capacity)
+    let m = sync.mutex(0)
+    let a = sync.atomic(0)
+    assert(is_None(sync.try_recv(q)))
+    let q1 = q
+    let q2 = q
+    let q3 = q
+    let q4 = q
+    let a1 = a
+    let a2 = a
+    let m1 = m
+    let m2 = m
+    let c = thread.spawn(move || -> int { return consume(q1) })
+    let d = thread.spawn(move || -> int { return consume(q2) })
+    let x = thread.spawn(move || -> int { return produce(q3, m1, a1) })
+    let y = thread.spawn(move || -> int { return produce(q4, m2, a2) })
+    assert(join(move x) + thread.join(move y) == 4000)
+    sync.close(q)
+    assert(not sync.send(q, 1))
+    assert(join(move c) + join(move d) == 3998000)
+    assert(sync.load(a) == 4000 and sync.compare_exchange(a, 4000, 1))
+    assert(not sync.compare_exchange(a, 2, 3))
+    sync.store(a, 5)
+    assert(sync.load(a) == 5)
+    let g = sync.lock(m)
+    assert(g.value == 4000)
+}
+
+fn owners() {
+    let q = sync.channel[str](1)
+    let dest = q
+    let label = "task-" + to_str(31)
+    let worker = thread.spawn(move || -> str {
+        assert(sync.send(dest, label))
+        return label + "!"
+    })
+    assert(as_Some(sync.recv(q)) == "task-31" and join(move worker) == "task-31!")
+    assert(sync.send(q, "pending-" + to_str(31)))
+    let sender = q
+    let blocked = thread.spawn(move || -> bool { return sync.send(sender, "late-" + to_str(31)) })
+    sync.close(q)
+    assert(not join(move blocked))
+    let vq = sync.channel[Vec[str]](0)
+    var v = Vec[str]()
+    push(inout v, "payload" + to_str(1))
+    assert(sync.send(vq, move v))
+    let received = as_Some(sync.recv(vq))
+    assert(len(received) == 1 and received[0] == "payload1")
+    let m = sync.mutex(move received)
+    let g = sync.lock(m)
+    assert(len(g.value) == 1)
+    let unused = thread.spawn(move || -> str { return "dropped" + to_str(31) })
+}
+
+fn udp(ip: str) {
+    let a = as_Ok(net.udp_bind(ip, 0))
+    let b = as_Ok(net.udp_bind(ip, 0))
+    assert(as_Ok(net.udp_send_to(a, ip, as_Ok(net.port(b)), "a\x00b")) == 3)
+    let d = as_Ok(net.udp_recv_from(b, 3))
+    assert(d.port == as_Ok(net.port(a)) and d.host == ip and d.data == "a\x00b")
+    as_Ok(net.close(a))
+    as_Ok(net.close(b))
+}
+
+fn frames(inout a: ws.Stream, inout b: ws.Stream) {
+    for i in 0..5 {
+        let op = if i == 0 { 1 } else { if i == 1 { 2 } else { if i == 2 { 9 } else { if i == 3 { 10 } else { 8 } } } }
+        let data = if i == 4 { "\x03\xe8bye" } else { if i == 1 { "\x00\xff" } else { "hello" } }
+        as_Ok(ws.send(inout a, op, data))
+        let frame = as_Ok(ws.recv(inout b))
+        assert(frame.opcode == op and frame.data == data)
+        as_Ok(ws.send(inout b, op, data))
+        let echo = as_Ok(ws.recv(inout a))
+        assert(echo.opcode == op and echo.data == data)
+    }
+}
+
+fn sockets() {
+    udp("127.0.0.1")
+    udp("::1")
+    let listener = as_Ok(net.listen("127.0.0.1", 0))
+    let c = as_Ok(net.connect("127.0.0.1", as_Ok(net.port(listener))))
+    let d = as_Ok(net.accept(listener))
+    var a = ws.tcp(c, true, 100000)
+    var b = ws.tcp(d, false, 100000)
+    assert(is_Err(ws.encode(1, "\xff", false)))
+    assert(is_Err(ws.encode(8, "\x00", true)))
+    as_Ok(net.write(d, "\x01\x02he\x89\x01!\x80\x03llo"))
+    assert(as_Ok(ws.recv(inout a)).opcode == 9)
+    assert(as_Ok(ws.recv(inout a)).data == "hello")
+    frames(inout a, inout b)
+    net.close(c)
+    net.close(d)
+    net.close(listener)
+}
+
+fn files(root: str) {
+    let dir = root + "/tree"
+    let file = dir + "/a/b/data"
+    as_Ok(fs.mkdir_all(dir + "/a/b"))
+    as_Ok(fs.mkdir_all(dir + "/a/b"))
+    as_Ok(fs.write_file(file, "a\x00b\nend"))
+    as_Ok(fs.chmod(file, 384))
+    as_Ok(fs.symlink("../..", dir + "/a/b/cycle"))
+    assert(as_Ok(fs.lstat(dir + "/a/b/cycle")).is_symlink)
+    assert(as_Ok(fs.stat(dir + "/a/b/cycle")).is_dir)
+    assert(as_Ok(fs.read_link(dir + "/a/b/cycle")) == "../..")
+    let meta = as_Ok(fs.stat(file))
+    assert(meta.is_file and meta.size == 7 and meta.mtime_ns > 0 and (meta.mode & 511) == 384)
+    let entries = as_Ok(fs.walk(dir))
+    assert(len(entries) == 4 and is_Err(fs.walk(dir + "/a/b/cycle")))
+    let view = as_Ok(fs.mmap(file))
+    assert(view == "a\x00b\nend" and is_Err(fs.mmap(dir)))
+    let f = as_Ok(io.open(file))
+    var r = io.buffered(f, 40)
+    assert(as_Ok(io.read_line(inout r)) == "a\x00b\n")
+    assert(as_Ok(io.read_line(inout r)) == "end")
+    io.finish(f)
+    let path = root + "/sock"
+    let server = as_Ok(net.unix_listen(path))
+    let client = as_Ok(net.unix_connect(path))
+    let peer = as_Ok(net.unix_accept(server))
+    as_Ok(net.write(client, "one\ntwo\n"))
+    var reader = io.buffered(peer, 8)
+    assert(as_Ok(io.read_line(inout reader)) == "one\n")
+    assert(as_Ok(io.read_line(inout reader)) == "two\n")
+    net.close(client)
+    net.close(peer)
+    net.close(server)
+    fs.remove(path)
+}
+
+fn stream() {
+    let l = as_Ok(net.listen("127.0.0.1", 0))
+    let a = as_Ok(net.connect("127.0.0.1", as_Ok(net.port(l))))
+    let b = as_Ok(net.accept(l))
+    var w = http.stream_tcp(a)
+    var r = http.stream_tcp(b)
+    as_Ok(http.write_head(inout w, "POST /upload HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n\r\n", false, false))
+    let h = as_Ok(http.read_head(inout r, false, false))
+    assert(h.method == "POST" and h.chunked)
+    for i in 0..40 {
+        as_Ok(http.write_body(inout w, "abcd"))
+        assert(as_Ok(http.read_body(inout r, 2)) == "ab")
+        assert(as_Ok(http.read_body(inout r, 100)) == "cd")
+    }
+    as_Ok(http.finish_body(inout w))
+    assert(as_Ok(http.read_body(inout r, 1)) == "")
+    var reply = http.stream_tcp(b)
+    var response = http.stream_tcp(a)
+    as_Ok(http.write_head(inout reply, "HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\n", true, false))
+    assert(is_Err(http.finish_body(inout reply)))
+    as_Ok(http.write_body(inout reply, "test"))
+    as_Ok(http.finish_body(inout reply))
+    let head = as_Ok(http.read_head(inout response, true, false))
+    assert(head.length == 4 and head.status == 200)
+    assert(as_Ok(http.read_body(inout response, 8)) == "test")
+    assert(as_Ok(http.read_body(inout response, 8)) == "")
+    net.close(a)
+    net.close(b)
+    net.close(l)
+}
+
+fn codec(data: bytes, wrapped: bool) -> bytes {
+    let encoded = if wrapped { flate.gzip(data) } else { flate.deflate(data) }
+    let v = as_Ok(move encoded)
+    let compressed = byte_string(v)
+    let decoded = if wrapped { flate.gunzip(compressed) } else { flate.inflate(compressed) }
+    let raw = as_Ok(move decoded)
+    assert(byte_string(raw) == data)
+    return compressed
+}
+
+fn terminal() {
+    assert(tty.isatty(0))
+    let guard = as_Ok(tty.raw_mode())
+    assert(is_Err(tty.raw_mode()))
+    assert(as_Ok(tty.read_timeout(5, 8)) == "")
+    print("ready")
+    flush()
+    var input = ""
+    for i in 0..10 {
+        input = as_Ok(tty.read_timeout(500, 10))
+        if len(input) > 0 { break }
+    }
+    assert(input == "x")
+    let size = as_Ok(tty.size())
+    assert(size.rows == 31 and size.cols == 103 and tty.resized() and tty.interrupted())
+}
+
+async fn client(ip: str, port: int) {
+    let c = as_Ok(await tls.async_connect(ip, port, "localhost", arg(2), 5000))
+    assert(as_Ok(tls.version(c)) == "TLSv1.3")
+    assert(as_Ok(await tls.async_write(c, "ping", 3000)) == 4)
+    assert(as_Ok(await tls.async_read(c, 4, 3000)) == "pong")
+    as_Ok(tls.close(c))
+}
+
+async fn serve(c: tls.Conn) {
+    assert(as_Ok(await tls.async_read(c, 4, 3000)) == "ping")
+    assert(as_Ok(await tls.async_write(c, "pong", 3000)) == 4)
+    as_Ok(tls.close(c))
+}
+
+fn secure_frames(ip: str) {
+    let listener = as_Ok(tls.listen_tls(ip, 0, arg(3), arg(4)))
+    let port = as_Ok(tls.port(listener))
+    let host = ip
+    let ca = arg(2)
+    let task = thread.spawn(move || -> int {
+        let conn = as_Ok(tls.connect(host, port, "localhost", ca, 5000))
+        var client = ws.secure(conn, true, 100000, 4000)
+        for i in 0..5 {
+            let op = if i == 0 { 1 } else { if i == 1 { 2 } else { if i == 2 { 9 } else { if i == 3 { 10 } else { 8 } } } }
+            let data = if i == 4 { "" } else { "echo" }
+            as_Ok(ws.send(inout client, op, data))
+            let reply = as_Ok(ws.recv(inout client))
+            assert(reply.opcode == op and reply.data == data)
+        }
+        as_Ok(tls.close(conn))
+        return 5
+    })
+    let c = as_Ok(tls.accept_tls(listener, 5000))
+    var server = ws.secure(c, false, 100000, 4000)
+    for i in 0..5 {
+        let f = as_Ok(ws.recv(inout server))
+        as_Ok(ws.send(inout server, f.opcode, f.data))
+    }
+    assert(join(move task) == 5)
+    as_Ok(tls.close(c))
+    as_Ok(tls.close_listener(listener))
+}
+
+async fn secure(ip: str) {
+    let s = as_Ok(tls.listen_tls(ip, 0, arg(3), arg(4)))
+    let port = as_Ok(tls.port(s))
+    for i in 0..8 { spawn client(ip, port) }
+    for i in 0..8 {
+        let c = as_Ok(await tls.async_accept(s, 5000))
+        spawn serve(c)
+    }
+    async_join()
+    as_Ok(tls.close_listener(s))
+}
+
+async fn main() {
+    if arg_count() > 0 {
+        if arg(0) == "files" { files(arg(1)) }
+        if arg(0) == "tls" { await secure(arg(1)) secure_frames(arg(1)) }
+        if arg(0) == "reject" {
+            assert(is_Err(await tls.async_connect("127.0.0.1", parse_int(arg(1)), arg(2), arg(3), 500)))
+        }
+        if arg(0) == "tty" { terminal() }
+        if arg(0) == "pipe" {
+            var reader = io.buffered(0, 1048576)
+            while true {
+                let line = as_Ok(io.read_line(inout reader))
+                if len(line) == 0 { break }
+                print(line)
+                flush()
+            }
+            return
+        }
+        if arg(0) == "codec" {
+            print(codec(read_file(arg(1)), arg(2) == "gzip"))
+            return
+        }
+    } else {
+        stress(1)
+        stress(0)
+        owners()
+        sockets()
+        stream()
+        assert(len(codec("hello hello hello", true)) > 0)
+    }
+    println("step31 OK")
+}

@@ -1,0 +1,2226 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "versions": {
+    "sdeep": "sdeep 0.4.0",
+    "rustc": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "cargo": "cargo 1.89.0 (c24e10642 2025-06-23)",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "python3": "Python 3.12.14",
+    "node": "v22.24.0",
+    "nm": "GNU nm (GNU Binutils for Debian) 2.44"
+  },
+  "rounds": 31,
+  "seed": 129442,
+  "bootstrap": 4000,
+  "baseline": "f395f9a14106d4720e1df092f6791e72ac4cb252",
+  "baseline_float_sha256": "dfe5da8159affa7fb1cd22ca55c418a1b4b69c1a631cc878a9f4ab75651f5b4d",
+  "compiler_sha256": "c9f5e7149c02f87f8a6622a42e9e6bc90066f0dba3b120222b232182615fecb8",
+  "flags": {
+    "cc": [
+      "clang",
+      "-std=c99",
+      "-O3",
+      "-march=native",
+      "-ffp-contract=off",
+      "-pthread"
+    ],
+    "rust": [
+      "rustc",
+      "--edition=2021",
+      "-O",
+      "-Ctarget-cpu=native"
+    ],
+    "sdeep": [
+      "--release",
+      "--no-cache",
+      "--workers",
+      "10"
+    ]
+  },
+  "json_simd": [
+    "std.json:196:14  SIMD 4x64 byte lanes, 4 reductions (shared nibble LUT, shared nibble LUT, shared nibble LUT, shared nibble LUT), widen after <=255 steps, Avx512Bw"
+  ],
+  "pshufb_instructions": 8,
+  "asm_sha256": "7404520a7c2c859506712f101f0b63ffc526c1b197e66c28642b9b30d19f4bb8",
+  "sources_sha256": {
+    "src/abi/node.rs": "7137273fdcd017e0df2bbc37bf40177b7b7994500b78c5d5d459a26ea068956f",
+    "src/abi.rs": "a475adb2bf316a32c02fddebfada4a062d7fcecc77add86e06fee3986f522395",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds.rs": "3fa849e21cc645842af030b58d5a71145c35a79e4242aaf724ee08c344aba37c",
+    "src/bun.ts.in": "38e530814eb80401ff21bfb6931973cce0b92b97f79ae5d0ff892ebb3d863908",
+    "src/cache.rs": "d029e23397ff28f4ca30e838147578e128b040e1f351025f86d59688c36d93e2",
+    "src/check.rs": "8c4a3432c4bf62f6a8c3984dcfc0be1341780c6364027674f482ec39be2f5af1",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "72a5b11f9749628f1ba97914b3325b9af246274c897594dd358eee1aa7a7e199",
+    "src/codegen/target.rs": "dcf8ecdcdd82a9f482f0095c01fea7fa301ca9f3034331c357a70357c6a67b4b",
+    "src/codegen/values.rs": "205457cef3c4afe0e2cefe4a97683ada39f521b1d4142798cdd8e14704ac513c",
+    "src/codegen/vector.rs": "7b866883062a218e5aa6b720afb782b462856967d344f8573b7574b4415ee800",
+    "src/codegen.rs": "1b421c8c235c12841d0c7689ca0c9fe141dbbdda7b3befa4d74b6d9dd4b0f379",
+    "src/ctypes.py.in": "ba8572e040bee7c66d94a3caeb8c37d8be564cc0565280215386e346c1616638",
+    "src/lib.rs": "50069dd8202a75d88c36669e6546b61188c0ce89e6e2b4f4703cab0565889f59",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules/infer.rs": "8ab5e93fcd282b7ce612c1f2395e14eb3d8cf6651ff950ace0503e6409b7ac67",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules.rs": "e125a31070eccafb401843dd9e634fa454bf175fe551ed73c7c01a237037c9f7",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/pipeline.rs": "c61916087070c6112c77e665aa9a4178f940dae64fcaa031534be811b93b706f",
+    "src/report.rs": "e141974c9ecdb82b3dbeeadf07afc122a51625934ac545c50a7157b3bb487010",
+    "src/runtime.ll": "8389284402997a7c7833bff77fcb6a610a743476c278e592b01bdb77d2e46af7",
+    "src/sdir/template.rs": "8b868c28e06f978103fe11437bfcbab95ce0e244192097ee3b2873f060d1f2e8",
+    "src/sdir.rs": "64fef70b71abfb30d8cb03ead17e204cf945e159f99b95a2ad4e23692f04a860",
+    "src/ssa.rs": "ba016989b9ce0c3b198eec1f5095e2fbbf4e7ca885f712f4dd8beb2c50bdd167",
+    "src/syntax.rs": "153be51b40bcd129e4e0cb990346ad83764782bef0172892dbd303ab42af23e1",
+    "std/core.sd": "de41dfd14fecf7ea15ce07970734949c7f378ff97bebf7f07d4b0bf1100385b7",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "438e6ca37ee1406dac2da8cac2b2ed4a737fec0c4fd329e473f398a24cae9a11",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "apps/onebrc.sd": "9ab1dded5c26fbd1e85467fa9a75de904769b17d52741d40e2df3db0f738eece",
+    "apps/sgrep.sd": "0e8fb2c10bdecc9349a0d0b834800013276de2b1654c22a251e1c19b32fe8a14",
+    "apps/stream.sd": "bb743bc93bc728aef15027155dd590c7c7693fbcd639bf5596663b8b0a81704f",
+    "Cargo.lock": "1d90206c80c9f07c1b9606b97d821ed73abf95e3c3f967e3efe7cac6c2c211c8",
+    "Cargo.toml": "ea09e841f90d6e4193fececce3452650515b82bd81b6946b5febf7731f5be83c",
+    "build.rs": "dfb8a4dc7bdbc3e67af0b1b20fded7a88495ab8428e5f2bb5b5d6cc43a5feda7",
+    "bench/step6.py": "fbaa4e6943297048432a4c5d527dde58cc69b1745e01dac2c24699bbcfa1604b",
+    "bench/step5.py": "c958d46256dd1d082e5ff4b4d316bf9d514e9f4a5c179a53efe6b4ad9f51409c",
+    "bench/step4.py": "6972a13aea3b9e964550d0fb96c5ae6b15ca74d474a2394548b39609af17a582",
+    "bench/apps.py": "f8b4f929f5e734db1f46df7f33551a6c516d856a856f843844c338f0bf8c36da",
+    "bench/corpus.py": "aace256b8a9b839d0668b836a2fa299625a3aab5ac4879935c7addafff54d0f7",
+    "bench/float_control.py": "cf6fa01e6fecf6cfcf832a4c0d01e062920072863ed14aba92a8cdacc31dc733",
+    "bench/floats.sd": "e125b0640fe6e4587ec0f15233f2bb5309f5c44e8867e282a81fc79ae287b819",
+    "bench/energy.sd": "1c909925004b70e360c6d1e6fdeda26dc1f5436bc05002b47674b95e29c16189",
+    "bench/energy.cjs": "5ad796807bc2fece3a5d3dcbb5bc80584ea70b545860620483363180f929a1ac",
+    "bench/particles.sd": "82a2bbe9e57ec53c8d6e156d21f176363e9f930a53b84713589354171b64dcae",
+    "bench/particles.c": "8ebb1179a201c9867c8d107d4554571455dc0323f1e7920332a363dc29e83f58",
+    "bench/particles.rs": "ded3ae757f23e618308e01920f809f8226f3d0cee308682cbfd6e5b14d5e8961",
+    "bench/onebrc.rs": "9c1aaca9e778f6e8b2de54d28a0a08393eb4ef43718a8eaf6694e6ecf3c5c966",
+    "bench/onebrc_parallel.rs": "bf8f55c52cd71bf2676796f1a1a4483fe33be6c5789dce2c89bb144a2ebb5767",
+    "bench/transactions.sd": "cc3df16818877ce96c2666d78c3269cf6313619166d337308975fa4d5891c467",
+    "bench/transactions_control.py": "e9f758fccdacfda5827f1c1ec0893f7675f8aacc35ddc06a2d8d6f60307994a8"
+  },
+  "artifacts_sha256": {
+    "floats": "ec945c269e0139740e720ada787f7065358f6fc8d63d2bbbde3a35263d009c17",
+    "libfloats.so": "58d1dde1ff6ac4ef7bbbb4ff0fea57b6ed3e21918773a5223d0b6928b264c7bf",
+    "floats.py": "a151c378b0188a7f8d26b11c1ea3e1c6ace4aff2af7a2e01aa0e3d3437b500f3",
+    "floats.ll": "44a1ab4a2397dc3ec0f710c56a62b99b856e5e2acd099eb0011c1f8e7152cca0",
+    "old-float.ll": "f97205d0de017c80de619e8fc63e0693900f74af507def9796ff5b4e832974c0",
+    "old-float": "5e88f858e32e0aa6d32e57bab1d6c54cad25c7e48daee6418e2b38f69f6d45b7",
+    "transactions": "f6a3735460a3623ef6ead86d3021fba8b55bfc9dba46906aec09e51891911258",
+    "serial": "bd722c49421a1c5feec0dd7098809f77c7a6362770e25ba225f224c7b2614634",
+    "energy.node.c": "d71bff63deff113fcd781bae6153a1f2fd0d0a1871756e74369aac93a24b1eec",
+    "energy.node.d.ts": "80ee27b47524138a75a27b1c255d86f6cd5931525bf819bf0d2793e4b1f2722c",
+    "energy.node": "bd9730d6472f3a629ae2242c5b9de5d44f6d4b61dd76df3fe81c45876efca41e",
+    "libenergy.so": "43c5eb8c41976a7c4fbf2ddfd2ceca6986103972113af14ab3cb2fcfe71fcf4b",
+    "particles": "7d144616f96bcbaede10c9aa603e6c44755171fba63f84b499e60f460256fcf2",
+    "particles-c": "873850db0e15b9eaeaef0c1b64957f5d54a7bfa5aaa5d85f6d0ec3e4f570b2a0",
+    "particles-rs": "180b774991d39be7490886a444ea95829771e650c035428c7af849d020339725",
+    "onebrc": "8474e13fe0cf0ad5564719f84f3e03e0d8b40b8e898d764da722408d330b5b09",
+    "onebrc-rs": "1685591ff8e951ab420b84a0d294e74c51cb094aa58cf61c94b4c2650392deb4"
+  },
+  "cpu.max": "400000 100000",
+  "memory.max": "34359738368",
+  "compact": {
+    "rows": 100000,
+    "input_bytes": 985944,
+    "input_sha256": "b0f9a6856ec8782355025d3a90c7a087a279b8ce32cb616bbfe2ef69dc921e98",
+    "checksum": 195201726,
+    "samples_ns": {
+      "native": [
+        25235451,
+        17998991,
+        16532913,
+        16770471,
+        25326387,
+        20089007,
+        18932805,
+        18828511,
+        27148641,
+        18055716,
+        17438360,
+        17671132,
+        18660453,
+        18124575,
+        20197404,
+        21266226,
+        21347877,
+        18614275,
+        19941078,
+        16591562,
+        15599134,
+        17355652,
+        22081570,
+        16124993,
+        17621125,
+        17091849,
+        18333340,
+        19941133,
+        17334857,
+        20074808,
+        17376876
+      ],
+      "old float": [
+        18769045,
+        19129611,
+        21254375,
+        18653270,
+        19544291,
+        18570903,
+        19005777,
+        19286419,
+        31216501,
+        20878489,
+        38938153,
+        18248427,
+        20408602,
+        21343299,
+        22939755,
+        17104801,
+        22483527,
+        22835947,
+        20324255,
+        18110252,
+        18260674,
+        18914979,
+        18363653,
+        20305482,
+        20082170,
+        22618754,
+        17345255,
+        17267513,
+        17913851,
+        17880540,
+        18324191
+      ],
+      "python": [
+        41879994,
+        54326996,
+        48277726,
+        45846573,
+        44597887,
+        52270827,
+        51792291,
+        50965044,
+        54156956,
+        48540004,
+        52111364,
+        63257471,
+        49255218,
+        64826350,
+        52658935,
+        54403204,
+        59126280,
+        50909010,
+        47269879,
+        50645642,
+        44073407,
+        45338242,
+        51303305,
+        46437315,
+        50759483,
+        63338707,
+        74868355,
+        45519862,
+        44743443,
+        52440569,
+        65373833
+      ],
+      "ffi memory": [
+        17298697,
+        14228820,
+        17729494,
+        19343761,
+        20549690,
+        20728812,
+        15000745,
+        17040239,
+        19968679,
+        14809627,
+        13423986,
+        21104080,
+        15783245,
+        19237208,
+        17912578,
+        20956012,
+        16288548,
+        16989240,
+        14213687,
+        16952727,
+        13833452,
+        18394643,
+        16204548,
+        19463600,
+        20205350,
+        20258397,
+        15680463,
+        15312308,
+        17973111,
+        14975419,
+        17363706
+      ],
+      "python memory": [
+        14990596,
+        12468774,
+        16832561,
+        11986417,
+        17596702,
+        12879436,
+        13075529,
+        15732501,
+        15938092,
+        11839737,
+        14537716,
+        14746344,
+        16897951,
+        13964397,
+        19687168,
+        13513536,
+        17400004,
+        17190951,
+        14732567,
+        15240301,
+        14585758,
+        14614683,
+        12411932,
+        12579189,
+        16167444,
+        17121046,
+        13470298,
+        12949922,
+        13342574,
+        13505467,
+        12608216
+      ]
+    },
+    "order": [
+      [
+        "old float",
+        "python",
+        "python memory",
+        "ffi memory",
+        "native"
+      ],
+      [
+        "ffi memory",
+        "python memory",
+        "native",
+        "python",
+        "old float"
+      ],
+      [
+        "python memory",
+        "ffi memory",
+        "old float",
+        "native",
+        "python"
+      ],
+      [
+        "python memory",
+        "native",
+        "ffi memory",
+        "python",
+        "old float"
+      ],
+      [
+        "native",
+        "ffi memory",
+        "python",
+        "old float",
+        "python memory"
+      ],
+      [
+        "native",
+        "python memory",
+        "old float",
+        "python",
+        "ffi memory"
+      ],
+      [
+        "ffi memory",
+        "python memory",
+        "native",
+        "old float",
+        "python"
+      ],
+      [
+        "old float",
+        "python memory",
+        "native",
+        "ffi memory",
+        "python"
+      ],
+      [
+        "old float",
+        "native",
+        "ffi memory",
+        "python memory",
+        "python"
+      ],
+      [
+        "old float",
+        "ffi memory",
+        "python memory",
+        "native",
+        "python"
+      ],
+      [
+        "old float",
+        "native",
+        "ffi memory",
+        "python memory",
+        "python"
+      ],
+      [
+        "python memory",
+        "ffi memory",
+        "python",
+        "native",
+        "old float"
+      ],
+      [
+        "python memory",
+        "native",
+        "old float",
+        "ffi memory",
+        "python"
+      ],
+      [
+        "python",
+        "native",
+        "old float",
+        "ffi memory",
+        "python memory"
+      ],
+      [
+        "ffi memory",
+        "python",
+        "old float",
+        "python memory",
+        "native"
+      ],
+      [
+        "python memory",
+        "python",
+        "native",
+        "old float",
+        "ffi memory"
+      ],
+      [
+        "old float",
+        "python",
+        "python memory",
+        "native",
+        "ffi memory"
+      ],
+      [
+        "ffi memory",
+        "native",
+        "python",
+        "python memory",
+        "old float"
+      ],
+      [
+        "python",
+        "native",
+        "ffi memory",
+        "python memory",
+        "old float"
+      ],
+      [
+        "native",
+        "old float",
+        "python memory",
+        "python",
+        "ffi memory"
+      ],
+      [
+        "python memory",
+        "native",
+        "ffi memory",
+        "python",
+        "old float"
+      ],
+      [
+        "python",
+        "python memory",
+        "ffi memory",
+        "native",
+        "old float"
+      ],
+      [
+        "ffi memory",
+        "native",
+        "python memory",
+        "python",
+        "old float"
+      ],
+      [
+        "ffi memory",
+        "old float",
+        "native",
+        "python memory",
+        "python"
+      ],
+      [
+        "old float",
+        "python",
+        "python memory",
+        "native",
+        "ffi memory"
+      ],
+      [
+        "python memory",
+        "python",
+        "ffi memory",
+        "old float",
+        "native"
+      ],
+      [
+        "old float",
+        "python",
+        "native",
+        "python memory",
+        "ffi memory"
+      ],
+      [
+        "ffi memory",
+        "native",
+        "python",
+        "old float",
+        "python memory"
+      ],
+      [
+        "python",
+        "native",
+        "old float",
+        "python memory",
+        "ffi memory"
+      ],
+      [
+        "python",
+        "python memory",
+        "ffi memory",
+        "native",
+        "old float"
+      ],
+      [
+        "python memory",
+        "old float",
+        "ffi memory",
+        "python",
+        "native"
+      ]
+    ],
+    "median_ms": {
+      "native": 18.33334,
+      "old float": 19.129611,
+      "python": 50.965044,
+      "ffi memory": 17.298697,
+      "python memory": 14.585758
+    },
+    "output_sha256": {
+      "native": "28e7754223428f979ff11782c59f1cbe74f91ad59b374d65f5f3d111f06c11ec",
+      "old float": "28e7754223428f979ff11782c59f1cbe74f91ad59b374d65f5f3d111f06c11ec",
+      "python": "28e7754223428f979ff11782c59f1cbe74f91ad59b374d65f5f3d111f06c11ec",
+      "ffi memory": "fbdd4ea398697608580a8b6977661770021420e4189560e53e04e3715e59869e",
+      "python memory": "fbdd4ea398697608580a8b6977661770021420e4189560e53e04e3715e59869e"
+    },
+    "ratios": {
+      "old float": {
+        "reference": "native",
+        "time_ratio": 1.0434329478425646,
+        "paired_95": [
+          0.9529162620135645,
+          1.1281455721601283
+        ]
+      },
+      "python": {
+        "reference": "native",
+        "time_ratio": 2.7799104800325525,
+        "paired_95": [
+          2.572737717560983,
+          2.930898314833481
+        ]
+      },
+      "python memory": {
+        "reference": "ffi memory",
+        "time_ratio": 0.8431709047218989,
+        "paired_95": [
+          0.7518751762007145,
+          0.9044739285539755
+        ]
+      }
+    },
+    "update_estimate": {}
+  },
+  "pretty": {
+    "rows": 20000,
+    "input_bytes": 3745852,
+    "input_sha256": "885af03ca8e244ae9b6c2a7a88141c61462427b4794e76756eaa0eb7973c2270",
+    "checksum": 29499074,
+    "samples_ns": {
+      "native": [
+        10764824,
+        8337381,
+        8091416,
+        9635212,
+        9075902,
+        9145068,
+        11685747,
+        14921898,
+        8405056,
+        10220822,
+        10405058,
+        11572194,
+        8146773,
+        10427800,
+        12072555,
+        10565247,
+        8283154,
+        8928234,
+        11438921,
+        9739898,
+        9325984,
+        8987658,
+        12605600,
+        9363835,
+        10068384,
+        9264351,
+        8987897,
+        10470038,
+        12995376,
+        9021500,
+        9753793
+      ],
+      "old float": [
+        10161886,
+        9017395,
+        8890334,
+        8913971,
+        9915930,
+        10591430,
+        12064728,
+        9928727,
+        9279910,
+        8985972,
+        12645892,
+        9295414,
+        9251867,
+        11264557,
+        11674269,
+        10628734,
+        9851919,
+        10299169,
+        9439529,
+        9840377,
+        9062677,
+        9205243,
+        8531869,
+        11245139,
+        10612476,
+        11320342,
+        14171725,
+        11230793,
+        10185662,
+        8859013,
+        8533821
+      ],
+      "python": [
+        81810853,
+        86242317,
+        52090685,
+        65383578,
+        58450019,
+        97888245,
+        49839686,
+        68606467,
+        59344839,
+        72648855,
+        52312884,
+        70303313,
+        65829797,
+        60524484,
+        56036348,
+        61921922,
+        51071753,
+        72686427,
+        52533830,
+        55459868,
+        62344114,
+        51755767,
+        61562555,
+        58612278,
+        51016115,
+        68565864,
+        75751842,
+        63881400,
+        64597347,
+        70609991,
+        61847670
+      ],
+      "ffi memory": [
+        5361196,
+        6332066,
+        5622946,
+        7432987,
+        5690236,
+        8564880,
+        6984737,
+        10478013,
+        5306752,
+        7011907,
+        6617377,
+        7355296,
+        9507715,
+        8759653,
+        4936988,
+        9378574,
+        7071492,
+        5436189,
+        6401735,
+        5491829,
+        7741201,
+        7100645,
+        7665517,
+        8308071,
+        5555124,
+        9212814,
+        5534671,
+        7518127,
+        8293511,
+        5653571,
+        6552254
+      ],
+      "python memory": [
+        23781472,
+        17219294,
+        19556570,
+        28832658,
+        15968103,
+        26210796,
+        20710311,
+        21382893,
+        25279638,
+        20338131,
+        17683215,
+        29474621,
+        28446783,
+        28335780,
+        26443912,
+        19779477,
+        26498328,
+        23507418,
+        25497009,
+        21675051,
+        21826795,
+        22834141,
+        18377266,
+        22301591,
+        16756388,
+        16247204,
+        24240875,
+        28011193,
+        20422617,
+        19352814,
+        18961531
+      ]
+    },
+    "order": [
+      [
+        "old float",
+        "python",
+        "python memory",
+        "ffi memory",
+        "native"
+      ],
+      [
+        "ffi memory",
+        "python memory",
+        "native",
+        "python",
+        "old float"
+      ],
+      [
+        "python memory",
+        "ffi memory",
+        "old float",
+        "native",
+        "python"
+      ],
+      [
+        "python memory",
+        "native",
+        "ffi memory",
+        "python",
+        "old float"
+      ],
+      [
+        "native",
+        "ffi memory",
+        "python",
+        "old float",
+        "python memory"
+      ],
+      [
+        "native",
+        "python memory",
+        "old float",
+        "python",
+        "ffi memory"
+      ],
+      [
+        "ffi memory",
+        "python memory",
+        "native",
+        "old float",
+        "python"
+      ],
+      [
+        "old float",
+        "python memory",
+        "native",
+        "ffi memory",
+        "python"
+      ],
+      [
+        "old float",
+        "native",
+        "ffi memory",
+        "python memory",
+        "python"
+      ],
+      [
+        "old float",
+        "ffi memory",
+        "python memory",
+        "native",
+        "python"
+      ],
+      [
+        "old float",
+        "native",
+        "ffi memory",
+        "python memory",
+        "python"
+      ],
+      [
+        "python memory",
+        "ffi memory",
+        "python",
+        "native",
+        "old float"
+      ],
+      [
+        "python memory",
+        "native",
+        "old float",
+        "ffi memory",
+        "python"
+      ],
+      [
+        "python",
+        "native",
+        "old float",
+        "ffi memory",
+        "python memory"
+      ],
+      [
+        "ffi memory",
+        "python",
+        "old float",
+        "python memory",
+        "native"
+      ],
+      [
+        "python memory",
+        "python",
+        "native",
+        "old float",
+        "ffi memory"
+      ],
+      [
+        "old float",
+        "python",
+        "python memory",
+        "native",
+        "ffi memory"
+      ],
+      [
+        "ffi memory",
+        "native",
+        "python",
+        "python memory",
+        "old float"
+      ],
+      [
+        "python",
+        "native",
+        "ffi memory",
+        "python memory",
+        "old float"
+      ],
+      [
+        "native",
+        "old float",
+        "python memory",
+        "python",
+        "ffi memory"
+      ],
+      [
+        "python memory",
+        "native",
+        "ffi memory",
+        "python",
+        "old float"
+      ],
+      [
+        "python",
+        "python memory",
+        "ffi memory",
+        "native",
+        "old float"
+      ],
+      [
+        "ffi memory",
+        "native",
+        "python memory",
+        "python",
+        "old float"
+      ],
+      [
+        "ffi memory",
+        "old float",
+        "native",
+        "python memory",
+        "python"
+      ],
+      [
+        "old float",
+        "python",
+        "python memory",
+        "native",
+        "ffi memory"
+      ],
+      [
+        "python memory",
+        "python",
+        "ffi memory",
+        "old float",
+        "native"
+      ],
+      [
+        "old float",
+        "python",
+        "native",
+        "python memory",
+        "ffi memory"
+      ],
+      [
+        "ffi memory",
+        "native",
+        "python",
+        "old float",
+        "python memory"
+      ],
+      [
+        "python",
+        "native",
+        "old float",
+        "python memory",
+        "ffi memory"
+      ],
+      [
+        "python",
+        "python memory",
+        "ffi memory",
+        "native",
+        "old float"
+      ],
+      [
+        "python memory",
+        "old float",
+        "ffi memory",
+        "python",
+        "native"
+      ]
+    ],
+    "median_ms": {
+      "native": 9.739898,
+      "old float": 9.91593,
+      "python": 61.921922,
+      "ffi memory": 7.011907,
+      "python memory": 21.826795
+    },
+    "output_sha256": {
+      "native": "916906a8ba04d2508f6f3f718b16bb67eafddfd2434734dee782448b4613f5cb",
+      "old float": "916906a8ba04d2508f6f3f718b16bb67eafddfd2434734dee782448b4613f5cb",
+      "python": "916906a8ba04d2508f6f3f718b16bb67eafddfd2434734dee782448b4613f5cb",
+      "ffi memory": "04e423f8eb252fba3a3b28cb58c85f5c2ce119db60ef8e432595491a35694feb",
+      "python memory": "04e423f8eb252fba3a3b28cb58c85f5c2ce119db60ef8e432595491a35694feb"
+    },
+    "ratios": {
+      "old float": {
+        "reference": "native",
+        "time_ratio": 1.0180732898845553,
+        "paired_95": [
+          0.9235586922460836,
+          1.0998879198533507
+        ]
+      },
+      "python": {
+        "reference": "native",
+        "time_ratio": 6.357553436391223,
+        "paired_95": [
+          5.816832928754458,
+          7.0810175691403865
+        ]
+      },
+      "python memory": {
+        "reference": "ffi memory",
+        "time_ratio": 3.112818666876215,
+        "paired_95": [
+          2.8157005510043374,
+          3.755720802657458
+        ]
+      }
+    },
+    "update_estimate": {}
+  },
+  "ndjson": {
+    "rows": 100000,
+    "input_bytes": 20073495,
+    "input_sha256": "ceaedd504a3e75d06dcfa540a2e93bb229636ae33571baaf8770243758b67c1c",
+    "samples_ns": {
+      "ten": [
+        84174651,
+        80112696,
+        75910763,
+        87512740,
+        71561040,
+        137342847,
+        64405479,
+        64601096,
+        74237451,
+        81624641,
+        70746114,
+        77215623,
+        73251802,
+        72106940,
+        86219332,
+        72018221,
+        61376364,
+        68924430,
+        141056359,
+        65391261,
+        84808488,
+        101578490,
+        77518412,
+        75325596,
+        88586662,
+        77542984,
+        75164281,
+        70056049,
+        57439851,
+        61883490,
+        72062510
+      ],
+      "one": [
+        99807345,
+        100056764,
+        91801732,
+        98241319,
+        87670449,
+        90306759,
+        100358829,
+        103634734,
+        97416826,
+        102022588,
+        109496892,
+        94164728,
+        95224396,
+        90876923,
+        83150561,
+        84821783,
+        90635241,
+        85925758,
+        84611648,
+        101026084,
+        83827808,
+        134483645,
+        87689051,
+        93225758,
+        86336255,
+        127730773,
+        88335369,
+        91380349,
+        97800181,
+        88142351,
+        82690407
+      ],
+      "python": [
+        509700135,
+        553404413,
+        617996800,
+        603753109,
+        448794359,
+        774392250,
+        969851749,
+        487913627,
+        596769667,
+        518135563,
+        508267802,
+        506060010,
+        437837001,
+        465885766,
+        534340958,
+        719318742,
+        445636151,
+        486536266,
+        441411673,
+        546493595,
+        451033454,
+        615974460,
+        571665437,
+        507954429,
+        605903031,
+        495684323,
+        483248753,
+        466655663,
+        455127436,
+        476145015,
+        516557123
+      ]
+    },
+    "order": [
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "one",
+        "ten",
+        "python"
+      ],
+      [
+        "ten",
+        "python",
+        "one"
+      ],
+      [
+        "python",
+        "one",
+        "ten"
+      ],
+      [
+        "one",
+        "ten",
+        "python"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "python",
+        "one",
+        "ten"
+      ],
+      [
+        "python",
+        "ten",
+        "one"
+      ],
+      [
+        "python",
+        "one",
+        "ten"
+      ],
+      [
+        "one",
+        "ten",
+        "python"
+      ],
+      [
+        "ten",
+        "python",
+        "one"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "one",
+        "ten",
+        "python"
+      ],
+      [
+        "python",
+        "ten",
+        "one"
+      ],
+      [
+        "ten",
+        "python",
+        "one"
+      ],
+      [
+        "ten",
+        "python",
+        "one"
+      ],
+      [
+        "python",
+        "ten",
+        "one"
+      ],
+      [
+        "python",
+        "one",
+        "ten"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "one",
+        "ten",
+        "python"
+      ],
+      [
+        "one",
+        "ten",
+        "python"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "python",
+        "one",
+        "ten"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "python",
+        "ten",
+        "one"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "one",
+        "python",
+        "ten"
+      ],
+      [
+        "ten",
+        "python",
+        "one"
+      ],
+      [
+        "ten",
+        "python",
+        "one"
+      ],
+      [
+        "python",
+        "one",
+        "ten"
+      ]
+    ],
+    "median_ms": {
+      "ten": 75.164281,
+      "one": 91.801732,
+      "python": 508.267802
+    },
+    "output_sha256": {
+      "ten": "fa03553a07af47629d3d509c697fa9925d1414cd4b92c3fe53455906075d4511",
+      "one": "fa03553a07af47629d3d509c697fa9925d1414cd4b92c3fe53455906075d4511",
+      "python": "fa03553a07af47629d3d509c697fa9925d1414cd4b92c3fe53455906075d4511"
+    },
+    "ratios": {
+      "one": {
+        "reference": "ten",
+        "time_ratio": 1.2213478367470847,
+        "paired_95": [
+          1.1636738389785386,
+          1.329889823051725
+        ]
+      },
+      "python": {
+        "reference": "ten",
+        "time_ratio": 6.762092249641821,
+        "paired_95": [
+          6.415465375142866,
+          7.29457765421252
+        ]
+      }
+    },
+    "update_estimate": {}
+  },
+  "energy": {
+    "size": 1000000,
+    "checksum": 5461768288,
+    "warmup": 10,
+    "order": [
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "js",
+        "addon"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ],
+      [
+        "addon",
+        "js"
+      ]
+    ],
+    "samples_ns": {
+      "addon": [
+        763311,
+        916002,
+        702024,
+        3108216,
+        3766088,
+        702442,
+        1746543,
+        722314,
+        893469,
+        711522,
+        1343500,
+        803968,
+        872930,
+        792172,
+        1019663,
+        1268323,
+        1110141,
+        720650,
+        803467,
+        677079,
+        1030356,
+        1206523,
+        836714,
+        806654,
+        932902,
+        725019,
+        1695360,
+        1064108,
+        2014277,
+        845343,
+        1132432
+      ],
+      "js": [
+        1119719,
+        1178631,
+        1043867,
+        1573718,
+        2872204,
+        2803776,
+        4057223,
+        1264879,
+        1137346,
+        1112966,
+        1168440,
+        1207351,
+        1138682,
+        1446153,
+        1158686,
+        1042867,
+        1292434,
+        1042910,
+        1287344,
+        1498331,
+        1091898,
+        1185797,
+        1233023,
+        1095105,
+        1267324,
+        1136593,
+        1057961,
+        1976293,
+        1310147,
+        1198193,
+        1091034
+      ]
+    },
+    "median_ms": {
+      "addon": 0.893469,
+      "js": 1.185797
+    },
+    "output_sha256": "69bc521c6a8b4d2c357cb4029bf0252644d1354c8e0fc9bafa43de7e4b538b09",
+    "ratios": {
+      "js": {
+        "reference": "addon",
+        "time_ratio": 1.327183147932385,
+        "paired_95": [
+          1.1076234743089988,
+          1.5146441914441493
+        ]
+      }
+    }
+  },
+  "particles": {
+    "rows": 1000000,
+    "steps": 64,
+    "checksum": 4938838784,
+    "samples_ns": {
+      "sd serial": [
+        134420218,
+        120655843,
+        104224330,
+        117354729,
+        117882987,
+        134227490,
+        113272089,
+        113936836,
+        115274528,
+        125565499,
+        102751295,
+        103563505,
+        129166314,
+        147895208,
+        116240260,
+        113514576,
+        101558310,
+        113880649,
+        110210406,
+        104850875,
+        108977838,
+        117038253,
+        118466506,
+        122571225,
+        125766403,
+        117342090,
+        99268236,
+        151487832,
+        100745628,
+        104468578,
+        213443166
+      ],
+      "c serial": [
+        91294270,
+        95598883,
+        111056221,
+        94117703,
+        88561900,
+        103022163,
+        274535534,
+        97195750,
+        93622938,
+        84930773,
+        98147982,
+        92417133,
+        160547917,
+        89131545,
+        107833160,
+        121457207,
+        194583553,
+        113500531,
+        98019473,
+        99526173,
+        93161368,
+        96030671,
+        93347054,
+        88376865,
+        106829435,
+        103202825,
+        97930512,
+        85540726,
+        93552338,
+        103326673,
+        92957996
+      ],
+      "rust serial": [
+        101539622,
+        103526737,
+        84419595,
+        103355321,
+        95383049,
+        95407357,
+        103265318,
+        97745949,
+        87561154,
+        94097157,
+        102070984,
+        100425011,
+        97747299,
+        109441409,
+        136147394,
+        101381592,
+        104924452,
+        89877002,
+        96812824,
+        99851887,
+        104756403,
+        164871277,
+        106318781,
+        89116473,
+        94590346,
+        91894098,
+        90615882,
+        96518187,
+        87604584,
+        88273421,
+        93470886
+      ],
+      "sd parallel": [
+        144773109,
+        118635557,
+        129884763,
+        147775855,
+        145205391,
+        149696154,
+        119635946,
+        128875292,
+        123942079,
+        118871264,
+        125873148,
+        182042431,
+        158467342,
+        186402066,
+        144366227,
+        119832499,
+        120531205,
+        110393153,
+        178770301,
+        117363529,
+        131108391,
+        105120073,
+        121176466,
+        119167597,
+        202090698,
+        120931741,
+        125831436,
+        129712797,
+        136957996,
+        110889684,
+        174300646
+      ],
+      "c parallel": [
+        128136190,
+        107671633,
+        102186274,
+        98483143,
+        116842168,
+        105618042,
+        98179405,
+        99847156,
+        117130301,
+        97020316,
+        91819769,
+        93722220,
+        85648698,
+        127994539,
+        127961077,
+        117472413,
+        92858584,
+        92093582,
+        101824693,
+        105755357,
+        91973518,
+        143025188,
+        90592403,
+        93758611,
+        95795155,
+        107011778,
+        90785190,
+        103204174,
+        117583012,
+        90400801,
+        104911897
+      ],
+      "rust parallel": [
+        117349930,
+        385919615,
+        114190873,
+        114687055,
+        138968556,
+        119071965,
+        133116100,
+        125885668,
+        100268366,
+        104527066,
+        227293825,
+        124793198,
+        156461348,
+        167244419,
+        119291261,
+        125639263,
+        104078909,
+        102574969,
+        105840204,
+        107623259,
+        110554507,
+        103142842,
+        97239155,
+        111374062,
+        161868426,
+        110761970,
+        106389232,
+        102813047,
+        104300672,
+        95805576,
+        93855907
+      ]
+    },
+    "order": [
+      [
+        "c serial",
+        "sd serial",
+        "rust parallel",
+        "sd parallel",
+        "rust serial",
+        "c parallel"
+      ],
+      [
+        "rust parallel",
+        "rust serial",
+        "sd parallel",
+        "c parallel",
+        "sd serial",
+        "c serial"
+      ],
+      [
+        "rust parallel",
+        "c serial",
+        "c parallel",
+        "rust serial",
+        "sd serial",
+        "sd parallel"
+      ],
+      [
+        "c serial",
+        "sd parallel",
+        "sd serial",
+        "rust parallel",
+        "rust serial",
+        "c parallel"
+      ],
+      [
+        "c serial",
+        "rust serial",
+        "rust parallel",
+        "sd serial",
+        "c parallel",
+        "sd parallel"
+      ],
+      [
+        "sd parallel",
+        "rust serial",
+        "c serial",
+        "rust parallel",
+        "c parallel",
+        "sd serial"
+      ],
+      [
+        "rust serial",
+        "sd serial",
+        "c serial",
+        "rust parallel",
+        "sd parallel",
+        "c parallel"
+      ],
+      [
+        "sd serial",
+        "rust serial",
+        "c parallel",
+        "rust parallel",
+        "sd parallel",
+        "c serial"
+      ],
+      [
+        "sd serial",
+        "rust parallel",
+        "rust serial",
+        "sd parallel",
+        "c serial",
+        "c parallel"
+      ],
+      [
+        "sd parallel",
+        "rust serial",
+        "c serial",
+        "rust parallel",
+        "sd serial",
+        "c parallel"
+      ],
+      [
+        "sd parallel",
+        "rust parallel",
+        "c parallel",
+        "rust serial",
+        "sd serial",
+        "c serial"
+      ],
+      [
+        "c serial",
+        "rust parallel",
+        "c parallel",
+        "rust serial",
+        "sd serial",
+        "sd parallel"
+      ],
+      [
+        "c parallel",
+        "sd serial",
+        "rust serial",
+        "c serial",
+        "sd parallel",
+        "rust parallel"
+      ],
+      [
+        "sd parallel",
+        "sd serial",
+        "rust parallel",
+        "rust serial",
+        "c serial",
+        "c parallel"
+      ],
+      [
+        "c serial",
+        "rust serial",
+        "sd serial",
+        "rust parallel",
+        "sd parallel",
+        "c parallel"
+      ],
+      [
+        "c parallel",
+        "rust serial",
+        "sd serial",
+        "c serial",
+        "rust parallel",
+        "sd parallel"
+      ],
+      [
+        "rust serial",
+        "sd parallel",
+        "c serial",
+        "rust parallel",
+        "c parallel",
+        "sd serial"
+      ],
+      [
+        "sd parallel",
+        "c parallel",
+        "c serial",
+        "rust serial",
+        "sd serial",
+        "rust parallel"
+      ],
+      [
+        "c serial",
+        "rust serial",
+        "sd serial",
+        "sd parallel",
+        "c parallel",
+        "rust parallel"
+      ],
+      [
+        "c serial",
+        "c parallel",
+        "rust serial",
+        "sd serial",
+        "sd parallel",
+        "rust parallel"
+      ],
+      [
+        "c parallel",
+        "sd parallel",
+        "sd serial",
+        "rust serial",
+        "c serial",
+        "rust parallel"
+      ],
+      [
+        "c serial",
+        "rust parallel",
+        "sd serial",
+        "sd parallel",
+        "c parallel",
+        "rust serial"
+      ],
+      [
+        "rust serial",
+        "c parallel",
+        "rust parallel",
+        "sd parallel",
+        "c serial",
+        "sd serial"
+      ],
+      [
+        "c parallel",
+        "rust parallel",
+        "c serial",
+        "rust serial",
+        "sd serial",
+        "sd parallel"
+      ],
+      [
+        "c parallel",
+        "sd parallel",
+        "sd serial",
+        "rust parallel",
+        "c serial",
+        "rust serial"
+      ],
+      [
+        "c serial",
+        "rust serial",
+        "sd serial",
+        "sd parallel",
+        "c parallel",
+        "rust parallel"
+      ],
+      [
+        "rust parallel",
+        "c parallel",
+        "sd parallel",
+        "sd serial",
+        "c serial",
+        "rust serial"
+      ],
+      [
+        "sd parallel",
+        "rust serial",
+        "c parallel",
+        "rust parallel",
+        "sd serial",
+        "c serial"
+      ],
+      [
+        "sd parallel",
+        "sd serial",
+        "c serial",
+        "rust serial",
+        "c parallel",
+        "rust parallel"
+      ],
+      [
+        "c parallel",
+        "sd parallel",
+        "rust serial",
+        "sd serial",
+        "c serial",
+        "rust parallel"
+      ],
+      [
+        "rust parallel",
+        "c parallel",
+        "sd parallel",
+        "rust serial",
+        "c serial",
+        "sd serial"
+      ]
+    ],
+    "median_ms": {
+      "sd serial": 116.24026,
+      "c serial": 97.19575,
+      "rust serial": 97.745949,
+      "sd parallel": 128.875292,
+      "c parallel": 101.824693,
+      "rust parallel": 111.374062
+    },
+    "output_sha256": {
+      "sd serial": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c",
+      "c serial": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c",
+      "rust serial": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c",
+      "sd parallel": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c",
+      "c parallel": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c",
+      "rust parallel": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c"
+    },
+    "ratios": {
+      "c serial": {
+        "reference": "sd serial",
+        "time_ratio": 0.8361625309509804,
+        "paired_95": [
+          0.7918619673252766,
+          0.9042041767773856
+        ]
+      },
+      "rust serial": {
+        "reference": "sd serial",
+        "time_ratio": 0.840895822153185,
+        "paired_95": [
+          0.8053530083853406,
+          0.8916319224699887
+        ]
+      },
+      "c parallel": {
+        "reference": "sd parallel",
+        "time_ratio": 0.7901025201944838,
+        "paired_95": [
+          0.7078267273688603,
+          0.8532643461628556
+        ]
+      },
+      "rust parallel": {
+        "reference": "sd parallel",
+        "time_ratio": 0.8642002688925042,
+        "paired_95": [
+          0.7944174851920179,
+          0.9607065329281753
+        ]
+      }
+    },
+    "update_estimate": {}
+  },
+  "onebrc": {
+    "rows": 1000000,
+    "input_bytes": 14404920,
+    "input_sha256": "88ceccf4fbe69a5e4819036c73eeeeeabac39a804529c309113a71945a68c782",
+    "samples_ns": {
+      "ten": [
+        17476264,
+        21353919,
+        19423858,
+        23862608,
+        23887917,
+        21399171,
+        52143626,
+        31350297,
+        27019119,
+        23253560,
+        24462705,
+        21242432,
+        16878231,
+        21998714,
+        20828635,
+        23166481,
+        22170147,
+        23943609,
+        18679106,
+        19977199,
+        21663240,
+        22956204,
+        19875583,
+        15016392,
+        23441659,
+        21589462,
+        17498866,
+        22148118,
+        21902986,
+        17672877,
+        20245383
+      ],
+      "rust ten": [
+        27447899,
+        33214680,
+        27391887,
+        30028765,
+        22776251,
+        29337336,
+        31360344,
+        25812567,
+        30220133,
+        34878031,
+        33084136,
+        25067506,
+        32316084,
+        36900293,
+        24329899,
+        29894704,
+        27587730,
+        21711724,
+        25792852,
+        28851587,
+        29852764,
+        33359119,
+        23680172,
+        33821487,
+        25222787,
+        32708880,
+        26248905,
+        28668881,
+        36770215,
+        26136378,
+        23481768
+      ]
+    },
+    "order": [
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "ten",
+        "rust ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ],
+      [
+        "rust ten",
+        "ten"
+      ]
+    ],
+    "median_ms": {
+      "ten": 21.66324,
+      "rust ten": 28.851587
+    },
+    "output_sha256": {
+      "ten": "23e9f8937915a78b4f832b0365cee5a79837d04cd26fc44b66c2ec528296cc8b",
+      "rust ten": "23e9f8937915a78b4f832b0365cee5a79837d04cd26fc44b66c2ec528296cc8b"
+    },
+    "ratios": {
+      "rust ten": {
+        "reference": "ten",
+        "time_ratio": 1.3318223405178542,
+        "paired_95": [
+          1.2017548720162967,
+          1.4152031296924934
+        ]
+      }
+    },
+    "update_estimate": {}
+  }
+}

@@ -1,0 +1,41 @@
+import std.explore
+
+pub struct Toggle { enabled: bool }
+impl explore.Graph for Toggle {
+    pub fn initial(self) -> str { return "red" }
+    pub fn edge(self, state: str, action: int) -> Option[str] {
+        if state == "done" { return Option.None }
+        if action == 0 { return Option.Some(if state == "red" { "green" } else { "red" }) }
+        if state == "green" and self.enabled { return Option.Some("done") }
+        return Option.None
+    }
+    pub fn pending(self, state: str) -> bool { return state != "done" }
+    pub fn violation(self, state: str) -> str { return "" }
+    pub fn target(self, state: str) -> bool { return state == "done" }
+}
+pub struct Store { value: str }
+impl explore.Spec for Store {
+    pub fn initial(self) -> str { return self.value }
+    pub fn apply(self, state: str, request: str, reply: str) -> Option[str] {
+        if reply == state { return Option.Some(request) }
+        return Option.None
+    }
+}
+
+fn main() {
+    let cap = explore.Limits(20, 8, 20000, 5000)
+    let p = explore.Policy("retry", 2, false, true, 1)
+    assert(explore.exhaust(Toggle(true), p, cap).reason == "fair-cycle")
+    assert(explore.strong(Toggle(true), p, cap).status == "proved")
+    assert(explore.strong(Toggle(false), p, cap).status == "violated")
+    let small = explore.Limits(1, 1, 20000, 5000)
+    assert(explore.strong(Toggle(true), p, small).status == "inconclusive")
+    var history = Vec[explore.Observation]()
+    assert(not explore.refinement(Store("a"), history))
+    push(inout history, explore.Observation(explore.Call(1, 2, "b", "a"), "a", "b", false))
+    push(inout history, explore.Observation(explore.Call(2, 3, "", ""), "b", "b", true))
+    assert(explore.refinement(Store("a"), history))
+    push(inout history, explore.Observation(explore.Call(3, 4, "c", "b"), "b", "wrong", false))
+    assert(not explore.refinement(Store("a"), history))
+    println("fairness and refinement OK")
+}

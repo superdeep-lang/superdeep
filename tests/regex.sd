@@ -1,0 +1,62 @@
+import std.regex
+
+fn compile(pattern: str) -> regex.Regex {
+    let result = regex.compile(pattern)
+    return as_Ok(move(result))
+}
+
+fn invalid(pattern: str) {
+    match regex.compile(pattern) {
+        Err(message) => { assert(len(message) > 0) }
+        Ok(r) => { fail("accepted invalid pattern " + pattern) }
+    }
+}
+
+fn main() {
+    let invalids = ["\\", "[", "[]", "[z-a]", "[\\w-x]", "[x-\\d]", "(", ")", "a**", "x+?", "*", "^+", "\\1", "\\q"]
+    for bad in invalids {
+        invalid(bad)
+    }
+    var opens = ""
+    for i in 0..129 { opens += "(" }
+    invalid(opens)
+
+    let levels = compile("(WARN|ERROR)")
+    assert(levels.count == 2 and regex.exact_line(levels))
+    assert(regex.candidate(levels, "EWERR W ERROR WARN", 1) == 8)
+    let numeric = compile("[0-9]+")
+    assert(regex.candidate(numeric, "..................0", 0) == 18)
+    assert(regex.candidate(numeric, "...................", 0) == -1)
+    let binary = compile("(a\\nb|WARN)")
+    assert(not regex.exact_line(binary))
+    assert(binary.is_match("a\nb"))
+    let literal = compile("needle")
+    assert(literal.is_match("a needle"))
+    let empty = compile("")
+    assert(len(empty.find_all("ab")) == 3)
+    let alt = compile("(^|a*)|b")
+    let matches = alt.find_all("aab")
+    assert(len(matches) == 5 and matches[0].end == 0 and matches[1].end == 2 and matches[3].end == 3)
+    let digits = compile("^(ERR|WARN) [^a-z]\\d+\\s\\w+$")
+    assert(digits.is_match("ERR #123\tfoo_2") and not digits.is_match("ERR x9 a"))
+    let spans = compile("a|aa").find_all("xaaa")
+    assert(len(spans) == 3 and spans[0].start == 1 and spans[2].end == 4)
+    let bytes = compile("[\\D][\\W][\\S]\\n\\t\\r\\\\")
+    assert(bytes.is_match("\xff !\n\t\r\\"))
+
+    // An exponential engine would need 2^n paths to reject this input.
+    // The [b] version also forces a complete scan without the 'b' prefilter.
+    var text = "a"
+    for i in 0..16 { text = text + text }
+    assert(not compile("(a+)+b").is_match(text))
+    assert(not compile("(a+)+[b]").is_match(text))
+    assert(compile("(a+)+b").is_match(text + "b"))
+    var optional = ""
+    var plain = ""
+    for i in 0..25 { optional += "a?"; plain += "a" }
+    let nested = compile(optional + plain)
+    assert(as_Some(nested.find(plain)).end == 25)
+    // Repeated independent searches for the next match would be quadratic.
+    assert(len(compile("a+b|a").find_all(text)) == len(text))
+    println("regex OK")
+}

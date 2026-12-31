@@ -1,0 +1,68 @@
+import std.fs
+import "../apps/sdeepdb/db.sd"
+import "../apps/sdeepdb/frame.sd"
+
+fn main() {
+    let file = arg(0)
+    assert(not fs.exists(file))
+    var first = db.open(file)
+    db.put(inout first, "kiwi", "old")
+    db.put(inout first, "apple", "a")
+    db.put(inout first, "apricot", "b")
+    db.put(inout first, "kiwi", "green")
+    db.put(inout first, "banana", "c")
+    db.delete(inout first, "apple")
+    db.delete(inout first, "absent")
+    assert(is_None(db.get(first, "apple")))
+    assert(as_Some(db.get(first, "kiwi")) == "green")
+    db.flush_log(inout first)
+    let before = len(read_file(file))
+    var second = db.open(file)
+    assert(is_None(db.get(second, "apple")))
+    let fruit = db.scan(second, "a", "kiwi")
+    assert(len(fruit) == 2 and fruit[0].key == "apricot" and fruit[1].key == "banana")
+    assert(len(db.scan(second, "z", "a")) == 0)
+    assert(len(db.prefix(second, "ap")) == 1)
+    db.compact(inout second)
+    assert(len(read_file(file)) < before)
+    var third = db.open(file)
+    assert(as_Some(db.get(third, "kiwi")) == "green")
+    assert(is_None(db.get(third, "apple")))
+    db.put(inout third, "apple", "")
+    db.put(inout third, "\0:\n", "\xff\0")
+    db.flush_log(inout third)
+    let base = read_file(file)
+    var record = ""
+    frame.encode(inout record, "pear", "yellow", true)
+    for cut in 0..len(record) {
+        as_Ok(fs.append_file(file, record[0..cut]))
+        let recovered = db.open(file)
+        assert(is_None(db.get(recovered, "pear")))
+        assert(as_Some(db.get(recovered, "\0:\n")) == "\xff\0")
+        assert(as_Some(db.get(recovered, "apple")) == "")
+        assert(read_file(file) == base)
+    }
+    var end = db.open(file)
+    db.put(inout end, "pear", "yellow")
+    db.flush_log(inout end)
+    let saved = db.open(file)
+    assert(as_Some(db.get(saved, "pear")) == "yellow")
+    let all = db.prefix(saved, "")
+    assert(len(all) == 6 and all[0].key == "\0:\n" and all[5].key == "pear")
+    // Transition between binary search and the flushed point directory.
+    var large = db.open(file)
+    for i in 0..257 {
+        db.put(inout large, to_str((i * 31) % 257), to_str(i))
+    }
+    db.flush_log(inout large)
+    for i in 0..257 { assert(as_Some(db.get(large, to_str((i * 31) % 257))) == to_str(i)) }
+    db.delete(inout large, "0")
+    db.put(inout large, "31", "changed")
+    assert(is_None(db.get(large, "0")))
+    db.compact(inout large)
+    let restored = db.open(file)
+    assert(is_None(db.get(restored, "0")))
+    assert(as_Some(db.get(restored, "31")) == "changed")
+    assert(len(db.prefix(restored, "")) == 262)
+    println("sdeepdb OK")
+}

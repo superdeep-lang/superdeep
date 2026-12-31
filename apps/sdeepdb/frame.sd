@@ -1,0 +1,68 @@
+// Decimal lengths allow binary keys and values. Protect the lengths separately
+// so a flipped length in a complete record cannot look like a torn tail.
+pub verified fn page(data: bytes, first: int, end: int) -> str {
+    if first >= 0 and first <= end and end <= len(data) { return data[first..end] }
+    fail("invalid page")
+}
+
+pub verified fn checksum(data: bytes, first: int, end: int) -> int {
+    if first < 0 or end < first or end > len(data) { return -1 }
+    return crc32_slice(0, data, first, end)
+}
+
+pub verified fn encode(inout log: str, key: str, value: str, live: bool) {
+    if len(key) > 4294967295 or len(value) > 4294967295 { fail("record too large") }
+    let first = len(log)
+    if live { log += "P" } else { log += "D" }
+    log += to_str(len(key))
+    log += ":"
+    log += to_str(len(value))
+    log += ":"
+    let header = checksum(log, first, len(log))
+    log += to_str(header)
+    log += ":"
+    let payload = len(log)
+    log += key
+    log += value
+    let crc = checksum(log, payload, len(log))
+    log += to_str(crc)
+    log += "\n"
+}
+
+// -1 means a short final field. Other malformed fields fail closed.
+verified fn number(data: bytes, inout at: int, sep: int) -> int {
+    let first = at
+    var n = 0
+    while at >= 0 and at < len(data) {
+        let c = data[at]
+        at += 1
+        if c == sep and at - first > 1 { return n }
+        if c < '0' or c > '9' or at - first > 10 { fail("bad WAL field") }
+        n = 10 * n + c - '0'
+        if n > 4294967295 { fail("WAL field overflow") }
+    }
+    return -1
+}
+
+pub struct Record { live: bool, key: str, value: str, next: int }
+
+pub verified fn decode(data: bytes, first: int) -> Option[Record] {
+    if first < 0 or first >= len(data) { return Option.None }
+    let tag = data[first]
+    if tag != 'P' and tag != 'D' { fail("bad WAL tag") }
+    var at = first + 1
+    let k = number(data, inout at, ':')
+    let v = number(data, inout at, ':')
+    let end = at
+    let head = number(data, inout at, ':')
+    if head < 0 { return Option.None }
+    if head != checksum(data, first, end) or (tag == 'D' and v != 0) { fail("bad WAL header") }
+    if k + v > len(data) - at { return Option.None }
+    let begin = at
+    at += k + v
+    let tail = at
+    let crc = number(data, inout at, '\n')
+    if crc < 0 { return Option.None }
+    if crc != checksum(data, begin, tail) { fail("bad WAL payload") }
+    return Option.Some(Record(tag == 'P', page(data, begin, begin + k), page(data, begin + k, tail), at))
+}

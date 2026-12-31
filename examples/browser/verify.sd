@@ -1,0 +1,61 @@
+// A pinned native adapter for an isolated browser. Configuration and
+// reference images are immutable inputs staged by the QA host.
+import std.adapter
+import std.ui
+import std.env
+import std.time
+
+@derive(Json)
+struct Config { browser: str, isolated_ci: bool, origin: str }
+
+fn profile(inout p: ui.Page, id: str, root: str, origin: str) {
+    let mobile = id == "mobile"
+    ui.set_viewport(inout p, if mobile { 390 } else { 1024 }, if mobile { 740 } else { 768 })
+    ui.open(inout p, origin + "/")
+    ui.expect_visible(inout p, "#name")
+    ui.expect_label(inout p, "#name", "Recipient")
+    ui.expect_accessible(inout p, "#name", "textbox", "Recipient")
+    ui.expect_accessible(inout p, "#save", "button", "Save profile")
+    ui.fill(inout p, "#name", "Ada")
+    ui.expect_value(inout p, "#name", "Ada")
+    if mobile {
+        ui.press(inout p, "Tab")
+        ui.expect_focus(inout p, "#save")
+        ui.press(inout p, "Enter")
+    } else { ui.click(inout p, "#save") }
+    ui.expect_text(inout p, "#status", "Saved Ada")
+    ui.reload(inout p)
+    ui.expect_value(inout p, "#name", "Ada")
+    ui.expect_pixels(inout p, "#panel", root + "/golden-" + id + ".png")
+}
+
+fn drift(inout p: ui.Page, url: str) {
+    ui.set_viewport(inout p, 1024, 768)
+    ui.open(inout p, url)
+    ui.expect_visible(inout p, "canvas")
+    ui.expect_text(inout p, "output", "Paused")
+    ui.expect_accessible(inout p, "#play", "button", "Play")
+    ui.click(inout p, "#play")
+    ui.expect_contains(inout p, "output", "FPS")
+    ui.press(inout p, "Enter")
+    ui.expect_text(inout p, "output", "Paused")
+}
+
+fn main() {
+    let q = adapter.request()
+    assert(q.capability == "webdriver")
+    var items = Vec[adapter.Item]()
+    if q.phase == "run" {
+        let root = as_Ok(env.cwd()) + "/../inputs"
+        let cfg = as_Ok(Config.from_json(read_file(root + "/ui.json")))
+        let end = time.monotonic_ns() + (q.timeout_ms - 2000) * 1000000
+        for id in q.ids {
+            assert(id == "desktop" or id == "mobile" or id == "drift")
+            var page = ui.start(q, id, cfg.browser, cfg.isolated_ci, end)
+            if id == "drift" { drift(inout page, cfg.origin + "/drift") }
+            else { profile(inout page, id, root, cfg.origin) }
+            push(inout items, ui.finish(inout page))
+        }
+    }
+    adapter.reply(q, "superdeep.webdriver/1", move(items))
+}

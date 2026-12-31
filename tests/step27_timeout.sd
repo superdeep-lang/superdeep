@@ -1,0 +1,27 @@
+// Deliberately abandon a live session. The service lease must handle
+// both an abnormal adapter exit and the hard deadline without quit().
+import std.adapter
+import std.env
+import std.fs
+import std.time
+import std.webdriver
+
+@derive(Json)
+struct Config { browser: str, isolated_ci: bool, origin: str }
+
+fn main() {
+    let q = adapter.request()
+    if q.phase == "run" {
+        let cfg = as_Ok(Config.from_json(read_file("../inputs/ui.json")))
+        let end = time.monotonic_ns() + q.timeout_ms * 1000000
+        let s = as_Ok(webdriver.start(cfg.browser, cfg.isolated_ci, end))
+        let evidence = s.endpoint + "\n" + as_Ok(env.cwd())
+        assert(is_Ok(fs.create_sync(q.artifacts + "/abandoned.txt", evidence)))
+        for id in q.ids {
+            if id == "crash" { fail("deliberate early exit") }
+        }
+        time.sleep_ms(q.timeout_ms * 2)
+    }
+    var items = Vec[adapter.Item]()
+    adapter.reply(q, "superdeep.abandon/1", move(items))
+}

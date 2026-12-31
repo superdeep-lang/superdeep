@@ -1,0 +1,73 @@
+/* Generated synchronous Superdeep Node-API addon. */
+#define NAPI_VERSION 8
+#include <node_api.h>
+#include <math.h>
+// PROTOTYPES
+
+#define CHECK(expr) do { if ((expr) != napi_ok) { \
+    napi_throw_type_error(env, NULL, "unexpected argument or Node-API failure"); \
+    return NULL; \
+} } while (0)
+#define REQUIRE(expr, msg) do { if (!(expr)) { \
+    napi_throw_range_error(env, NULL, msg); return NULL; \
+} } while (0)
+
+#if /* USE_BUFFERS */
+typedef struct { void *data; size_t len; uintptr_t end; bool writable; } Span;
+
+// Never coerce JS arguments or call user code with outstanding borrows.
+static inline bool borrow(napi_env env, napi_value arg, napi_typedarray_type expected,
+                          size_t width, bool writable, Span *spans, size_t index) {
+    napi_typedarray_type kind;
+    napi_value owner;
+    bool typed, ordinary, detached;
+    Span *s = spans + index;
+    if (napi_is_typedarray(env, arg, &typed) != napi_ok || !typed ||
+        napi_get_typedarray_info(env, arg, &kind, &s->len, &s->data, &owner, NULL) != napi_ok ||
+        kind != expected || napi_is_arraybuffer(env, owner, &ordinary) != napi_ok || !ordinary ||
+        napi_is_detached_arraybuffer(env, owner, &detached) != napi_ok || detached) {
+        napi_throw_type_error(env, NULL, "expected attached TypedArray of the declared type");
+        return false;
+    }
+    uintptr_t start = (uintptr_t)s->data;
+    s->writable = writable;
+    if (!s->len) return true;
+    if (!start || start % width || s->len > INT64_MAX / width ||
+        s->len > (UINTPTR_MAX - start) / width) {
+        napi_throw_range_error(env, NULL, "invalid native span");
+        return false;
+    }
+    s->end = start + s->len * width;
+    for (size_t j = 0; j < index; ++j) {
+        const Span *other = spans + j;
+        if (other->len && (writable || other->writable) &&
+            start < other->end && (uintptr_t)other->data < s->end) {
+            napi_throw_range_error(env, NULL, "overlapping mutable buffers");
+            return false;
+        }
+    }
+    return true;
+}
+
+#endif
+
+// CALLBACKS
+
+NAPI_MODULE_INIT() {
+    napi_value source, wrap;
+    CHECK(napi_create_string_utf8(env, /* WRAPPER */, NAPI_AUTO_LENGTH, &source));
+    CHECK(napi_run_script(env, source, &wrap));
+    const struct { const char *name; napi_callback call; const char *kinds; } api[] = {
+// ENTRIES
+    };
+    for (size_t i = 0; i < sizeof(api)/sizeof(*api); ++i) {
+        napi_value args[2], fn;
+        CHECK(napi_create_function(env, api[i].name, NAPI_AUTO_LENGTH, api[i].call, NULL, &args[0]));
+        CHECK(napi_create_string_utf8(env, api[i].kinds, NAPI_AUTO_LENGTH, &args[1]));
+        CHECK(napi_call_function(env, exports, wrap, 2, args, &fn));
+        napi_property_descriptor prop = { .utf8name = api[i].name, .value = fn,
+                                          .attributes = napi_default_jsproperty };
+        CHECK(napi_define_properties(env, exports, 1, &prop));
+    }
+    return exports;
+}

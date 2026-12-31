@@ -1,0 +1,19 @@
+import parser
+
+fn main() -> int {
+    if arg_count() > 1 {
+        write(2, "usage: calc [expression]\n")
+        return 2
+    }
+    var source = ""
+    if arg_count() == 0 {
+        source = stdin()
+    } else {
+        source = arg(0)
+    }
+    var state = parser.Parser(source, 0)
+    let result = parser.expression(inout state)
+    if parser.peek(inout state) != -1 { fail("unexpected input after expression") }
+    println(result)
+    return 0
+}

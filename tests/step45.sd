@@ -1,0 +1,24 @@
+import std.http
+import std.tls
+
+fn main() {
+    let config = as_Ok(tls.client(arg(0)))
+    let origin = "https://127.0.0.1:" + arg(1)
+    var urls = Vec[str]()
+    assert(is_Err(http.get_many_tls13(config, urls, 500)))
+    push(inout urls, origin + "/one")
+    push(inout urls, "https://localhost:" + arg(1) + "/two")
+    assert(is_Err(http.get_many_tls13(config, urls, 500)))
+    urls[1] = origin + "/two"
+    assert(is_Err(http.get_many_tls13(config, urls, 0)))
+    let result = http.get_many_tls13(config, urls, parse_int(arg(2)))
+    if is_Ok(result) {
+        let rows = as_Ok(move(result))
+        assert(len(rows) == 2)
+        assert(rows[0].body == "one" and rows[1].body == "two")
+        println("complete")
+    } else {
+        println(as_Err(result))
+    }
+    as_Ok(tls.close_client(config))
+}

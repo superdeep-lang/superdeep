@@ -1,0 +1,40 @@
+import std.qa
+import std.sim
+import std.prop
+
+fn tick[C: sim.Clock](inout clock: C) {
+    let before = clock.now_ms()
+    clock.advance(25)
+    qa.equal("elapsed", clock.now_ms() - before, 25)
+}
+
+// qa: A retry reads the original reservation
+fn test_retry() {
+    var world = sim.world(100, 23)
+    assert(is_None(world.get("reservation")))
+    let id = world.draw(1, 99)
+    world.respond("reserve", "lost")
+    world.respond("reserve", "existing")
+    qa.example("lost")
+    world.put("reservation", to_str(id))
+    qa.text("first response", world.send("reserve"), "lost")
+    tick(inout world)
+    qa.example("retry")
+    qa.text("second response", world.send("reserve"), "existing")
+    let stored = as_Some(world.get("reservation"))
+    world.emit(stored)
+    qa.text("stored id", world.output, to_str(id))
+    world.finish()
+}
+
+fn freight(n: int) -> int { return 5 }
+
+pub struct Fee { limit: int }
+impl prop.Rule for Fee {
+    pub fn violation(self, n: int) -> str {
+        if freight(n) > self.limit { return "fee-cap" }
+        return ""
+    }
+}
+
+fn test_freight() { prop.check_rule(Fee(5), 23, 50, 0, 99) }

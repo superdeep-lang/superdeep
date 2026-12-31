@@ -1,0 +1,184 @@
+import std.map
+import std.set
+
+@derive(Eq, Debug, Json)
+struct Node[T] { label: T, kids: Vec[Node[T]] }
+
+@derive(Eq, Debug, Json)
+enum Expr[T] { Lit(T), Neg(Box[Expr[T]]) }
+
+fn evaluate(move e: Expr[int]) -> int {
+    return match move(e) { Lit(n) => n, Neg(next) => -evaluate(unbox(move(next))) }
+}
+
+fn trees() {
+    var texts = Vec[Box[str]]()
+    push(inout texts, Box.new(to_str(76)))
+    let leaf = Expr[Vec[Box[str]]].Lit(move(texts))
+    let copy = as_Ok(Expr[Vec[Box[str]]].from_json(leaf.to_json()))
+    assert(copy == leaf and leaf.debug() == copy.debug())
+    var b = Box.new(7)
+    b.value += 3
+    assert(unbox(move(b)) == 10)
+    let val = Expr[int].Neg(Box.new(Expr[int].Lit(19)))
+    let parsed = as_Ok(Expr[int].from_json(val.to_json()))
+    assert(val == parsed and parsed.debug() == val.debug())
+    assert(evaluate(move(parsed)) == -19)
+    var kids = Vec[Node[str]]()
+    push(inout kids, Node[str]("kid", Vec[Node[str]]()))
+    let node = Node[str]("root", move(kids))
+    let back = as_Ok(Node[str].from_json(node.to_json()))
+    assert(back == node and node.debug() == back.debug())
+    // Build skewed trees iteratively. Both destructors must also be iterative.
+    var roots = Vec[Node[str]]()
+    var expressions = Vec[Expr[int]]()
+    push(inout roots, Node[str]("leaf", Vec[Node[str]]()))
+    push(inout expressions, Expr[int].Lit(3))
+    for i in 1..10000 {
+        var children = Vec[Node[str]]()
+        push(inout children, as_Some(pop(inout roots)))
+        push(inout roots, Node[str](to_str(i), move(children)))
+        let ex = as_Some(pop(inout expressions))
+        push(inout expressions, Expr[int].Neg(Box.new(move ex)))
+    }
+}
+
+fn plus(n: int) -> int { return n + 1 }
+fn call(f: fn(int) -> int, n: int) -> int { return f(n) }
+fn offset(d: int) -> fn(int) -> int { return |x| x + d }
+struct Op { f: fn(int) -> int }
+fn factory() -> fn(int) -> int {
+    var data = Vec[str]()
+    push(inout data, to_str(54321))
+    return move |x: int| -> int {
+        assert(len(data) == 1)
+        return x + len(data[0])
+    }
+}
+fn callbacks() {
+    let g = offset(2)
+    assert(call(g, 2) == 4)
+    assert(call(plus, 7) == 8)
+    let s = to_str(123)
+    let label = |x: int| -> int { let y = x + 1 return y + len(s) }
+    let op = Op(move(label))
+    assert(op.f(1) == 5)
+    var a = Vec[fn(int) -> int]()
+    push(inout a, |x| x + 1)
+    push(inout a, factory())
+    assert(a[0](1) == 2)
+    let i = 1
+    assert(a[i](5) == 10)
+    assert(a[i](7) == 12)
+    let zero: fn() -> int = || 0
+    assert(zero() == 0)
+}
+
+trait Widget {
+    fn measure(self, n: int) -> int requires(n > 0)
+    fn basic(self) -> int { return self.measure(1) }
+    fn draw(self, inout cells: Vec[int]) { push(inout cells, self.basic()) }
+    fn identity(self, n: int) -> int ensures(result == n) { return n }
+}
+struct Label { title: Box[str] }
+struct Rect { w: int }
+impl Widget for Label {
+    fn measure(self, n: int) -> int { return len(self.title.value) + n }
+}
+impl Widget for Rect {
+    fn measure(self, n: int) -> int { return self.w + n }
+    fn basic(self) -> int { return 10 }
+}
+fn width(x: dyn Widget) -> int { return x.basic() }
+fn static_width[T: Widget](x: T) -> int { return x.basic() }
+fn widgets() {
+    let local = Label(Box.new("abc"))
+    assert(width(local) == 4 and width(local) == 4)
+    assert(width(Rect(6)) == 10)
+    var ws = Vec[Box[dyn Widget]]()
+    push(inout ws, Box.new(Label(Box.new(to_str(123)))))
+    push(inout ws, Box[dyn Widget].new(Rect(5)))
+    assert(width(ws[0]) == 4)
+    assert(ws[1].basic() == 10)
+    assert(ws[1].identity(23) == 23)
+    assert(static_width(Rect(5)) == 10)
+    var cells = Vec[int]()
+    ws[0].draw(inout cells)
+    ws[1].draw(inout cells)
+    assert(len(cells) == 2)
+    assert(cells[0] == 4 and cells[1] == 10)
+    clear(inout ws)
+}
+
+fn collections() {
+    var a = Vec[Box[str]]()
+    insert(inout a, 0, Box.new("abc" + "123"))
+    Vec.insert(inout a, 0, Box.new("hi"))
+    let second = remove(inout a, 1)
+    assert(second.value == "abc123")
+    let first = as_Some(Vec.pop(inout a))
+    assert(first.value == "hi")
+    assert(is_None(pop(inout a)))
+    for i in 0..64 { let end = len(a) insert(inout a, end, Box.new(to_str(i))) }
+    assert(len(a) == 64)
+    truncate(inout a, 3)
+    assert(len(a) == 3)
+    clear(inout a)
+    assert(len(a) == 0)
+    var names = map.new[str, Box[str]]()
+    map.put(inout names, "a", Box.new(to_str(7)))
+    map.put(inout names, "b", Box.new(to_str(8)))
+    let item = as_Some(map.remove(inout names, "a"))
+    assert(item.value == "7")
+    map.clear(inout names)
+    var order = set.new[str]()
+    for i in 0..10 { assert(set.insert(inout order, to_str(i))) }
+    assert(set.remove(inout order, "1"))
+    let snapshot = set.keys(order)
+    assert(len(snapshot) == 9 and snapshot[1] == "2")
+    var s: Set[int] = set.new[int]()
+    var m = map.new[int, int]()
+    var present = buffer(64, false)
+    var count = 0
+    for i in 0..2048 {
+        let k = (i * 17 + i / 11) % 64
+        assert(k >= 0 and k < 64)
+        let had = present[k]
+        if i % 3 == 0 {
+            assert(set.remove(inout s, k) == had)
+            let old = map.remove(inout m, k)
+            assert(is_Some(old) == had)
+            if had { assert(as_Some(old) == k + 42) count -= 1 }
+            present[k] = false
+        } else {
+            assert(set.insert(inout s, k) == not had)
+            map.put(inout m, k, k + 42)
+            if not had { count += 1 }
+            present[k] = true
+        }
+        assert(set.contains(s, k) == present[k])
+        assert(map.contains(m, k) == present[k])
+        assert(set.len(s) == count and len(m) == count)
+    }
+    let keys = map.keys(m)
+    let members = set.keys(s)
+    assert(len(keys) == count and len(members) == count)
+    for i in 0..len(keys) {
+        assert(i < len(members))
+        assert(keys[i] == members[i])
+    }
+    set.clear(inout s)
+    map.clear(inout m)
+    assert(len(s) == 0 and len(m) == 0)
+    assert(set.insert(inout s, 1))
+    map.put(inout m, 1, 42)
+    assert(as_Some(map.remove(inout m, 1)) == 42)
+}
+
+fn main() {
+    trees()
+    callbacks()
+    widgets()
+    collections()
+    println("step29 OK")
+}

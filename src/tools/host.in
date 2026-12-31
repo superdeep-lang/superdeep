@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superdeep · Tool studio</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f4;color:#142c33;margin:0;font:15px/1.5 system-ui}
+header{background:#102e36;color:white;padding:20px 5vw;display:flex;align-items:center;gap:14px}header b{font-size:19px;letter-spacing:-.6px}header span{opacity:.75}
+header small{margin-left:auto;color:#87e6c2}main{margin:48px auto;padding:0 4vw;max-width:1140px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px}
+article,dialog{background:white;border:1px solid #d9e3dd;border-radius:16px;padding:28px}h1{font-size:32px;letter-spacing:-1.2px;margin:0;overflow-wrap:anywhere}
+p{color:#50646b;margin:7px 0 24px}small{font:600 11px ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}button{cursor:pointer;font:inherit;border:0;padding:10px 16px;border-radius:8px;background:#e6ece8;color:inherit}
+nav button{display:block;width:100%;background:transparent;overflow-wrap:anywhere;text-align:left;margin:6px 0;font:15px ui-monospace,monospace}
+nav button[aria-current=true]{background:#d9ede6;color:#005d4b;font-weight:600}aside small{color:#536d6c}iframe{border:0;width:100%;min-height:270px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;color:#1e4744;background:#f2f7f5;border-radius:8px;max-height:340px;overflow:auto}summary{cursor:pointer;padding-top:12px;border-top:1px solid #e0e9e7}
+dialog{color:inherit;width:min(480px,92vw)}dialog::backdrop{background:#0e27317a}#approve{background:#006b59;color:white;margin-left:8px}
+@media(max-width:680px){main{display:block;margin:24px auto}nav{display:flex;overflow:auto;gap:6px;margin-bottom:12px}nav button{width:auto}article{padding:20px}header span{display:none}}
+</style></head><body>
+<header><b>Superdeep</b><span>/ Tool studio</span><small id="status">Connecting</small></header>
+<main><aside><small>Local tools</small><nav aria-label="Tools"></nav></aside>
+<article><h1></h1><p id="about"></p><div id="mount"></div>
+<details><summary>Input and output schemas</summary><pre id="schemas"></pre></details>
+<p id="log" role="status"></p>
+<details id="context" hidden><summary>Proposed context · local only</summary><pre></pre></details>
+</article></main>
+<dialog><h2>Allow this call?</h2><p>Review the exact arguments before this local tool runs.</p><pre id="preview"></pre><button id="deny">Decline</button><button id="approve">Run tool</button></dialog>
+<script>
+"use strict";
+const el=s=>document.querySelector(s), version="2026-07-28", media="text/html;profile=mcp-app";
+let serial=0, frame, selected, initialized=false, ready=false, pending, busy=false, mode="inline";
+function display(next){
+  mode=["inline","fullscreen","pip"].includes(next)?next:"inline";
+  el("article").style.cssText=mode==="inline"?"":mode==="fullscreen"?
+    "position:fixed;inset:0;overflow:auto;z-index:2":"position:fixed;right:16px;bottom:16px;width:min(430px,95vw);max-height:85vh;overflow:auto;z-index:2";
+  if(ready)post(frame,{method:"ui/notifications/host-context-changed",params:{displayMode:mode}});
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!pending)display("inline")});
+async function rpc(method,p={},name){
+  const id=++serial;
+  const headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream","MCP-Protocol-Version":version,"Mcp-Method":method};
+  if(name)headers["Mcp-Name"]=name;
+  const params={...p,_meta:{"io.modelcontextprotocol/protocolVersion":version,"io.modelcontextprotocol/clientCapabilities":{extensions:{"io.modelcontextprotocol/ui":{mimeTypes:[media]}}}}};
+  const res=await fetch("/mcp",{method:"POST",headers,body:JSON.stringify({jsonrpc:"2.0",id,method,params})});
+  if(!res.ok)throw Error("HTTP "+res.status);
+  const answer=await res.json();
+  if(answer.id!==id||answer.jsonrpc!=="2.0"||answer.result?.resultType!=="complete")throw Error(answer.error?.message||"Unconfirmed response");
+  return answer.result;
+}
+const post=(f,m)=>f.contentWindow?.postMessage({jsonrpc:"2.0",...m},"*");
+function reject(){
+  if(pending)post(frame,{id:pending.id,error:{code:-32000,message:"Declined. No tool ran."}});
+  pending=undefined;el("dialog").close();
+}
+el("#deny").onclick=reject;el("dialog").oncancel=e=>{e.preventDefault();reject()};
+el("#approve").onclick=async()=>{
+  if(!pending||busy)return;
+  const call=pending;pending=undefined;busy=true;el("dialog").close();
+  try{
+    if(call.method==="ui/open-link"){
+      window.open(call.params.url,"_blank","noopener,noreferrer");
+      post(frame,{id:call.id,result:{}});return;
+    }
+    if(call.method==="ui/message"){
+      el("#context").hidden=false;el("#context pre").textContent=JSON.stringify(call.params,null,2);
+      post(frame,{id:call.id,result:{}});return;
+    }
+    const result=await rpc("tools/call",call.params,selected.name);
+    post(frame,{id:call.id,result});el("#log").textContent=result.isError?"Tool returned an error":"Call completed";
+  }catch(e){
+    post(frame,{id:call.id,error:{code:-32603,message:"Outcome unknown. Check before retrying."}});
+    el("#log").textContent=e.message;
+  }finally{busy=false}
+};
+addEventListener("message",event=>{
+  const m=event.data;
+  if(!frame||event.source!==frame.contentWindow||event.origin!=="null"||m?.jsonrpc!=="2.0")return;
+  if(m.method==="ui/initialize"&&!initialized&&m.params?.protocolVersion==="2026-01-26"){
+    initialized=true;
+    post(frame,{id:m.id,result:{protocolVersion:"2026-01-26",hostInfo:{name:"Superdeep studio",version:"1"},hostCapabilities:{serverTools:{},serverResources:{},openLinks:{},logging:{},sandbox:{permissions:{},csp:{}}},hostContext:{theme:"light",displayMode:mode,availableDisplayModes:["inline","fullscreen","pip"],toolInfo:{tool:selected}}}});return;
+  }
+  if(m.method==="ui/notifications/initialized"&&initialized&&!ready){
+    ready=true;el("#status").textContent="● Local session";return;
+  }
+  if(!ready)return;
+  if(m.method==="ui/notifications/size-changed"){
+    const h=m.params?.height;if(Number.isFinite(h))frame.height=String(Math.min(4096,Math.max(120,Math.ceil(h))));return;
+  }
+  if(m.method==="notifications/message"){el("#log").textContent=String(m.params?.data??"").slice(0,2048);return}
+  if(!Number.isSafeInteger(m.id)&&typeof m.id!=="string")return;
+  const target=frame,fail=message=>post(target,{id:m.id,error:{code:-32602,message}});
+  if(m.method==="ping"){post(target,{id:m.id,result:{}});return}
+  if(m.method==="ui/request-display-mode"){
+    display(m.params?.mode);post(target,{id:m.id,result:{mode}});return;
+  }
+  if(["tools/list","resources/list","resources/templates/list","resources/read"].includes(m.method)){
+    const uri=m.method==="resources/read"?m.params?.uri:undefined;
+    if(m.method==="resources/read"&&!["ui://superdeep/tools.html","skill://superdeep/using-tools/SKILL.md"].includes(uri))return fail("Resource unavailable");
+    rpc(m.method,uri?{uri}:{},uri).then(result=>post(target,{id:m.id,result}),()=>fail("Read failed"));return;
+  }
+  if(m.method==="ui/update-model-context"){
+    el("#context pre").textContent=JSON.stringify(m.params??{},null,2).slice(0,16384);
+    el("#context").hidden=false;post(target,{id:m.id,result:{}});return;
+  }
+  if(pending||busy)return fail("A call is already under review");
+  if(m.method==="ui/open-link"||m.method==="ui/message"){
+    let params=m.params;
+    if(m.method==="ui/open-link"){
+      let url;try{url=new URL(params.url)}catch{return fail("Invalid link")}
+      if(url.protocol!=="https:"||url.username||url.password)return fail("Expected HTTPS link");
+      params={url:url.href};
+    }else if(params?.role!=="user"||!params.content)return fail("Invalid message");
+    pending={id:m.id,method:m.method,params};
+    el("dialog h2").textContent=m.method==="ui/open-link"?"Open this link?":"Keep this local message?";
+    el("dialog p").textContent="Review the request from the embedded App.";
+    el("#approve").textContent=m.method==="ui/open-link"?"Open link":"Keep message";
+    el("#preview").textContent=JSON.stringify(params,null,2);el("dialog").showModal();el("#deny").focus();return;
+  }
+  if(m.method!=="tools/call"||m.params?.name!==selected.name)return fail("Method or tool unavailable");
+  const args=m.params.arguments;
+  if(!args||Array.isArray(args)||typeof args!=="object")return;
+  pending={id:m.id,method:m.method,params:{name:selected.name,arguments:args}};
+  el("dialog h2").textContent="Allow this call?";el("dialog p").textContent="Review the exact arguments before this local tool runs.";
+  el("#approve").textContent="Run tool";
+  el("#preview").textContent=JSON.stringify(pending.params,null,2);
+  el("dialog").showModal();el("#deny").focus();
+});
+function select(tool,button,html){
+  if(busy||pending)return;
+  if(frame)post(frame,{id:"close",method:"ui/resource-teardown",params:{}});
+  initialized=false;ready=false;selected=tool;
+  display("inline");el("#context").hidden=true;el("#context pre").textContent="";
+  el("h1").textContent=tool.name;el("#about").textContent=tool.description;el("#log").textContent="";
+  el("#schemas").textContent=JSON.stringify({input:tool.inputSchema,output:tool.outputSchema},null,2);
+  for(const b of el("nav").children)b.setAttribute("aria-current",String(button===b));
+  frame=document.createElement("iframe");frame.title=tool.name+" arguments";
+  frame.setAttribute("sandbox","allow-scripts");frame.srcdoc=html;frame.height=String(185+Object.keys(tool.inputSchema.properties).length*104);
+  el("#mount").replaceChildren(frame);
+}
+async function start(){
+  const discovery=await rpc("server/discover");
+  if(!discovery.supportedVersions.includes(version))throw Error("Unsupported protocol");
+  const {tools}=await rpc("tools/list");
+  const uri=tools[0]._meta.ui.resourceUri;
+  if(uri!=="ui://superdeep/tools.html")throw Error("Unexpected UI resource");
+  const {contents}=await rpc("resources/read",{uri},uri);
+  const res=contents.find(x=>x.uri===uri&&x.mimeType===media);
+  if(!res)throw Error("Missing tool view");
+  for(const tool of tools){
+    const button=document.createElement("button");button.textContent=tool.name;
+    button.onclick=()=>select(tool,button,res.text);el("nav").append(button);
+  }
+  el("nav").firstChild.click();
+}
+start().catch(e=>{el("#status").textContent="Unavailable";el("#log").textContent=e.message});
+</script></body></html>

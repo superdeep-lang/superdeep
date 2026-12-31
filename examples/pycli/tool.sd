@@ -1,0 +1,64 @@
+// Select slow jobs in a JSON build report. Include a POSIX checksum in
+// verbose reports so an archived table can be traced to its exact input.
+import std.cli
+import std.fs
+import std.process
+import std.json
+import std.regex
+
+fn report(args: cli.Args) -> Result[str, str] {
+    if len(args.positional) != 1 { return Result.Err("expected a report path") }
+    let path = args.positional[0]
+    if not fs.is_file(path) { return Result.Err("missing report") }
+    let doc = json.parse(read_file(path))?
+    let pattern = regex.compile(args.get("match"))?
+    let threshold = args.number("min")
+    var out = ""
+    if args.enabled("verbose") {
+        var files = Vec[str]()
+        push(inout files, if starts_with(path, "-") { "./" + path } else { path })
+        let sum = process.run("cksum", files)?
+        let end = find(sum.stdout, " ")
+        if sum.code != 0 or end < 1 { return Result.Err("cksum failed") }
+        out += "cksum " + sum.stdout[0..end] + "\n"
+    }
+    if not is_Some(json.kind(doc, 0)) or as_Some(json.kind(doc, 0)) != json.Kind.Array { return Result.Err("expected a JSON array") }
+    // The tape is in preorder. Skip a whole object per iteration.
+    var row = 1
+    while row < len(doc.tape) {
+        let job = json.get(doc, row, "job")
+        let elapsed = json.get(doc, row, "ms")
+        if is_None(job) or is_None(elapsed) { return Result.Err("invalid job") }
+        let name = json.string(doc, as_Some(job))
+        let ms = json.integer(doc, as_Some(elapsed))
+        if is_None(name) or is_None(ms) { return Result.Err("invalid job") }
+        if as_Some(ms) >= threshold and pattern.is_match(as_Some(name)) {
+            out += as_Some(name) + "\t" + to_str(as_Some(ms)) + "\n"
+        }
+        row = doc.tape[row].next
+    }
+    return Result.Ok(out)
+}
+
+fn execute() -> Result[bool, str] {
+    var schema = cli.specs()
+    push(inout schema, cli.flag("verbose", "v"))
+    push(inout schema, cli.text("match", "m", ".*"))
+    push(inout schema, cli.integer("min", "", 0))
+    push(inout schema, cli.text("out", "o", "-"))
+    var argv = Vec[str]()
+    for i in 0..arg_count() { push(inout argv, arg(i)) }
+    let args = cli.parse(schema, argv)?
+    if args.help { print(cli.usage("jobs", schema)) return Result.Ok(true) }
+    let table = report(args)?
+    let dest = args.get("out")
+    if dest == "-" { print(table) }
+    else { let n = fs.write_file(dest, table)? }
+    return Result.Ok(true)
+}
+
+fn main() -> int {
+    let status = execute()
+    if is_Err(status) { write(2, as_Err(status) + "\n") return 2 }
+    return 0
+}

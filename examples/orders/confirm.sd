@@ -1,0 +1,57 @@
+import std.adapter
+import std.env
+import std.ui
+import std.visual
+import std.time
+import std.webdriver
+
+@derive(Json)
+struct Config { browser: str, isolated_ci: bool, origin: str }
+
+fn verify(inout page: ui.Page, origin: str) {
+    ui.set_viewport(inout page, 390, 740)
+    ui.open(inout page, origin + "/")
+    for i in 0..2 {
+        if i == 1 { ui.reload(inout page) }
+        ui.expect_text(inout page, "main", "Order 7 confirmed")
+        ui.expect_accessible(inout page, "#receipt", "status", "Order status")
+        ui.expect_visible(inout page, "#indicator")
+        if page.failed { return }
+        let count = webdriver.send(page.session, "POST", "/execute/sync", "{\"script\":\"return document.querySelectorAll('[role=status]').length\",\"args\":[]}")
+        if is_Err(count) or as_Ok(count) != "1" {
+            page.failed = true
+            page.detail.step = "confirmation count"
+            return
+        }
+        let raw = ui.screenshot(page.session, "#indicator")
+        if is_Err(raw) { page.failed = true page.detail.step = "screenshot" return }
+        let png = visual.decode(as_Ok(raw))
+        if is_Err(png) { page.failed = true page.detail.step = "decode" return }
+        var rgba = Vec[u8]()
+        for j in 0..512 { extend_bytes(inout rgba, "\x00\x80\x40\xff") }
+        let expected = visual.Image(32, 16, byte_string(rgba))
+        let delta = visual.diff(expected, as_Ok(png))
+        if is_Err(delta) or as_Ok(delta).pixels != 0 {
+            page.failed = true
+            page.detail.step = "status color"
+            return
+        }
+    }
+}
+
+fn main() {
+    let q = adapter.request()
+    assert(q.capability == "webdriver")
+    var items = Vec[adapter.Item]()
+    if q.phase == "run" {
+        let cfg = as_Ok(Config.from_json(read_file(as_Ok(env.cwd()) + "/../inputs/ui.json")))
+        for id in q.ids {
+            assert(id == "order")
+            let end = time.monotonic_ns() + (q.timeout_ms - 2000) * 1000000
+            var page = ui.start(q, id, cfg.browser, cfg.isolated_ci, end)
+            verify(inout page, cfg.origin)
+            push(inout items, ui.finish(inout page))
+        }
+    }
+    adapter.reply(q, "superdeep.webdriver/1", move(items))
+}

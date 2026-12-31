@@ -1,0 +1,58 @@
+import std.visual
+
+fn unpack(s: str) -> Result[visual.Image, str] {
+    let payload = visual.base64(s)?
+    return visual.decode(payload)
+}
+
+fn test_base64() {
+    assert(as_Ok(visual.base64("YQ==")) == "a")
+    assert(as_Ok(visual.base64("YWI=")) == "ab")
+    let invalid = ["", "!abc", "AA=x", "AB==", "AAB=", "YQ==YQ==", "YQ="]
+    for s in invalid {
+        assert(is_Err(visual.base64(s)))
+    }
+}
+
+// Two consecutive IDATs. Each row uses a different filter (0 to 4).
+// RGBA byte i in the unfiltered reference is (41*i + 3) mod 256.
+fn test_scanlines() {
+    let valid = as_Ok(visual.base64("iVBORw0KGgoAAAANSUhEUgAAAAIAAAAFCAYAAABvsz2cAAAABElEQVR4nGNgs8N33AAAACdJREFU1gmtW37hpxKjd8ncY0uAgMkDCpgnLdvt/62srIwFxFsCxACeGxHHaVs2UgAAAABJRU5ErkJggg=="))
+    let image = as_Ok(visual.decode(valid))
+    assert(image.width == 2 and image.height == 5 and len(image.rgba) == 40)
+    var i = 0
+    for c in image.rgba {
+        assert(c == (41 * i + 3) % 256)
+        i += 1
+    }
+    for n in 0..len(valid) { assert(is_Err(visual.decode(valid[0..n]))) }
+    assert(is_Err(visual.decode(valid + "tail")))
+    assert(len(valid) > 0)
+    let bad_crc = valid[0..len(valid) - 1] + "!"
+    assert(as_Err(visual.decode(bad_crc)) == "PNG CRC mismatch")
+    assert(as_Err(unpack("iVBORw0KGgoAAAANSUhEUgAAAAIAAAAFCAYAAABvsz2cAAAABElEQVR4nGNgs8N33AAAACdJREFU1gmtW37hpxKjd8ncY0uAgMkDCpgnLdvt/62srIwFxFsCxACeGxHGHlwGxAAAAABJRU5ErkJggg==")) == "PNG Adler mismatch")
+    assert(as_Err(unpack("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAABElEQVR4nGNlw6mDUwAAAAhJREFUYGAAAAAYAAZOQ+YkAAAAAElFTkSuQmCC")) == "unknown PNG filter")
+    assert(as_Err(unpack("iVBORw0KGgoAAAANSUhEUgAAIAEAAAABCAIAAAAW69wJAAAABElEQVR4nGNgs8N33AAAAAhJREFUYGAAAAAEAAHFGymTAAAAAElFTkSuQmCC")) == "unsupported PNG dimensions")
+}
+
+fn test_pixels() {
+    let a = visual.Image(2, 2, "12345678abcdefgh")
+    let b = visual.Image(2, 2, "12345679XXcdefgh")
+    assert(as_Ok(visual.diff(a, a)).pixels == 0)
+    assert(is_Err(visual.diff(a, visual.Image(4, 1, b.rgba))))
+    assert(is_Err(visual.diff(a, visual.Image(2, 2, ""))))
+    let delta = as_Ok(visual.diff(a, b))
+    assert(delta.pixels == 2 and delta.x == 0 and delta.y == 0)
+    assert(delta.width == 2 and delta.height == 2)
+    let mask = as_Ok(visual.decode(delta.mask))
+    let same = "\x13\x17\x22\xff"
+    let changed = "\xff\x20\x60\xff"
+    assert(mask.rgba == same + changed + changed + same)
+}
+
+fn main() {
+    test_base64()
+    test_scanlines()
+    test_pixels()
+    println("step27 pixels OK")
+}

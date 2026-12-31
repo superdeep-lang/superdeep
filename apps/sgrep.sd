@@ -1,0 +1,173 @@
+import std.io
+import std.regex
+import stream
+
+// Compile once and share the read-only query across all file ranges.
+struct Query { fixed: Vec[str], expressions: Vec[regex.Regex] }
+struct Job { text: str, count: bool, output: str, total: int }
+
+fn fixed_scan(text: str, patterns: Vec[str], count: bool, direct: bool, inout output: str) -> int {
+    var matches = 0
+    var start = 0
+    while start < len(text) {
+        var hit = len(text)
+        for pattern in patterns {
+            let pos = find_from(text, pattern, start)
+            if pos >= 0 and pos < hit { hit = pos }
+        }
+        if hit == len(text) { break }
+        var end = find_byte(text, '\n', hit)
+        if end < 0 { end = len(text) }
+        if not count {
+            var left = hit
+            while left > start and text[left - 1] != '\n' { left -= 1 }
+            if direct { println(text[left..end]) }
+            else if end < len(text) { output += text[left..end + 1] }
+            else {
+                output += text[left..end]
+                output += "\n"
+            }
+        }
+        matches += 1
+        start = end + 1
+    }
+    return matches
+}
+
+fn scan(text: str, patterns: Query, count: bool, direct: bool, inout output: str) -> int {
+    let expressions = len(patterns.expressions)
+    if expressions == 0 { return fixed_scan(text, patterns.fixed, count, direct, inout output) }
+    if count and expressions == 1 { return regex.count_lines(patterns.expressions[0], text) }
+    let exact = expressions == 1 and regex.exact_line(patterns.expressions[0])
+    var matches = 0
+    var start = 0
+    while start < len(text) {
+        // Skip complete records that cannot contain the required literal.
+        // Never pass a partial line to the matcher (anchors refer to the line).
+        var hit = start
+        if expressions == 1 {
+            hit = regex.candidate(patterns.expressions[0], text, start)
+            if hit < 0 { break }
+        }
+        var end = find_byte(text, '\n', hit)
+        if end < 0 { end = len(text) }
+        var left = hit
+        if not count or not exact {
+            while left > start and text[left-1] != '\n' { left -= 1 }
+        }
+        for i in 0..expressions {
+            if exact or patterns.expressions[i].matches_line(text, left, end) {
+                if not count {
+                    if direct { println(text[left..end]) }
+                    else if end < len(text) { output += text[left..end + 1] }
+                    else {
+                        output += text[left..end]
+                        output += "\n"
+                    }
+                }
+                matches += 1
+                break
+            }
+        }
+        start = end + 1
+    }
+    return matches
+}
+
+fn search_part(index: int, patterns: Query, inout job: Job) {
+    let text = job.text
+    let count = job.count
+    let n = scan(text, patterns, count, false, inout job.output)
+    job.total = n
+}
+
+// The regular file must stay stable for the duration of the mapping.
+// Split the read-only view once, always on complete line boundaries.
+fn parallel(fd: int, size: int, patterns: Query, count: bool) -> Result[int, str] {
+    let text = read_all(fd)
+    if len(text) != size { return Result.Err("file changed during read") }
+    var jobs = Vec[Job]()
+    var lo = 0
+    for i in 0..worker_count() {
+        if lo >= size { break }
+        var hi = size
+        if i + 1 < worker_count() {
+            let lf = find_byte(text, 10, lo + (size - lo) / (worker_count() - i))
+            if lf >= 0 { hi = lf + 1 }
+        }
+        push(inout jobs, Job(text[lo..hi], count, "", 0))
+        lo = hi
+    }
+    par_for(search_part, patterns, inout jobs)
+    var total = 0
+    for job in jobs {
+        if not count { print(job.output) }
+        total += job.total
+    }
+    if count { println(total) }
+    return Result.Ok(total)
+}
+
+// Keep the streaming path for pipes, small files and one-worker builds.
+fn search(fd: int, patterns: Query, count: bool, size: int) -> Result[int, str] {
+    if size >= 8388608 and worker_count() > 1 { return parallel(fd, size, patterns, count) }
+    var input = stream.Reader(fd, "", "")
+    var matches = 0
+    var unused = ""
+    while true {
+        let text = stream.next(inout input)?
+        if len(text) == 0 { break }
+        matches += scan(text, patterns, count, true, inout unused)
+    }
+    if count { println(matches) }
+    return Result.Ok(matches)
+}
+
+fn run(path: str, patterns: Query, count: bool) -> Result[int,str] {
+    if path == "-" { return search(0, patterns, count, -1) }
+    let fd = io.open(path)?
+    let result = search(fd, patterns, count, file_size(fd))
+    io.finish(fd)
+    return result
+}
+
+fn main() -> int {
+    var count = false
+    var extended = false
+    var start = 0
+    while start < arg_count() {
+        let flag = arg(start)
+        if flag == "-c" { count = true }
+        else if flag == "-E" { extended = true }
+        else if flag == "--" { start += 1 ; break }
+        else { break }
+        start += 1
+    }
+    if arg_count() < start + 2 {
+        write(2, "usage: sgrep [-c] [-E] [--] PATTERN [PATTERN ...] FILE|-\n")
+        return 2
+    }
+    var patterns = Query(Vec[str](), Vec[regex.Regex]())
+    for i in start..arg_count()-1 {
+        if find_byte(arg(i), '\n', 0) >= 0 {
+            write(2, "a pattern cannot contain LF\n")
+            return 2
+        }
+        if extended {
+            match regex.compile(arg(i)) {
+                Ok(r) => { push(inout patterns.expressions, move(r)) }
+                Err(msg) => {
+                    write(2, "invalid regex: " + msg + "\n")
+                    return 2
+                }
+            }
+        } else { push(inout patterns.fixed, arg(i)) }
+    }
+    match run(arg(arg_count()-1), patterns, count) {
+        Err(msg) => {
+            write(2, msg + "\n")
+            return 2
+        }
+        Ok(n) => { return int(n == 0) }
+    }
+}

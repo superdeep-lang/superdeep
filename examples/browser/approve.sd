@@ -1,0 +1,23 @@
+// Run separately after reviewing the candidate and its hash. The QA
+// adapter never calls this program or writes to the baseline directory.
+import std.fs
+import std.crypto
+import std.visual
+
+fn main() {
+    if arg_count() != 4 or arg(0) != "--update-golden" {
+        fail("usage: approve --update-golden CANDIDATE REVIEWED_SHA256 DESTINATION")
+    }
+    let png = read_file(arg(1))
+    let digest = crypto.sha256_hex(png)
+    if digest != arg(2) { fail("reviewed SHA-256 mismatch") }
+    if is_Err(visual.decode(png)) { fail("invalid PNG") }
+    let dst = arg(3)
+    let stage = dst + ".pending"
+    if is_Err(fs.create_sync(stage, png)) { fail("cannot stage approved PNG") }
+    if is_Err(fs.rename(stage, dst)) {
+        fs.remove(stage)
+        fail("cannot publish approved PNG")
+    }
+    println(digest)
+}

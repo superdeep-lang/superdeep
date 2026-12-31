@@ -1,0 +1,62 @@
+struct Box[T] { value: T }
+impl[T] Box[T] {
+    fn get(self) -> T { return self.value }
+    fn set(inout self, x: T) { self.value = x }
+    fn take(move self) -> T { return self.value }
+}
+
+enum Status { Code(int), Missing }
+impl Status {
+    fn label(self) -> str {
+        return match self {
+            Code(n) => { let s = to_str(n) "status " + s },
+            Missing => "absent"
+        }
+    }
+}
+
+struct List { items: Vec[int] }
+impl List {
+    fn count(self) -> int { return len(self.items) }
+    fn add(inout self, x: int) { push(inout self.items, x) }
+    fn finish(move self) -> int { return self.count() }
+}
+
+fn pick[T](opt: Option[T], fallback: T) -> T {
+    return match opt { Some(x) => x, None => fallback }
+}
+
+fn main() {
+    var b = Box(41)
+    b.set(42)
+    assert(b.get() == 42 and b.take() == 42)
+    assert(Box("text").get() == "text")
+    let boxes = [Box(1), Box(2)]
+    let index = 1
+    assert(boxes[index].get() == 2)
+    assert(Status.Code(200).label() == "status 200")
+    assert(Status.Missing.label() == "absent")
+    let n = if true { let t = 20 t + 1 } else { 1 / 0 }
+    let s = match Option.Some(n) { Some(x) => to_str(x * 2), None => "missing" }
+    assert(s == "42" and pick(Option[int].None, 0) == 0)
+    assert(pick(Option.Some("a" + s), "") == "a42")
+    var list = if n > 0 { List(Vec[int]()) } else { List(Vec[int]()) }
+    list.add(n)
+    assert(list.finish() == 1)
+    let opt = Option.Some(Vec[int]())
+    var items = match move(opt) { Some(v) => move(v), None => Vec[int]() }
+    resize(inout items, 10007)
+    let offset = 2
+    let factor = 3
+    par_for(|i| i * factor + offset, inout items)
+    assert(items[10006] == 30020)
+    var dst = buffer(len(items), 0)
+    par_for(|i, inout x| { x = items[i] + offset }, inout dst)
+    assert(dst[0] == 4 and dst[10006] == 30022)
+    assert(to_str(-9223372036854775808) == "-9223372036854775808")
+    assert(to_str(u64(-1)) == "18446744073709551615")
+    assert(to_str(u32(-1)) == "4294967295" and to_str(i32(-7)) == "-7")
+    assert(to_str(2.5) == "2.5" and to_str(f32(1.25)) == "1.25")
+    assert(to_str(true) == "true" and to_str(false) == "false")
+    println("ergonomics OK")
+}

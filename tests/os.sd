@@ -1,0 +1,48 @@
+import std.fs
+import std.env
+import std.path
+import std.time
+import std.process
+
+fn main() {
+    if arg_count() > 0 {
+        print("flushed")
+        process.exit(23)
+    }
+    assert(as_Some(env.get("SDEEP_TEST")) == "hello")
+    assert(is_None(env.get("SDEEP_TEST\0tail")))
+    assert(is_None(env.get("SDEEP_MISSING_7")))
+    let cwd = as_Ok(env.cwd())
+    assert(path.is_absolute(cwd) and not path.is_absolute("a/b"))
+    assert(path.join("x/", "a") == "x/a" and path.join("x", "/b") == "/b")
+    assert(path.dirname("a/b//") == "a" and path.dirname("a") == ".")
+    assert(path.basename("/a/b///") == "b" and path.dirname("/a") == "/")
+    assert(path.extension("a/.bashrc") == "" and path.extension("p/a.tar.gz") == "gz")
+    let dir = path.join(cwd, "sub")
+    assert(is_Ok(fs.mkdir(dir)) and is_Err(fs.mkdir(dir)))
+    let a = path.join(dir, "one\ntwo")
+    let b = path.join(dir, "two")
+    assert(fs.exists(dir) and fs.is_dir(dir) and not fs.is_file(dir))
+    assert(is_Err(fs.write_file(a + "\0", "bad")) and not fs.exists(a))
+    assert(as_Ok(fs.write_file(a, "oldlong")) == 7)
+    assert(as_Ok(fs.write_file(a, "A\0")) == 2)
+    assert(as_Ok(fs.append_file(a, "B")) == 1 and read_file(a) == "A\0B")
+    assert(fs.is_file(a) and not fs.exists(a + "\0"))
+    var data = "x"
+    for i in 0..16 { data = data + data }
+    assert(as_Ok(fs.write_file(a, data)) == 65536)
+    assert(as_Ok(fs.write_file(a, read_file(a))) == 65536 and read_file(a) == data)
+    assert(is_Err(fs.list_dir(a)))
+    let listing = fs.list_dir(dir)
+    let entries = as_Ok(move(listing))
+    assert(len(entries) == 1 and entries[0] == "one\ntwo")
+    assert(is_Err(fs.rename(a, b + "\0")) and fs.exists(a))
+    assert(is_Ok(fs.rename(a, b)) and not fs.exists(a) and fs.exists(b))
+    assert(is_Err(fs.remove(dir)) and is_Ok(fs.remove(b)))
+    assert(is_Ok(fs.remove(dir)) and is_Err(fs.remove(dir)))
+    let before = time.monotonic_ns()
+    time.sleep_ms(2)
+    assert(time.monotonic_ns() - before >= 2000000)
+    assert(time.unix_ms() > 1600000000000)
+    println("OS OK")
+}

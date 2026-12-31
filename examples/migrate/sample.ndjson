@@ -1,0 +1,4 @@
+{"path":"/health","status":200,"latency_ms":2.5}
+{"path":"/api/orders/184","status":200,"latency_ms":63.75}
+{"path":"/api/payments/39","status":503,"latency_ms":210.5}
+{"path":"/api/orders/405","status":404,"latency_ms":200}

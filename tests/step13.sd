@@ -1,0 +1,37 @@
+struct Percent { value: int invariant(value >= 0 and value <= 100) }
+
+pure checked total fn percent(p: Percent) -> int ensures(result >= 0 and result <= 100) {
+    return p.value
+}
+
+checked total fn bump(inout n: int) requires(n < 100) ensures(n == old(n) + 1) {
+    n += 1
+}
+
+verified fn append(inout v: Vec[int], n: int) ensures(len(v) == old(len(v)) + 1) {
+    push(inout v, n)
+}
+
+pure total checked fn steps(n: int) -> int {
+    var i = 0
+    while i < n { i += 1 }
+    return i
+}
+
+fn main() {
+    var n = 98
+    bump(inout n)
+    var data = Vec[int]()
+    append(inout data, n)
+    let p = Percent(n)
+    let values = [0, 1, 2, 3, 4, 5]
+    var factor = 2
+    let twice = |v| v * factor
+    factor = 7
+    let add = |a, b| a + b
+    let total = values.filter(|x| x > 2).map(twice).sum()
+    let words = "abcd"
+    let prefix = "sample-"
+    let label = |x| prefix + x
+    println(percent(p), steps(data[0]), total, twice(5), add(8, 9), words.filter(|b| b >= 99).count(), label("ok"))
+}

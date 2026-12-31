@@ -1,0 +1,411 @@
+// Native orchestration for complete, isolated QA runs. A child must
+// produce a well-formed verdict. Compiler failures never count as kills.
+import std.mutation
+import std.reliability
+import std.crypto
+import std.process
+import std.fs
+import std.json
+
+@derive(Json)
+struct Source { name: str, digest: str, spans: Vec[int] }
+@derive(Json)
+struct Tree { files: Vec[Source] }
+@derive(Json)
+struct Pin { file: str, sha256: str }
+@derive(Json)
+struct Policy {
+    schema: int, baseline: str, baseline_sha256: str, editable: str, min_user_proofs: int,
+    protected: Vec[Pin], mutation: bool, function: str, min_mutants: int, max_survivors: int
+}
+@derive(Json)
+struct Change { file: str, function: str, min_mutants: int, max_survivors: int }
+@derive(Json)
+struct Provider { name: str, file: str, sha256: str }
+@derive(Json)
+struct Receipt { schema: int, provider: str, candidate: str, complete: bool, passed: int, failed: int, skipped: int }
+@derive(Json)
+struct Version { schema: int }
+@derive(Json)
+struct Bundle { schema: int, policy: Policy, additional: Vec[Change], providers: Vec[Provider] }
+@derive(Json)
+struct Old { id: str, identity: str, status: str, token: str }
+@derive(Json)
+struct Previous { records: Vec[Old] }
+@derive(Json)
+struct Evidence { snapshot: Previous }
+
+@derive(Json)
+struct Counts { total: int, discharged: int }
+@derive(Json)
+struct Root { user: Counts, package: Counts, embedded: Counts, error: str }
+@derive(Json)
+struct Identity { id: str, identity: str }
+@derive(Json)
+struct Verdict { status: str, token: str }
+@derive(Json)
+struct Test { case: Identity, result: Verdict }
+@derive(Json)
+struct Report { ok: bool, status: str, tests: Vec[Test], roots: Vec[Root], blockers: Vec[str] }
+@derive(Json)
+struct Mutant {
+    file: str, function: str, line: int, column: int, operator: str,
+    before: str, after: str, status: str, witness: str
+}
+@derive(Json)
+struct Results {
+    generated: int, killed: int, survived: int, invalid: int, timed_out: int, incomplete: int, mutants: Vec[Mutant]
+}
+@derive(Json)
+struct Gate { mode: str, stage: str, proofs: int, passed: int }
+@derive(Json)
+struct Summary {
+    schema: int, kind: str, suite: str, candidate: str, policy: str, ok: bool,
+    status: str, reason: str, gates: Vec[Gate], mutation: Results, outcomes: Vec[str]
+}
+
+struct Options { timeout: int, machine: bool, function: str }
+
+fn number(s: str) -> Result[int, str] {
+    if len(s) == 0 or len(s) > 6 { return Result.Err("expected a positive integer") }
+    for c in s { if not is_digit(c) { return Result.Err("expected a positive integer") } }
+    return Result.Ok(parse_int(s))
+}
+
+fn parse(start: int) -> Result[Options, str] {
+    var o = Options(30000, false, "")
+    var i = start
+    while i < arg_count() {
+        let flag = arg(i)
+        i += 1
+        if flag == "--json" and not o.machine { o.machine = true }
+        else if flag == "--timeout-ms" and i < arg_count() {
+            let t = number(arg(i))?
+            if t < 1 or t > 600000 { return Result.Err("expected 1..600000 timeout ms") }
+            o.timeout = t
+            i += 1
+        } else if flag == "--function" and arg(2) == "--mutate" and i < arg_count() and o.function == "" {
+            o.function = arg(i)
+            i += 1
+        } else { return Result.Err("unexpected campaign argument " + flag) }
+    }
+    return Result.Ok(o)
+}
+
+fn verify_file(file: str, digest: str) -> bool {
+    return fs.is_file(file) and crypto.sha256_hex(read_file(file)) == digest
+}
+
+fn execute(suite: str, o: Options, mode: str, saved: str) -> Result[Report, str] {
+    var args = Vec[str]()
+    push(inout args, "qa")
+    push(inout args, suite)
+    push(inout args, "--isolated")
+    push(inout args, "--json")
+    push(inout args, "--timeout-ms")
+    push(inout args, to_str(o.timeout))
+    if mode != "debug" { push(inout args, "--" + mode) }
+    if saved != "" {
+        push(inout args, "--replay")
+        push(inout args, saved)
+    }
+    let child = process.run_timeout(arg(0), args, o.timeout + 60000)?
+    if child.timed_out { return Result.Err("campaign deadline exceeded") }
+    let parsed = Report.from_json(child.stdout)
+    if is_Err(parsed) { return Result.Err("missing or malformed child report") }
+    let d = as_Ok(move(parsed))
+    let expected = if d.ok { 0 } else if d.status == "failed" { 1 } else { 2 }
+    if child.code != expected or len(d.roots) != 1 { return Result.Err("inconsistent child report") }
+    return Result.Ok(move(d))
+}
+
+fn clean(d: Report) -> Result[int, str] {
+    for t in d.tests {
+        if t.result.status == "skipped" { return Result.Err("unverified skip " + t.case.id) }
+    }
+    for b in d.blockers { return Result.Err(b) }
+    if not d.ok or d.status != "passed" { return Result.Err("case failed or evidence incomplete") }
+    var count = 0
+    for t in d.tests {
+        if t.result.status == "passed" { count += 1 }
+        else if t.result.status != "excluded" { return Result.Err("unexpected outcome " + t.case.id) }
+    }
+    if count < 1 { return Result.Err("no completed tests") }
+    return Result.Ok(count)
+}
+
+fn proofs(d: Report) -> Result[int, str] {
+    if len(d.roots) == 0 { return Result.Err("missing proof roots") }
+    var n = 0
+    for root in d.roots {
+        if root.error != "" { return Result.Err(root.error) }
+        let total = root.user.total + root.package.total + root.embedded.total
+        if total != root.user.discharged + root.package.discharged + root.embedded.discharged {
+            return Result.Err("unresolved static proof")
+        }
+        n += total
+    }
+    return Result.Ok(n)
+}
+
+fn classify(d: Report, count: int, inout row: Mutant) {
+    for r in d.roots {
+        if r.error != "" { row.status = "invalid" row.witness = r.error return }
+    }
+    if len(d.tests) != count or len(d.blockers) != 0 { return }
+    var witness = ""
+    for t in d.tests {
+        if t.result.status == "timed_out" { row.status = "timed_out" row.witness = t.case.id return }
+        if t.result.status == "failed" { if witness == "" { witness = t.case.id } }
+        else if t.result.status != "passed" { return }
+    }
+    if d.ok and witness == "" { row.status = "survived" }
+    else if not d.ok and witness != "" { row.status = "killed" row.witness = witness }
+}
+
+fn mutate(suite: str, target: str, function: str, tree: Tree, o: Options, count: int, inout results: Results) -> Result[bool, str] {
+    for src in tree.files {
+        if src.name != target { continue }
+        let path = arg(1) + "/" + target
+        if not verify_file(path, src.digest) { return Result.Err("source snapshot changed") }
+        let original = read_file(path)
+        let changes = mutation.sites(original, src.spans, function)
+        if len(changes) < 1 or len(changes) > 512 { return Result.Err("expected 1..512 mutation sites") }
+        for site in changes {
+            let mutant = mutation.apply(original, site)
+            let size = fs.write_file(path, mutant)?
+            if size != len(mutant) { return Result.Err("short mutant write") }
+            let child = execute(suite, o, "debug", "")
+            let restored = fs.write_file(path, original)?
+            if restored != len(original) { return Result.Err("short restore") }
+            var row = Mutant(target, site.function, site.line, site.column, site.operator, site.before, site.after, "incomplete", "")
+            if is_Ok(child) { classify(as_Ok(move(child)), count, inout row) }
+            else {
+                row.witness = as_Err(child)
+                if row.witness == "campaign deadline exceeded" { row.status = "timed_out" }
+            }
+            if row.status == "killed" { results.killed += 1 }
+            else if row.status == "survived" { results.survived += 1 }
+            else if row.status == "invalid" { results.invalid += 1 }
+            else if row.status == "timed_out" { results.timed_out += 1 }
+            else { results.incomplete += 1 }
+            push(inout results.mutants, move(row))
+            results.generated += 1
+        }
+        if results.generated != results.killed + results.survived {
+            return Result.Err("incomplete mutation evidence")
+        }
+        return Result.Ok(true)
+    }
+    return Result.Err("target is not a loaded source")
+}
+
+// Schema 1 remains the one-file policy. Schema 2 wraps it with an
+// explicit per-source mutation budget and reviewed provider receipts.
+fn bundle(text: str) -> Result[Bundle, str] {
+    let v = Version.from_json(text)?
+    if v.schema == 1 {
+        let old = Policy.from_json(text)?
+        return Result.Ok(Bundle(1, move(old), Vec[Change](), Vec[Provider]()))
+    }
+    if v.schema != 2 { return Result.Err("unknown repair schema") }
+    let b = Bundle.from_json(text)?
+    if not b.policy.mutation or b.policy.min_user_proofs < 1 or len(b.additional) < 1 or len(b.additional) > 15 or len(b.providers) < 1 or len(b.providers) > 32 {
+        return Result.Err("incomplete multi-file policy")
+    }
+    return Result.Ok(move(b))
+}
+fn approve(b: Bundle, tree: Tree, suite: str, candidate: str) -> Result[bool, str] {
+    for change in b.additional {
+        if change.file == "" or change.file == suite or change.file == b.policy.editable or change.min_mutants < 1 or change.max_survivors < 0 or change.max_survivors > change.min_mutants {
+            return Result.Err("invalid additional change")
+        }
+        var copies = 0
+        for item in b.additional { if item.file == change.file { copies += 1 } }
+        if copies != 1 { return Result.Err("duplicate change") }
+        var present = false
+        for src in tree.files { if src.name == change.file { present = true } }
+        if not present { return Result.Err("missing additional source") }
+    }
+    for provider in b.providers {
+        var copies = 0
+        for item in b.providers { if item.name == provider.name or item.file == provider.file { copies += 1 } }
+        if copies != 1 or provider.name == "" or not fs.is_file(provider.file) { return Result.Err("invalid provider") }
+        let input = read_file(provider.file)
+        if crypto.sha256_hex(input) != provider.sha256 { return Result.Err("provider digest mismatch") }
+        let receipt = Receipt.from_json(input)?
+        if receipt.schema != 1 or receipt.candidate != candidate or receipt.provider != provider.name or not receipt.complete or receipt.passed < 1 or receipt.failed != 0 or receipt.skipped != 0 {
+            return Result.Err("incomplete provider evidence")
+        }
+    }
+    if b.policy.schema != 1 or b.policy.min_user_proofs < 0 or b.policy.editable == suite or b.policy.editable == "" { return Result.Err("invalid editable source") }
+    if b.policy.mutation and (b.policy.min_mutants < 1 or b.policy.max_survivors < 0 or b.policy.max_survivors > b.policy.min_mutants) {
+        return Result.Err("invalid mutation thresholds")
+    }
+    var seen = false
+    for pin in b.policy.protected {
+        if pin.file == b.policy.editable { return Result.Err("editable source is protected") }
+        for change in b.additional { if pin.file == change.file { return Result.Err("editable source is protected") } }
+        if not verify_file(pin.file, pin.sha256) { return Result.Err("protected input changed " + pin.file) }
+    }
+    for src in tree.files {
+        if not verify_file(src.name, src.digest) or not verify_file(arg(1) + "/" + src.name, src.digest) { return Result.Err("source snapshot changed") }
+        if src.name == b.policy.editable { seen = true continue }
+        var editable = false
+        for change in b.additional { if src.name == change.file { editable = true } }
+        if editable { continue }
+        var pinned = false
+        for pin in b.policy.protected { if pin.file == src.name and pin.sha256 == src.digest { pinned = true } }
+        if not pinned { return Result.Err("unprotected source " + src.name) }
+    }
+    if not seen { return Result.Err("missing editable source") }
+    return Result.Ok(true)
+}
+
+fn inventory(d: Report, prior: Previous, replaying: bool) -> Result[int, str] {
+    let count = clean(d)?
+    if len(d.tests) != len(prior.records) { return Result.Err("test inventory changed") }
+    var failures = 0
+    for old in prior.records {
+        if old.status == "failed" {
+            if old.token == "" { return Result.Err("missing counterexample " + old.id) }
+            failures += 1
+        } else if old.status != "passed" { return Result.Err("baseline contains incomplete case " + old.id) }
+        var found = false
+        for t in d.tests {
+            if t.case.id != old.id { continue }
+            found = true
+            if t.case.identity != old.identity { return Result.Err("test identity changed " + old.id) }
+            if replaying and old.status == "failed" and t.result.token != old.token { return Result.Err("lost counterexample " + old.id) }
+        }
+        if not found { return Result.Err("missing baseline case " + old.id) }
+    }
+    if failures < 1 or count != (if replaying { failures } else { len(prior.records) }) { return Result.Err("incomplete repair run") }
+    return Result.Ok(count)
+}
+
+fn repair(suite: str, o: Options, tree: Tree, inout summary: Summary) -> Result[bool, str] {
+    summary.policy = arg(5)
+    if not fs.is_file(arg(4)) { return Result.Err("missing policy") }
+    let policy = read_file(arg(4))
+    if crypto.sha256_hex(policy) != summary.policy { return Result.Err("policy digest mismatch") }
+    let b = bundle(policy)?
+    let trusted = approve(b, tree, summary.suite, summary.candidate)?
+    if not fs.is_file(b.policy.baseline) { return Result.Err("missing baseline") }
+    let original = read_file(b.policy.baseline)
+    if crypto.sha256_hex(original) != b.policy.baseline_sha256 { return Result.Err("baseline digest mismatch") }
+    let saved = Evidence.from_json(original)?
+    let path = arg(1) + "/../counterexample.json"
+    let written = fs.create_sync(path, original)?
+    if written != len(original) { return Result.Err("short baseline copy") }
+    let modes = ["debug", "fast", "release"]
+    for mode in modes {
+        let replayed = execute(suite, o, mode, path)?
+        let count = inventory(replayed, saved.snapshot, true)?
+        let n = proofs(replayed)?
+        for root in replayed.roots {
+            if root.user.discharged < b.policy.min_user_proofs { return Result.Err("user proof count below baseline") }
+        }
+        push(inout summary.gates, Gate(mode, "replay", n, count))
+        let all = execute(suite, o, mode, "")?
+        let total = inventory(all, saved.snapshot, false)?
+        let checks = proofs(all)?
+        for root in all.roots {
+            if root.user.discharged < b.policy.min_user_proofs { return Result.Err("user proof count below baseline") }
+        }
+        push(inout summary.gates, Gate(mode, "full", checks, total))
+    }
+    if b.policy.mutation {
+        let complete = mutate(suite, b.policy.editable, b.policy.function, tree, o, len(saved.snapshot.records), inout summary.mutation)?
+        if summary.mutation.generated < b.policy.min_mutants { return Result.Err("mutation inventory below baseline") }
+        if summary.mutation.survived > b.policy.max_survivors { return Result.Err("new surviving mutants") }
+    }
+    for change in b.additional {
+        let prior = summary.mutation.generated
+        let survived = summary.mutation.survived
+        let checked = mutate(suite, change.file, change.function, tree, o, len(saved.snapshot.records), inout summary.mutation)?
+        if summary.mutation.generated - prior < change.min_mutants or summary.mutation.survived - survived > change.max_survivors { return Result.Err("additional mutation threshold") }
+    }
+    if not verify_file(arg(4), summary.policy) or not verify_file(b.policy.baseline, b.policy.baseline_sha256) { return Result.Err("repair inputs changed") }
+    return approve(b, tree, summary.suite, summary.candidate)
+}
+
+fn drive(tree: Tree, o: Options, inout summary: Summary) -> Result[bool, str] {
+    let suite = arg(1) + "/" + summary.suite
+    if arg(2) == "--verify-repair" { return repair(suite, o, tree, inout summary) }
+    if arg(2) == "--mutate" {
+        let control = execute(suite, o, "debug", "")?
+        let total = clean(control)?
+        if total != len(control.tests) { return Result.Err("incomplete control") }
+        let verified_count = proofs(control)?
+        push(inout summary.gates, Gate("debug", "control", verified_count, total))
+        let complete = mutate(suite, arg(4), o.function, tree, o, total, inout summary.mutation)?
+        return Result.Ok(summary.mutation.survived == 0)
+    }
+    let trials = number(arg(4))?
+    let k = number(arg(5))?
+    if trials < 1 or trials > 1000 or k < 1 or k > trials { return Result.Err("require 1 <= k <= trials <= 1000") }
+    for i in 0..trials {
+        let d = execute(suite, o, "debug", "")?
+        let n = proofs(d)?
+        if len(d.blockers) > 0 or len(d.tests) == 0 { return Result.Err("blocked trial") }
+        for t in d.tests {
+            if t.result.status != "passed" and t.result.status != "failed" { return Result.Err("incomplete trial " + t.case.id) }
+        }
+        push(inout summary.outcomes, d.status)
+    }
+    for status in summary.outcomes { if status != "passed" { return Result.Ok(false) } }
+    return Result.Ok(true)
+}
+
+fn finish(s: Summary, machine: bool) -> int {
+    var stats = "null"
+    if s.kind == "trials" and s.reason == "" {
+        var c = 0
+        for status in s.outcomes { if status == "passed" { c += 1 } }
+        let result = as_Ok(reliability.estimate(len(s.outcomes), c, parse_int(arg(5))))
+        stats = result.to_json()
+        if not machine { println(f"pass@{result.k} {result.pass_at_k}  pass^{result.k} {result.pass_power_k}  {c}/{result.trials} passed") }
+    }
+    if machine {
+        let text = s.to_json()
+        assert(len(text) > 0)
+        println(text[0..len(text) - 1] + ",\"reliability\":" + stats + "}")
+    } else {
+        println(f"{s.kind} {s.status} {s.reason}")
+        for g in s.gates { println(f"  {g.mode} {g.stage}  {g.passed} passed  {g.proofs} proofs") }
+        for row in s.mutation.mutants {
+            println(f"{row.file}:{row.line}:{row.column} {row.function} {row.operator} {row.before} -> {row.after}  {row.status} {row.witness}")
+        }
+        if s.mutation.generated > 0 { println(f"{s.mutation.generated} generated, {s.mutation.killed} killed, {s.mutation.survived} survived, {s.mutation.invalid} invalid, {s.mutation.timed_out} timed out, {s.mutation.incomplete} incomplete") }
+    }
+    if s.status == "incomplete" { return 22 }
+    return if s.ok { 20 } else { 21 }
+}
+
+fn campaign(tree: Tree) -> int {
+    let start = if arg(2) == "--mutate" { 5 } else { 6 }
+    if len(tree.files) < 1 or arg_count() < start { write(2, "missing campaign arguments") return 22 }
+    let parsed = parse(start)
+    if is_Err(parsed) { write(2, as_Err(parsed)) return 22 }
+    let o = as_Ok(move(parsed))
+    let flag = arg(2)
+    assert(len(flag) >= 2)
+    let empty = Results(0, 0, 0, 0, 0, 0, Vec[Mutant]())
+    var inputs = ""
+    for file in tree.files { inputs += json.quote(file.name) + file.digest }
+    var summary = Summary(1, flag[2..len(flag)], tree.files[0].name, crypto.sha256_hex(inputs), "", false, "incomplete", "", Vec[Gate](), move(empty), Vec[str]())
+    let result = drive(tree, o, inout summary)
+    if is_Err(result) { summary.reason = as_Err(result) }
+    else {
+        summary.ok = as_Ok(result)
+        summary.status = if summary.ok { "passed" } else { "failed" }
+    }
+    return finish(summary, o.machine)
+}
+
+fn main() -> int {
+    let tree = Tree.from_json(stdin())
+    if is_Err(tree) { write(2, "invalid or excessive source inventory") return 22 }
+    return campaign(as_Ok(move(tree)))
+}

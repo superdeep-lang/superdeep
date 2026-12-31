@@ -1,0 +1,122 @@
+import "../sdeepdb/frame.sd"
+import "../sdeepdb/index.sd"
+
+// Length-prefixed binary fields. A colon, newline or NUL in TEXT is data.
+pub verified fn field(value: str) -> str { return to_str(len(value)) + ":" + value }
+
+pub verified fn encode(values: Vec[str]) -> str {
+    var s = ""
+    for i in 0..len(values) { s += field(values[i]) }
+    return s
+}
+
+pub verified fn decode(s: str) -> Vec[str] {
+    var values = Vec[str]()
+    var i = 0
+    while i >= 0 and i < len(s) {
+        let first = i
+        var n = 0
+        while i >= 0 and i < len(s) and is_digit(s[i]) {
+            n = 10 * n + s[i] - '0'
+            if n > 4294967295 { fail("corrupt record length") }
+            i += 1
+        }
+        if i == first or i < 0 or i >= len(s) or s[i] != ':' { fail("corrupt record") }
+        i += 1
+        if i < 0 or n < 0 or i > len(s) or n > len(s) - i { fail("truncated record") }
+        let end = i + n
+        if i >= 0 and i <= end and end <= len(s) {
+            push(inout values, s[i..end])
+        } else { fail("invalid slice") }
+        i += n
+    }
+    return move(values)
+}
+
+pub verified fn cell(v: Vec[str], i: int) -> str {
+    if i >= 0 and i < len(v) { return v[i] }
+    fail("bad column offset")
+}
+
+pub verified fn position(v: Vec[str], name: str) -> int {
+    for i in 0..len(v) { if v[i] == name { return i } }
+    return -1
+}
+
+pub verified fn replace(inout v: Vec[str], i: int, value: str) {
+    if i >= 0 and i < len(v) {
+        v[i] = value
+    } else { fail("bad column offset") }
+}
+
+pub verified fn cmp(kind: str, a: str, b: str) -> int {
+    if kind == "int" {
+        let x = parse_int(a)
+        let y = parse_int(b)
+        if x == y { return 0 }
+        return if x < y { -1 } else { 1 }
+    }
+    if kind == "float" {
+        let x = as_Some(try_float(a))
+        let y = as_Some(try_float(b))
+        if x == y { return 0 }
+        return if x < y { -1 } else { 1 }
+    }
+    return compare(a, b)
+}
+
+pub struct Hit { sort_key: str, text: str }
+
+pub verified fn ordered(inout hits: Vec[Hit], hit: Hit, kind: str, descending: bool) {
+    var lo = 0
+    var hi = len(hits)
+    while lo < hi {
+        invariant(0 <= lo and lo <= hi and hi <= len(hits))
+        let mid = lo + (hi - lo) / 2
+        let diff = cmp(kind, hits[mid].sort_key, hit.sort_key)
+        if diff == 0 or (diff > 0) == descending { lo = mid + 1 }
+        else { hi = mid }
+    }
+    var next = hit
+    while lo >= 0 and lo < len(hits) {
+        next = replace_at(inout hits, lo, next)
+        lo += 1
+    }
+    push(inout hits, next)
+}
+
+pub verified fn render(hits: Vec[Hit], limit: int) -> str {
+    var text = ""
+    for i in 0..len(hits) {
+        if i >= limit { break }
+        text += hits[i].text
+        text += "\n"
+    }
+    return text
+}
+
+// One outer sdeepdb WAL frame commits the entire catalog and row set.
+// Secondary keys are part of the same image, never a separate commit.
+pub verified fn image(rows: Vec[index.Row]) -> str {
+    var data = ""
+    for i in 0..len(rows) {
+        let r = rows[i]
+        if r.live { frame.encode(inout data, r.key, r.value, true) }
+    }
+    return data
+}
+
+pub verified fn restore(data: str) -> Vec[index.Row] {
+    var rows = Vec[index.Row]()
+    var i = 0
+    while i < len(data) {
+        match frame.decode(data, i) {
+            Some(item) => {
+                index.apply(inout rows, index.Row(item.key, item.value, item.live))
+                i = item.next
+            }
+            None => { fail("corrupt SQL image") }
+        }
+    }
+    return move(rows)
+}

@@ -1,0 +1,1893 @@
+{
+  "cpu": "Apple M4 Max",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.8 (main, Dec  6 2024, 19:42:06) [Clang 18.1.8 ]",
+  "rounds": 31,
+  "seed": 129442,
+  "compiler_sha256": "fdb0f3710aa02e04d320996fe4ff6a10853373edd2cb760587443800221b79c7",
+  "versions": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "rustc": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "sdeep": "sdeep 0.2.0"
+  },
+  "sources_sha256": {
+    "bench/apps.py": "f8b4f929f5e734db1f46df7f33551a6c516d856a856f843844c338f0bf8c36da",
+    "bench/step4.py": "6972a13aea3b9e964550d0fb96c5ae6b15ca74d474a2394548b39609af17a582",
+    "bench/energy.sd": "1c909925004b70e360c6d1e6fdeda26dc1f5436bc05002b47674b95e29c16189",
+    "bench/particles.sd": "6addb8655dccc75f832a576ab0572cb7435d3ad55defcbbb773051d8fecddd9a",
+    "bench/particles.c": "8ebb1179a201c9867c8d107d4554571455dc0323f1e7920332a363dc29e83f58",
+    "bench/particles.rs": "ded3ae757f23e618308e01920f809f8226f3d0cee308682cbfd6e5b14d5e8961",
+    "bench/onebrc.rs": "9c1aaca9e778f6e8b2de54d28a0a08393eb4ef43718a8eaf6694e6ecf3c5c966",
+    "bench/onebrc_parallel.rs": "bf8f55c52cd71bf2676796f1a1a4483fe33be6c5789dce2c89bb144a2ebb5767",
+    "apps/onebrc.sd": "9ab1dded5c26fbd1e85467fa9a75de904769b17d52741d40e2df3db0f738eece",
+    "apps/sgrep.sd": "0e8fb2c10bdecc9349a0d0b834800013276de2b1654c22a251e1c19b32fe8a14",
+    "apps/stream.sd": "bb743bc93bc728aef15027155dd590c7c7693fbcd639bf5596663b8b0a81704f",
+    "std/core.sd": "de41dfd14fecf7ea15ce07970734949c7f378ff97bebf7f07d4b0bf1100385b7",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "src/abi.rs": "8042539c591ae00157150674254ac429c6220480b271142fedcafc2bee649212",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds.rs": "ad220ea16b9fc5cb28f18764e07bb8e5558dc6b1eedc76531cfd32a731e4049f",
+    "src/cache.rs": "d029e23397ff28f4ca30e838147578e128b040e1f351025f86d59688c36d93e2",
+    "src/check.rs": "2af0e25d324782a8c70ebf8dba4b4ec46d8e2ba2a2558b3b186d5ef437313b53",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "72a5b11f9749628f1ba97914b3325b9af246274c897594dd358eee1aa7a7e199",
+    "src/codegen/target.rs": "cc9558c4c2eb373657013c2425ba0d3d0cf975e7268bbe7d0b5c459feaea849c",
+    "src/codegen/values.rs": "3a413f3d5df19075c1f7f5108cb626465b6ca1fa0ea26b57ede1909d374822d3",
+    "src/codegen/vector.rs": "7b866883062a218e5aa6b720afb782b462856967d344f8573b7574b4415ee800",
+    "src/codegen.rs": "f5296f0c94a1b41408c8a03b2954115a5942977f4bf6877a84488be7ce3a1d8a",
+    "src/ctypes.py.in": "35e11d7acb285343b510fbafdfff8861b99df2d379d92453f5661770eb81681e",
+    "src/lib.rs": "c96f21355bc7e7788cc84d08feca854b5f442c7b8d49af1bc9e50dbc4ef3f005",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules/infer.rs": "0b7322a157593fd6e44ccecfb293852680bcb9156e55d687ab6e077873f9a6ec",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules.rs": "e125a31070eccafb401843dd9e634fa454bf175fe551ed73c7c01a237037c9f7",
+    "src/pipeline.rs": "c61916087070c6112c77e665aa9a4178f940dae64fcaa031534be811b93b706f",
+    "src/report.rs": "e141974c9ecdb82b3dbeeadf07afc122a51625934ac545c50a7157b3bb487010",
+    "src/runtime.ll": "26f1520666ed7c3384889f74e6d832497a84ae58ec29c1f1eb9216d5a1df9e01",
+    "src/sdir/template.rs": "8b868c28e06f978103fe11437bfcbab95ce0e244192097ee3b2873f060d1f2e8",
+    "src/sdir.rs": "64fef70b71abfb30d8cb03ead17e204cf945e159f99b95a2ad4e23692f04a860",
+    "src/ssa.rs": "ba016989b9ce0c3b198eec1f5095e2fbbf4e7ca885f712f4dd8beb2c50bdd167",
+    "src/syntax.rs": "153be51b40bcd129e4e0cb990346ad83764782bef0172892dbd303ab42af23e1",
+    "build.rs": "671abfdfb07e98de4393f7dce50a50f8593567314e1842dbf5edd8c4d4d1b53a",
+    "Cargo.toml": "f7e4e1aedd27f28138864313765e13116e91db01ab6cab18e96f67557fbd9581",
+    "Cargo.lock": "bc87735c20087f0bfb5fa2478669e9a17399cd5357f4d3caf3a0e2eece4e1ae6"
+  },
+  "simd": {
+    "asm_sha256": "127d1ea2714597e2a6e3055e17bf777d27c0e0711bdb71b75c171a940eda7d80",
+    "architecture": "arm64",
+    "vector_update_blocks": [
+      {
+        "function": "par.step",
+        "block": "LBB7_3",
+        "fadd_2d": 4
+      },
+      {
+        "function": "main",
+        "block": "LBB8_87",
+        "fadd_2d": 4
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "onebrc": "b7665ee3a7a732671340625870a9a5beb9d0d71d651b0392e0c5d3ee57e01237",
+    "rust-default": "c3345b80b11d3554ca5433118d67c638ba4aedefa18de7a12f99ee5d0757a124",
+    "rust-fast": "e98522e65504e5a1df7814b9ebc802db727c52eb947e4e7af06a66672b207f9a",
+    "particles": "08830074ba11ffa6c659b3b93243a802fea83d63aa0638fe27bc1b48b43b76d3",
+    "particles-c": "db92645fcff03f2a05bf52ff0b2da6c46458bb74fdc22b4337c8f5ba4f47b3aa",
+    "particles-rust": "0055cd00ac3d51c093fb7ea55341c68cc31c291e0db6eec5766d1d14cb65a62c",
+    "libenergy.dylib": "144469e89f2a4ec7944c8cf317c940ef5790867f0481ed090f1660c4f3086dd9",
+    "energy.py": "a1dc15d85401dfdfdf9b1435f55ad88bb22db81902fda0ca65895de60d906874"
+  },
+  "station_bytes": 14404920,
+  "station_sha256": "88ceccf4fbe69a5e4819036c73eeeeeabac39a804529c309113a71945a68c782",
+  "onebrc": {
+    "reference": "Superdeep",
+    "median_ms": {
+      "Superdeep": 4.518417,
+      "Rust standard": 5.758584,
+      "Rust same hash": 4.969417
+    },
+    "samples_ns": {
+      "Superdeep": [
+        5360667,
+        4818417,
+        5010083,
+        4558375,
+        4558959,
+        4397125,
+        4486083,
+        4274083,
+        4446666,
+        4544208,
+        4422250,
+        4456583,
+        4647041,
+        4623083,
+        4469042,
+        4443916,
+        4328250,
+        4352167,
+        4485834,
+        4425541,
+        4358333,
+        4662459,
+        4356000,
+        4813958,
+        4536750,
+        4303125,
+        4657042,
+        4781417,
+        4518417,
+        4606875,
+        4568667
+      ],
+      "Rust standard": [
+        8014459,
+        6583167,
+        5990583,
+        5786333,
+        5745208,
+        5667042,
+        5915542,
+        5836125,
+        5758584,
+        5691250,
+        5574709,
+        5765875,
+        5671458,
+        5951917,
+        5774250,
+        5795541,
+        5520792,
+        5388834,
+        5691958,
+        5690625,
+        5753292,
+        5608708,
+        5546208,
+        5764584,
+        5915958,
+        5965500,
+        6025709,
+        5786250,
+        5431875,
+        5701500,
+        5698333
+      ],
+      "Rust same hash": [
+        6102667,
+        5253292,
+        4943458,
+        4989583,
+        4932917,
+        5075750,
+        4951167,
+        5039125,
+        4988084,
+        5106792,
+        5322708,
+        4977041,
+        5105917,
+        4900500,
+        4966958,
+        4877166,
+        4908375,
+        5091959,
+        4779958,
+        4818375,
+        4980333,
+        4806208,
+        4901458,
+        4969417,
+        4893167,
+        4966000,
+        4972042,
+        4984167,
+        4902917,
+        4728125,
+        5123000
+      ]
+    },
+    "paired_bootstrap_95": {
+      "Rust standard": [
+        1.251300284900285,
+        1.2950340772165034
+      ],
+      "Rust same hash": [
+        1.0810653642653643,
+        1.1192747555134566
+      ]
+    },
+    "order": [
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Superdeep",
+        "Rust same hash"
+      ],
+      [
+        "Superdeep",
+        "Rust same hash",
+        "Rust standard"
+      ],
+      [
+        "Rust same hash",
+        "Rust standard",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Superdeep",
+        "Rust same hash"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust same hash",
+        "Rust standard",
+        "Superdeep"
+      ],
+      [
+        "Rust same hash",
+        "Superdeep",
+        "Rust standard"
+      ],
+      [
+        "Rust same hash",
+        "Rust standard",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Superdeep",
+        "Rust same hash"
+      ],
+      [
+        "Superdeep",
+        "Rust same hash",
+        "Rust standard"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Superdeep",
+        "Rust same hash"
+      ],
+      [
+        "Rust same hash",
+        "Superdeep",
+        "Rust standard"
+      ],
+      [
+        "Superdeep",
+        "Rust same hash",
+        "Rust standard"
+      ],
+      [
+        "Superdeep",
+        "Rust same hash",
+        "Rust standard"
+      ],
+      [
+        "Rust same hash",
+        "Superdeep",
+        "Rust standard"
+      ],
+      [
+        "Rust same hash",
+        "Rust standard",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Superdeep",
+        "Rust same hash"
+      ],
+      [
+        "Rust standard",
+        "Superdeep",
+        "Rust same hash"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust same hash",
+        "Rust standard",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust same hash",
+        "Superdeep",
+        "Rust standard"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Rust standard",
+        "Rust same hash",
+        "Superdeep"
+      ],
+      [
+        "Superdeep",
+        "Rust same hash",
+        "Rust standard"
+      ],
+      [
+        "Superdeep",
+        "Rust same hash",
+        "Rust standard"
+      ],
+      [
+        "Rust same hash",
+        "Rust standard",
+        "Superdeep"
+      ]
+    ],
+    "output_sha256": "23e9f8937915a78b4f832b0365cee5a79837d04cd26fc44b66c2ec528296cc8b"
+  },
+  "particle_input": {
+    "rows": 1000000,
+    "steps": 64,
+    "checksum": 4938838784
+  },
+  "particles": {
+    "reference": "Superdeep serial",
+    "median_ms": {
+      "Superdeep AoS": 63.980167,
+      "Superdeep growing": 34.77375,
+      "Superdeep serial": 31.248458,
+      "Superdeep parallel": 26.36275,
+      "C serial": 18.880375,
+      "C parallel": 14.071,
+      "Rust serial": 18.988666,
+      "Rust parallel": 14.907625
+    },
+    "samples_ns": {
+      "Superdeep AoS": [
+        63810541,
+        63589791,
+        63640042,
+        64039792,
+        64415292,
+        63752416,
+        63537792,
+        64273000,
+        63899667,
+        63753416,
+        63980167,
+        63650333,
+        63335958,
+        63163000,
+        63305208,
+        64984875,
+        65013167,
+        65089125,
+        64434791,
+        63337208,
+        64532541,
+        63418125,
+        64606042,
+        63688292,
+        66798958,
+        64897875,
+        64219875,
+        63707875,
+        64163542,
+        64514750,
+        65131042
+      ],
+      "Superdeep growing": [
+        34333250,
+        34823709,
+        34496333,
+        35133625,
+        34463084,
+        34773750,
+        34178708,
+        34944875,
+        34285708,
+        33759333,
+        34228125,
+        34353042,
+        34836209,
+        33978625,
+        33798917,
+        35545625,
+        34966417,
+        35488083,
+        35150333,
+        34600750,
+        34757209,
+        34919375,
+        34993875,
+        34171125,
+        34758666,
+        35575583,
+        35190875,
+        35172667,
+        34860750,
+        34484667,
+        35244959
+      ],
+      "Superdeep serial": [
+        30037458,
+        30804916,
+        31396458,
+        31476208,
+        30909500,
+        31611333,
+        30779666,
+        31126792,
+        31248458,
+        31005917,
+        30966584,
+        30786375,
+        30750625,
+        31084917,
+        31248791,
+        31799042,
+        31417209,
+        30804333,
+        31512584,
+        31653291,
+        31052750,
+        30511459,
+        31766334,
+        31315333,
+        32257000,
+        31263542,
+        31374292,
+        30932959,
+        31588500,
+        31333667,
+        31169875
+      ],
+      "Superdeep parallel": [
+        26242708,
+        25899958,
+        27454792,
+        26577125,
+        26198959,
+        26841250,
+        26428625,
+        25655125,
+        25959458,
+        26386583,
+        25896875,
+        26635250,
+        25935083,
+        26494958,
+        26152292,
+        25939750,
+        27011792,
+        27489083,
+        26628167,
+        25588875,
+        26688584,
+        26169916,
+        27374083,
+        25911000,
+        26362750,
+        27088000,
+        25631750,
+        25921750,
+        26814000,
+        27205334,
+        26240500
+      ],
+      "C serial": [
+        18519042,
+        19010250,
+        18649583,
+        18634875,
+        18442500,
+        18929792,
+        18440917,
+        18852709,
+        18880375,
+        19026708,
+        18393541,
+        18853500,
+        18392375,
+        18922791,
+        18652250,
+        18915375,
+        18971000,
+        19081375,
+        18938167,
+        19114458,
+        18476000,
+        19108416,
+        18760542,
+        18472125,
+        19251792,
+        19398583,
+        19168792,
+        18501292,
+        18713625,
+        19321792,
+        19468334
+      ],
+      "C parallel": [
+        13628625,
+        13802208,
+        14315125,
+        14721625,
+        14237333,
+        13356959,
+        13533375,
+        14051042,
+        14071000,
+        13851958,
+        13603042,
+        13929292,
+        14210125,
+        14241167,
+        13256125,
+        14654166,
+        14633250,
+        14258958,
+        14114791,
+        14080125,
+        13663125,
+        14175917,
+        14241792,
+        13731209,
+        14179250,
+        14889708,
+        13775375,
+        13532125,
+        13806000,
+        14197208,
+        13741166
+      ],
+      "Rust serial": [
+        18624875,
+        19291958,
+        19235042,
+        18988666,
+        18591667,
+        18795417,
+        19297042,
+        18837167,
+        18600166,
+        18532125,
+        18793625,
+        18913875,
+        19356084,
+        18740083,
+        18610708,
+        19199042,
+        19420917,
+        19329750,
+        19223917,
+        18860125,
+        18889875,
+        19509916,
+        18992291,
+        18869750,
+        19452375,
+        19182792,
+        20017958,
+        18686750,
+        18853916,
+        19935667,
+        19184708
+      ],
+      "Rust parallel": [
+        14780458,
+        14624209,
+        14624084,
+        15080833,
+        14941375,
+        14936000,
+        15148875,
+        14749167,
+        14765791,
+        14140000,
+        14903959,
+        14699875,
+        15099792,
+        14753125,
+        14297666,
+        15037291,
+        15094709,
+        15012250,
+        15247875,
+        14907625,
+        14872708,
+        14590583,
+        15152583,
+        14659959,
+        15760208,
+        16023417,
+        14197791,
+        14737833,
+        15456833,
+        15088500,
+        15095583
+      ]
+    },
+    "paired_bootstrap_95": {
+      "Superdeep AoS": [
+        2.036484941261423,
+        2.066588075826419
+      ],
+      "Superdeep growing": [
+        1.1035520382212547,
+        1.1226825580789144
+      ],
+      "Superdeep parallel": [
+        0.8363694709031203,
+        0.852654205382601
+      ],
+      "C serial": [
+        0.5975866518807257,
+        0.6098917624789961
+      ],
+      "C parallel": [
+        0.4416006350144203,
+        0.4560384381917442
+      ],
+      "Rust serial": [
+        0.6028190895051525,
+        0.6178102744523432
+      ],
+      "Rust parallel": [
+        0.47211826531144835,
+        0.48294322291418695
+      ]
+    },
+    "order": [
+      [
+        "Rust serial",
+        "C serial",
+        "Superdeep serial",
+        "Superdeep AoS",
+        "C parallel",
+        "Superdeep growing",
+        "Superdeep parallel",
+        "Rust parallel"
+      ],
+      [
+        "Rust serial",
+        "Superdeep growing",
+        "Superdeep AoS",
+        "Rust parallel",
+        "C serial",
+        "C parallel",
+        "Superdeep serial",
+        "Superdeep parallel"
+      ],
+      [
+        "Superdeep growing",
+        "Superdeep AoS",
+        "Superdeep serial",
+        "C serial",
+        "Rust serial",
+        "Rust parallel",
+        "Superdeep parallel",
+        "C parallel"
+      ],
+      [
+        "Superdeep growing",
+        "Superdeep AoS",
+        "Rust parallel",
+        "Rust serial",
+        "C serial",
+        "C parallel",
+        "Superdeep parallel",
+        "Superdeep serial"
+      ],
+      [
+        "Rust serial",
+        "Superdeep serial",
+        "C serial",
+        "Superdeep growing",
+        "Rust parallel",
+        "Superdeep parallel",
+        "C parallel",
+        "Superdeep AoS"
+      ],
+      [
+        "Rust serial",
+        "C parallel",
+        "Superdeep parallel",
+        "Superdeep serial",
+        "Superdeep growing",
+        "Rust parallel",
+        "Superdeep AoS",
+        "C serial"
+      ],
+      [
+        "C parallel",
+        "Superdeep growing",
+        "C serial",
+        "Rust serial",
+        "Superdeep serial",
+        "Superdeep parallel",
+        "Superdeep AoS",
+        "Rust parallel"
+      ],
+      [
+        "Superdeep AoS",
+        "Rust serial",
+        "Superdeep parallel",
+        "Superdeep growing",
+        "Superdeep serial",
+        "Rust parallel",
+        "C parallel",
+        "C serial"
+      ],
+      [
+        "Rust parallel",
+        "C parallel",
+        "Superdeep AoS",
+        "C serial",
+        "Superdeep parallel",
+        "Superdeep growing",
+        "Superdeep serial",
+        "Rust serial"
+      ],
+      [
+        "Superdeep parallel",
+        "C parallel",
+        "Superdeep serial",
+        "C serial",
+        "Rust serial",
+        "Superdeep AoS",
+        "Superdeep growing",
+        "Rust parallel"
+      ],
+      [
+        "Rust serial",
+        "Superdeep growing",
+        "C parallel",
+        "Superdeep serial",
+        "Rust parallel",
+        "Superdeep AoS",
+        "C serial",
+        "Superdeep parallel"
+      ],
+      [
+        "Superdeep growing",
+        "Rust parallel",
+        "Superdeep parallel",
+        "C parallel",
+        "Superdeep serial",
+        "Superdeep AoS",
+        "Rust serial",
+        "C serial"
+      ],
+      [
+        "C serial",
+        "Superdeep growing",
+        "Superdeep serial",
+        "C parallel",
+        "Rust parallel",
+        "Rust serial",
+        "Superdeep AoS",
+        "Superdeep parallel"
+      ],
+      [
+        "Superdeep parallel",
+        "C parallel",
+        "Rust parallel",
+        "C serial",
+        "Superdeep growing",
+        "Rust serial",
+        "Superdeep AoS",
+        "Superdeep serial"
+      ],
+      [
+        "C parallel",
+        "Superdeep parallel",
+        "C serial",
+        "Rust serial",
+        "Superdeep growing",
+        "Superdeep AoS",
+        "Rust parallel",
+        "Superdeep serial"
+      ],
+      [
+        "C serial",
+        "Superdeep parallel",
+        "Superdeep serial",
+        "Rust parallel",
+        "Rust serial",
+        "C parallel",
+        "Superdeep AoS",
+        "Superdeep growing"
+      ],
+      [
+        "Superdeep serial",
+        "Superdeep AoS",
+        "Superdeep parallel",
+        "Rust parallel",
+        "Superdeep growing",
+        "Rust serial",
+        "C serial",
+        "C parallel"
+      ],
+      [
+        "Superdeep parallel",
+        "Superdeep AoS",
+        "C parallel",
+        "Superdeep growing",
+        "Superdeep serial",
+        "Rust parallel",
+        "Rust serial",
+        "C serial"
+      ],
+      [
+        "Superdeep growing",
+        "Superdeep parallel",
+        "Rust parallel",
+        "C parallel",
+        "Superdeep AoS",
+        "Rust serial",
+        "C serial",
+        "Superdeep serial"
+      ],
+      [
+        "Rust serial",
+        "C parallel",
+        "Superdeep growing",
+        "Superdeep parallel",
+        "Superdeep serial",
+        "C serial",
+        "Superdeep AoS",
+        "Rust parallel"
+      ],
+      [
+        "Superdeep growing",
+        "C serial",
+        "C parallel",
+        "Rust parallel",
+        "Superdeep AoS",
+        "Superdeep parallel",
+        "Superdeep serial",
+        "Rust serial"
+      ],
+      [
+        "Superdeep growing",
+        "Superdeep parallel",
+        "Superdeep AoS",
+        "Superdeep serial",
+        "Rust parallel",
+        "C serial",
+        "C parallel",
+        "Rust serial"
+      ],
+      [
+        "Rust parallel",
+        "Superdeep growing",
+        "C serial",
+        "Rust serial",
+        "C parallel",
+        "Superdeep parallel",
+        "Superdeep serial",
+        "Superdeep AoS"
+      ],
+      [
+        "Superdeep serial",
+        "Superdeep growing",
+        "Rust parallel",
+        "Rust serial",
+        "Superdeep AoS",
+        "C parallel",
+        "C serial",
+        "Superdeep parallel"
+      ],
+      [
+        "Superdeep AoS",
+        "Rust serial",
+        "C serial",
+        "C parallel",
+        "Superdeep serial",
+        "Superdeep growing",
+        "Superdeep parallel",
+        "Rust parallel"
+      ],
+      [
+        "Rust parallel",
+        "Superdeep AoS",
+        "Rust serial",
+        "C serial",
+        "Superdeep parallel",
+        "Superdeep growing",
+        "Superdeep serial",
+        "C parallel"
+      ],
+      [
+        "Superdeep growing",
+        "Superdeep AoS",
+        "Rust serial",
+        "Superdeep serial",
+        "C serial",
+        "Superdeep parallel",
+        "C parallel",
+        "Rust parallel"
+      ],
+      [
+        "C serial",
+        "Superdeep serial",
+        "Rust serial",
+        "Superdeep AoS",
+        "Superdeep parallel",
+        "Rust parallel",
+        "C parallel",
+        "Superdeep growing"
+      ],
+      [
+        "C parallel",
+        "C serial",
+        "Superdeep growing",
+        "Rust serial",
+        "Rust parallel",
+        "Superdeep parallel",
+        "Superdeep serial",
+        "Superdeep AoS"
+      ],
+      [
+        "Rust parallel",
+        "Superdeep AoS",
+        "Superdeep serial",
+        "Superdeep growing",
+        "Superdeep parallel",
+        "C serial",
+        "C parallel",
+        "Rust serial"
+      ],
+      [
+        "Rust parallel",
+        "C serial",
+        "Superdeep parallel",
+        "Rust serial",
+        "Superdeep AoS",
+        "Superdeep growing",
+        "C parallel",
+        "Superdeep serial"
+      ]
+    ],
+    "output_sha256": "8aa0c550a640edb993a1186e13424c21c9b9220c09f605c3d2295f215071174c"
+  },
+  "energy_input": {
+    "count": 1000000,
+    "sha256": "c2f4b2e6cfdb862c2f21e35dc2042e7eb6471631a7617c41326f7587775b15bf",
+    "checksum": 87376124000.0
+  },
+  "energy": {
+    "reference": "Python + Superdeep",
+    "median_ms": {
+      "Python": 12.341375,
+      "Python + Superdeep": 0.561875
+    },
+    "samples_ns": {
+      "Python": [
+        12403750,
+        12309542,
+        12343542,
+        12319292,
+        12275959,
+        12363917,
+        12266667,
+        12465041,
+        12203541,
+        12490166,
+        12281334,
+        12279250,
+        12311208,
+        12453208,
+        12470459,
+        12264542,
+        12379917,
+        12333625,
+        12604208,
+        12313167,
+        12306583,
+        12427959,
+        12387084,
+        12453667,
+        12338541,
+        12504625,
+        12362500,
+        12341375,
+        12359625,
+        12239208,
+        12327709
+      ],
+      "Python + Superdeep": [
+        567000,
+        528792,
+        588541,
+        564125,
+        551375,
+        553542,
+        554208,
+        531291,
+        494291,
+        552458,
+        554458,
+        579708,
+        561875,
+        587959,
+        582250,
+        557667,
+        558000,
+        551541,
+        550000,
+        594666,
+        580375,
+        574750,
+        570917,
+        568917,
+        559083,
+        552083,
+        551875,
+        579000,
+        606875,
+        583833,
+        576209
+      ]
+    },
+    "paired_bootstrap_95": {
+      "Python": [
+        21.44989925530493,
+        22.30141932270916
+      ]
+    },
+    "order": [
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python",
+        "Python + Superdeep"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ],
+      [
+        "Python + Superdeep",
+        "Python"
+      ]
+    ],
+    "output_sha256": "3bd5d822b746d4bd02efba17a35ac01dce172bfa4891f33a14f8946246df2dd1"
+  },
+  "sgrep_check": {
+    "reference": "check",
+    "median_ms": {
+      "check": 2.867875
+    },
+    "samples_ns": {
+      "check": [
+        3143625,
+        2899417,
+        2948458,
+        2867875,
+        2813875,
+        3004959,
+        2868041,
+        2737417,
+        2947417,
+        3047167,
+        2878333,
+        3068250,
+        2762417,
+        2700084,
+        2987334,
+        2891167,
+        2712125,
+        2878625,
+        2677500,
+        2919916,
+        2847417,
+        2702959,
+        2651667,
+        2939250,
+        2735667,
+        2753583,
+        2742333,
+        2674917,
+        2985958,
+        2794750,
+        2773417
+      ]
+    },
+    "paired_bootstrap_95": {},
+    "order": [
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ]
+    ],
+    "output_sha256": "68014dd72bac1b82540608336a4d640154d86045e8271d84a9d09fe3ad958693"
+  },
+  "sgrep_build": {
+    "reference": "cached",
+    "median_ms": {
+      "cached": 8.722292,
+      "uncached": 194.912458
+    },
+    "samples_ns": {
+      "cached": [
+        8872583,
+        8835667,
+        8856709,
+        8819125,
+        8598000,
+        8300625,
+        8509042,
+        8394542,
+        8949625,
+        8658500,
+        8508667,
+        9193834,
+        8663291,
+        8335375,
+        8782166,
+        8790708,
+        8720625,
+        8849375,
+        8653709,
+        8413583,
+        8723042,
+        8608042,
+        8822333,
+        8718917,
+        8943917,
+        8990042,
+        8733708,
+        8755458,
+        8651583,
+        8722292,
+        8552166
+      ],
+      "uncached": [
+        193008000,
+        194912458,
+        194404417,
+        195306208,
+        192948959,
+        195084541,
+        195319500,
+        197252041,
+        196594833,
+        198125416,
+        198770625,
+        195626250,
+        195010833,
+        193891875,
+        194481583,
+        191504167,
+        192882417,
+        191978167,
+        193775125,
+        193553333,
+        194813875,
+        195651667,
+        195689709,
+        196893292,
+        196542917,
+        199089458,
+        194252792,
+        195239792,
+        194153333,
+        194444375,
+        193869834
+      ]
+    },
+    "paired_bootstrap_95": {
+      "uncached": [
+        22.136272190710127,
+        22.548916324998558
+      ]
+    },
+    "order": [
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ]
+    ],
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "onebrc_check": {
+    "reference": "check",
+    "median_ms": {
+      "check": 3.093209
+    },
+    "samples_ns": {
+      "check": [
+        3294166,
+        3147583,
+        3094792,
+        3284084,
+        3093209,
+        3002625,
+        3222542,
+        3025292,
+        3232542,
+        3338875,
+        2968000,
+        3216583,
+        3049791,
+        3107084,
+        3017791,
+        2947042,
+        3225375,
+        3020792,
+        2978958,
+        3160125,
+        3020583,
+        2952208,
+        3164708,
+        3022916,
+        3122792,
+        3198167,
+        3128333,
+        2974625,
+        2956000,
+        3034083,
+        2939417
+      ]
+    },
+    "paired_bootstrap_95": {},
+    "order": [
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ],
+      [
+        "check"
+      ]
+    ],
+    "output_sha256": "894111623c999baf13b2fcd8c39e33160c32213abeb80cdbdfc2c6f02a00edf5"
+  },
+  "onebrc_build": {
+    "reference": "cached",
+    "median_ms": {
+      "cached": 8.990417,
+      "uncached": 225.934709
+    },
+    "samples_ns": {
+      "cached": [
+        8992042,
+        9096333,
+        8761084,
+        9033375,
+        9090959,
+        8990417,
+        9203959,
+        8765375,
+        9293083,
+        9071583,
+        8893625,
+        9049208,
+        8922084,
+        8643583,
+        8958625,
+        9014084,
+        8991750,
+        9187000,
+        9055916,
+        8639458,
+        9067666,
+        8655542,
+        9143541,
+        8894875,
+        8739834,
+        9235167,
+        8839250,
+        8738334,
+        8832375,
+        8801000,
+        8902750
+      ],
+      "uncached": [
+        226106250,
+        226591042,
+        226593541,
+        225904667,
+        226829875,
+        227269042,
+        229207875,
+        228107250,
+        226248208,
+        226133916,
+        225321125,
+        225963084,
+        225248666,
+        225407958,
+        224719875,
+        224120375,
+        225583583,
+        229601000,
+        227143542,
+        225934709,
+        224847084,
+        226887292,
+        225857750,
+        225228583,
+        225554084,
+        224668833,
+        224517500,
+        224927292,
+        224642917,
+        226523750,
+        227656542
+      ]
+    },
+    "paired_bootstrap_95": {
+      "uncached": [
+        24.9704818366425,
+        25.466771596003316
+      ]
+    },
+    "order": [
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "cached",
+        "uncached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ],
+      [
+        "uncached",
+        "cached"
+      ]
+    ],
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

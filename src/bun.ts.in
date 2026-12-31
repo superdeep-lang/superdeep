@@ -1,0 +1,95 @@
+// Generated Superdeep bindings for Bun. Calls are synchronous.
+import { CString, dlopen, ptr } from "bun:ffi";
+import { resolve } from "node:path";
+
+const native = dlopen(resolve(process.env.SDEEP_LIBRARY || resolve(import.meta.dir, /* LIBRARY */)), {
+  sdeep_last_error: { args: [], returns: 'ptr' },
+// SYMBOLS
+});
+
+const ranges: Record<string, [number, number]> = {
+  i32: [-2147483648, 2147483647], u32: [0, 4294967295], u16: [0, 65535], u8: [0, 255],
+};
+const buffers: Record<string, [string, number]> = {
+  i64: ["BigInt64Array", 8], u64: ["BigUint64Array", 8],
+  i32: ["Int32Array", 4], u32: ["Uint32Array", 4],
+  u8: ["Uint8Array", 1], u16: ["Uint16Array", 2],
+  f32: ["Float32Array", 4], f64: ["Float64Array", 8],
+};
+
+function scalar(kind: string, value: unknown) {
+  if (kind === "bool") {
+    if (typeof value !== "boolean") throw new TypeError("expected boolean");
+  } else if (kind === "u64" || kind === "i64") {
+    if (typeof value !== "bigint") throw new TypeError("expected bigint");
+    const checked = kind === "i64" ? BigInt.asIntN(64, value) : BigInt.asUintN(64, value);
+    if (value !== checked) throw new RangeError(kind);
+  } else {
+    if (typeof value !== "number") throw new TypeError("expected number");
+    if (kind === "f32" || kind === "f64") {
+      if (kind === "f32" && Number.isFinite(value) && !Number.isFinite(Math.fround(value)))
+        throw new RangeError(kind);
+    } else {
+      const [min, max] = ranges[kind];
+      if (!Number.isInteger(value) || value < min || value > max) throw new RangeError(kind);
+    }
+  }
+  return value;
+}
+
+// Read typed-array internals directly. Instance properties can be shadowed.
+const proto = Object.getPrototypeOf(Uint8Array.prototype);
+const getter = (name: PropertyKey) => Object.getOwnPropertyDescriptor(proto, name)!.get!;
+const tag = getter(Symbol.toStringTag), storage = getter("buffer");
+const bytes = getter("byteLength"), offset = getter("byteOffset");
+const resizable = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, "resizable")?.get;
+const bufferSize = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, "byteLength")!.get!;
+
+function invoke(target: (...args: any[]) => any, params: string[], args: unknown[]) {
+  if (params.length !== args.length) throw new TypeError("wrong argument count");
+  const flat: unknown[] = [];
+  const keep: Uint8Array[] = [];
+  const spans: [number, number, boolean][] = [];
+  try {
+    for (let i = 0; i < params.length; ++i) {
+      const kind = params[i];
+      let value = args[i];
+      if (kind !== "bytes" && !kind.includes(":")) {
+        flat.push(scalar(kind, value));
+        continue;
+      }
+      if (kind === "bytes" && typeof value === "string") {
+        if (/[\uD800-\uDFFF]/u.test(value)) throw new TypeError("unpaired surrogate");
+        value = new TextEncoder().encode(value);
+      }
+      const [expected, width] = buffers[kind === "bytes" ? "u8" : kind.slice(3)];
+      if (!ArrayBuffer.isView(value) || tag.call(value) !== expected)
+        throw new TypeError("expected " + expected);
+      const buf = storage.call(value);
+      bufferSize.call(buf); // Reject SharedArrayBuffer.
+      if (resizable?.call(buf)) throw new TypeError("expected fixed storage");
+      const view = new Uint8Array(buf, offset.call(value), bytes.call(value));
+      keep.push(view); // Also holds temporary UTF-8 storage through the native call.
+      if (view.byteLength === 0) {
+        flat.push(null, 0n);
+        continue;
+      }
+      const lo = ptr(view), hi = lo + view.byteLength;
+      if (!Number.isSafeInteger(hi) || lo <= 0 || lo % width || view.byteLength % width)
+        throw new RangeError("invalid native span");
+      const writable = kind.startsWith("rw:");
+      for (const [a, b, other] of spans)
+        if ((other || writable) && lo < b && a < hi) throw new RangeError("overlapping mutable buffers");
+      spans.push([lo, hi, writable]);
+      flat.push(lo, BigInt(view.byteLength / width));
+    }
+    const answer = target(...flat);
+    const error = native.symbols.sdeep_last_error();
+    if (error) throw new Error(new CString(error).toString());
+    return answer;
+  } finally {
+    keep.length = 0;
+  }
+}
+
+// EXPORTS

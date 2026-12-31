@@ -1,0 +1,20 @@
+// Fixed benchmark protocol. One exact header, one eight-digit positive
+// integer in [10000000, 49999999]. Each request occupies 106 bytes.
+pub fn double_value(frame: bytes) -> int {
+    if len(frame) != 106 { return -1 }
+    if frame[0..97] != "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: 18\r\n\r\n{\"value\":" { return -1 }
+    if frame[105] != '}' or frame[97] < '1' or frame[97] > '4' { return -1 }
+    var n = 0
+    for i in 97..105 {
+        let digit = frame[i] - '0'
+        if digit < 0 or digit > 9 { return -1 }
+        n = 10 * n + digit
+    }
+    return 2 * n
+}
+
+pub fn response(frame: bytes) -> bytes {
+    let value = double_value(frame)
+    if value < 0 { return "" }
+    return "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 19\r\n\r\n{\"double\":" + to_str(value) + "}"
+}

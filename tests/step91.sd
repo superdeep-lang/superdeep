@@ -1,0 +1,40 @@
+import std.mcp
+import std.mcpkit
+import std.toolkit
+import std.a2a
+import std.jobs
+
+pub struct Meta { fields: str }
+impl mcp.Provider for Meta {
+    pub fn call(self, method: str, params: str) -> Result[str, int] {
+        return Result.Ok("{\"content\":[],\"_meta\":" + self.fields + "}")
+    }
+}
+fn main() {
+    let wire = as_Ok(mcp.request(7, "tools/call", "{\"name\":\"sample\"}", "{}"))
+    let info = "{\"name\":\"test\",\"version\":\"1\"}"
+    let reply = mcp.dispatch(Meta("{\"local/view\":{\"item\":3}}"), wire, info)
+    let body = as_Ok(mcp.response(reply, 7, "tools/call"))
+    let meta = toolkit.get(body, "_meta")
+    assert(toolkit.get(meta, "io.modelcontextprotocol/serverInfo") == info)
+    assert(toolkit.get(meta, "local/view") == "{\"item\":3}")
+    let forged = mcp.dispatch(Meta("{\"io.modelcontextprotocol/serverInfo\":{}}"), wire, info)
+    assert(is_Err(mcp.response(forged, 7, "tools/call")))
+    assert(mcpkit.decode(forged, 7).delivery == mcpkit.Delivery.Rejected)
+    assert(mcpkit.decode(reply, 7).delivery == mcpkit.Delivery.Complete)
+    assert(mcpkit.decode(reply, 8).delivery == mcpkit.Delivery.Unknown)
+    assert(mcpkit.decode("{", 7).delivery == mcpkit.Delivery.Unknown)
+    assert(jobs.stamp(0) == "1970-01-01T00:00:00.000Z")
+    assert(jobs.stamp(951782400123) == "2000-02-29T00:00:00.123Z")
+    if arg_count() == 1 {
+        let called = mcpkit.send(arg(0) + "/mcp", 1, "tools/call", "{\"name\":\"quota\",\"arguments\":{\"requested\":101}}", "{}", "", 5000)
+        assert(called.delivery == mcpkit.Delivery.Complete)
+        assert(toolkit.get(called.data, "structuredContent") == "{\"value\":100}")
+        let p = as_Ok(a2a.message("superdeep-client", "quota", "{\"requested\":83}"))
+        let t = as_Ok(a2a.request(arg(0) + "/a2a", "SendMessage", p, "", 5000))
+        let artifact = toolkit.first(toolkit.get(toolkit.get(t, "task"), "artifacts"))
+        let part = toolkit.first(toolkit.get(artifact, "parts"))
+        assert(toolkit.get(part, "data") == "{\"value\":83}")
+    }
+    println("step91 clients OK")
+}

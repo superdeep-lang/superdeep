@@ -1,0 +1,90 @@
+import std.bytes
+import lexer
+import parser
+
+fn control(t: lexer.Tag) -> bool {
+    return t == lexer.Tag.If or t == lexer.Tag.Else or t == lexer.Tag.While or t == lexer.Tag.Return or t == lexer.Tag.In or
+    t == lexer.Tag.Match or t == lexer.Tag.And or t == lexer.Tag.Or or t == lexer.Tag.Not or t == lexer.Tag.Await or t == lexer.Tag.Spawn
+}
+
+fn gap(left: lexer.Token, right: lexer.Tag) -> bool {
+    let a = left.tag
+    if right == lexer.Tag.Dot or right == lexer.Tag.Range or right == lexer.Tag.Comma or right == lexer.Tag.Semi or right == lexer.Tag.RParen or
+    right == lexer.Tag.RSquare or right == lexer.Tag.Colon or right == lexer.Tag.Question { return false }
+    if a == lexer.Tag.At or a == lexer.Tag.Dot or a == lexer.Tag.Range or a == lexer.Tag.LParen or a == lexer.Tag.LSquare or (a == lexer.Tag.LBrace and right == lexer.Tag.RBrace) { return false }
+    if (right == lexer.Tag.LParen or right == lexer.Tag.LSquare) and (left.kind == lexer.Kind.Word or a == lexer.Tag.RParen or a == lexer.Tag.RSquare) {
+        return control(a)
+    }
+    return true
+}
+
+fn operand_follows(left: lexer.Token) -> bool {
+    let t = left.tag
+    if left.kind == lexer.Kind.Symbol {
+        return t != lexer.Tag.RParen and t != lexer.Tag.RSquare and t != lexer.Tag.RBrace and t != lexer.Tag.Dot and t != lexer.Tag.Question and t != lexer.Tag.Arrow
+    }
+    return t == lexer.Tag.Return or t == lexer.Tag.In or t == lexer.Tag.And or t == lexer.Tag.Or or t == lexer.Tag.Not
+}
+
+fn render(s: str, tokens: Vec[lexer.Token]) -> str {
+    var out = bytes.new(len(s) + 256)
+    var depth = 0
+    var lambda = false
+    var index = 0
+    var pos = 0
+    while pos < len(s) {
+        var end = find_byte(s, '\n', pos)
+        if end < 0 { end = len(s) }
+        let next = end + 1
+        if end > pos and s[end - 1] == '\r' { end -= 1 }
+        let start = index
+        var unary = false
+        while int(tokens[index].lo) < end {
+            let token = tokens[index]
+            let t = token.tag
+            if t == lexer.Tag.RBrace or t == lexer.Tag.RParen or t == lexer.Tag.RSquare { depth -= 1 }
+            if index == start {
+                for i in 0..depth { out.push_str("    ") }
+            } else {
+                let prev = tokens[index - 1]
+                if not unary and not (lambda and (t == lexer.Tag.Pipe or prev.tag == lexer.Tag.Pipe)) and not (index >= 2 and prev.tag == lexer.Tag.Spawn and (tokens[index - 2].tag == lexer.Tag.Dot or tokens[index - 2].tag == lexer.Tag.Fn) and (t == lexer.Tag.LParen or t == lexer.Tag.LSquare)) and gap(prev, t) { out.push_byte(' ') }
+            }
+            if t == lexer.Tag.Pipe {
+                lambda = not lambda and index > 0 and (tokens[index - 1].tag == lexer.Tag.LParen or tokens[index - 1].tag == lexer.Tag.Assign or tokens[index - 1].tag == lexer.Tag.Comma or tokens[index - 1].tag == lexer.Tag.Return or tokens[index - 1].tag == lexer.Tag.Move)
+            }
+            unary = (t == lexer.Tag.Minus or t == lexer.Tag.Bang or t == lexer.Tag.Tilde) and (index == start or operand_follows(tokens[index - 1]))
+            if t == lexer.Tag.LBrace or t == lexer.Tag.LParen or t == lexer.Tag.LSquare { depth += 1 }
+            out.push_slice(s, int(token.lo), int(token.hi))
+            pos = int(token.hi)
+            index += 1
+        }
+        while pos < end and is_space(s[pos]) { pos += 1 }
+        if pos < end {
+            if index == start { for i in 0..depth { out.push_str("    ") } }
+            else { out.push_byte(' ') }
+            out.push_slice(s, pos, end)
+        }
+        out.push_byte('\n')
+        pos = next
+    }
+    return out.finish()
+}
+
+fn main() {
+    if arg_count() == 0 { fail("usage: sdfmt FILE.sd ...") }
+    for i in 0..arg_count() {
+        let file = arg(i)
+        let s = read_file(file)
+        let parsed = parser.parse(file, s)
+        let output = render(s, parsed.tokens)
+        // Never emit a rewrite that joins tokens or changes significant breaks.
+        let again = lexer.scan(file, output)
+        if len(again) != len(parsed.tokens) { fail("token count changed") }
+        for j in 0..len(again) - 1 {
+            let a = again[j]
+            let b = parsed.tokens[j]
+            if output[int(a.lo)..int(a.hi)] != s[int(b.lo)..int(b.hi)] or a.newline != b.newline { lexer.error(file, s, int(b.lo), "unsafe rewrite") }
+        }
+        print(output)
+    }
+}

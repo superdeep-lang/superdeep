@@ -1,0 +1,282 @@
+import std.process
+
+pub enum Kind { Word, Number, Text, Byte, Symbol, End }
+// A tag makes parser lookahead independent of the source owner.
+// Source positions fit in u32 under the 4 MiB file limit.
+pub enum Tag {
+    Bang, Percent, Amp, LParen, RParen, Star, Plus, Comma, Minus,
+    Dot, Slash, Colon, Semi, Less, Assign, Greater, Question, LSquare,
+    RSquare, Caret, LBrace, Pipe, RBrace, Tilde, Range, AndAnd, OrOr,
+    Equal, Unequal, Arrow, FatArrow, PlusEq, MinusEq, StarEq, SlashEq, ModEq,
+    AmpEq, PipeEq, CaretEq, Shl, Shr, LessEq, GreaterEq, Fn, Dyn, Let,
+    Var, Inout, If, Else, For, In, While, Return, Break,
+    Continue, Struct, Enum, True, False, And, Or, Not, Import,
+    Arena, Pub, Match, Impl, Trait, Async, Await, Spawn, Verified,
+    Requires, Ensures, NoPanic, Pure, Total, Checked, Invariant, Move, Self,
+    Forall, Exists, At, Eof, Other
+}
+pub struct Token { lo: u32, hi: u32, kind: Kind, tag: Tag, newline: bool }
+
+fn classify(s: str, lo: int, hi: int, kind: Kind) -> Tag {
+    let c = s[lo]
+    if kind == Kind.Symbol {
+        if hi == lo + 1 {
+            if c == '@' { return Tag.At }
+            if c == '!' { return Tag.Bang }
+            if c == '%' { return Tag.Percent }
+            if c == '&' { return Tag.Amp }
+            if c == '(' { return Tag.LParen }
+            if c == ')' { return Tag.RParen }
+            if c == '*' { return Tag.Star }
+            if c == '+' { return Tag.Plus }
+            if c == ',' { return Tag.Comma }
+            if c == '-' { return Tag.Minus }
+            if c == '.' { return Tag.Dot }
+            if c == '/' { return Tag.Slash }
+            if c == ':' { return Tag.Colon }
+            if c == ';' { return Tag.Semi }
+            if c == '<' { return Tag.Less }
+            if c == '=' { return Tag.Assign }
+            if c == '>' { return Tag.Greater }
+            if c == '?' { return Tag.Question }
+            if c == '[' { return Tag.LSquare }
+            if c == ']' { return Tag.RSquare }
+            if c == '^' { return Tag.Caret }
+            if c == '{' { return Tag.LBrace }
+            if c == '|' { return Tag.Pipe }
+            if c == '}' { return Tag.RBrace }
+            if c == '~' { return Tag.Tilde }
+        } else {
+            let d = s[lo + 1]
+            if c == '.' and d == '.' { return Tag.Range }
+            if c == '&' and d == '&' { return Tag.AndAnd }
+            if c == '|' and d == '|' { return Tag.OrOr }
+            if c == '=' and d == '=' { return Tag.Equal }
+            if c == '!' and d == '=' { return Tag.Unequal }
+            if c == '-' and d == '>' { return Tag.Arrow }
+            if c == '=' and d == '>' { return Tag.FatArrow }
+            if c == '+' and d == '=' { return Tag.PlusEq }
+            if c == '-' and d == '=' { return Tag.MinusEq }
+            if c == '*' and d == '=' { return Tag.StarEq }
+            if c == '/' and d == '=' { return Tag.SlashEq }
+            if c == '%' and d == '=' { return Tag.ModEq }
+            if c == '&' and d == '=' { return Tag.AmpEq }
+            if c == '|' and d == '=' { return Tag.PipeEq }
+            if c == '^' and d == '=' { return Tag.CaretEq }
+            if c == '<' and d == '<' { return Tag.Shl }
+            if c == '>' and d == '>' { return Tag.Shr }
+            if c == '<' and d == '=' { return Tag.LessEq }
+            if c == '>' and d == '=' { return Tag.GreaterEq }
+        }
+    } else if kind == Kind.Word {
+        if c == 'a' {
+            if hi - lo == 3 and s[lo..hi] == "and" { return Tag.And }
+            if hi - lo == 5 and s[lo..hi] == "arena" { return Tag.Arena }
+            if hi - lo == 5 and s[lo..hi] == "async" { return Tag.Async }
+            if hi - lo == 5 and s[lo..hi] == "await" { return Tag.Await }
+        }
+        if c == 'b' {
+            if hi - lo == 5 and s[lo..hi] == "break" { return Tag.Break }
+        }
+        if c == 'c' {
+            if hi - lo == 8 and s[lo..hi] == "continue" { return Tag.Continue }
+            if hi - lo == 7 and s[lo..hi] == "checked" { return Tag.Checked }
+        }
+        if c == 'd' and hi - lo == 3 and s[lo..hi] == "dyn" { return Tag.Dyn }
+        if c == 'e' {
+            if hi - lo == 4 and s[lo..hi] == "else" { return Tag.Else }
+            if hi - lo == 4 and s[lo..hi] == "enum" { return Tag.Enum }
+            if hi - lo == 7 and s[lo..hi] == "ensures" { return Tag.Ensures }
+            if hi - lo == 6 and s[lo..hi] == "exists" { return Tag.Exists }
+        }
+        if c == 'f' {
+            if hi - lo == 2 and s[lo..hi] == "fn" { return Tag.Fn }
+            if hi - lo == 3 and s[lo..hi] == "for" { return Tag.For }
+            if hi - lo == 5 and s[lo..hi] == "false" { return Tag.False }
+            if hi - lo == 6 and s[lo..hi] == "forall" { return Tag.Forall }
+        }
+        if c == 'i' {
+            if hi - lo == 5 and s[lo..hi] == "inout" { return Tag.Inout }
+            if hi - lo == 2 and s[lo..hi] == "if" { return Tag.If }
+            if hi - lo == 2 and s[lo..hi] == "in" { return Tag.In }
+            if hi - lo == 6 and s[lo..hi] == "import" { return Tag.Import }
+            if hi - lo == 4 and s[lo..hi] == "impl" { return Tag.Impl }
+            if hi - lo == 9 and s[lo..hi] == "invariant" { return Tag.Invariant }
+        }
+        if c == 'l' {
+            if hi - lo == 3 and s[lo..hi] == "let" { return Tag.Let }
+        }
+        if c == 'm' {
+            if hi - lo == 5 and s[lo..hi] == "match" { return Tag.Match }
+            if hi - lo == 4 and s[lo..hi] == "move" { return Tag.Move }
+        }
+        if c == 'n' {
+            if hi - lo == 3 and s[lo..hi] == "not" { return Tag.Not }
+            if hi - lo == 8 and s[lo..hi] == "no_panic" { return Tag.NoPanic }
+        }
+        if c == 'o' {
+            if hi - lo == 2 and s[lo..hi] == "or" { return Tag.Or }
+        }
+        if c == 'p' {
+            if hi - lo == 3 and s[lo..hi] == "pub" { return Tag.Pub }
+            if hi - lo == 4 and s[lo..hi] == "pure" { return Tag.Pure }
+        }
+        if c == 'r' {
+            if hi - lo == 6 and s[lo..hi] == "return" { return Tag.Return }
+            if hi - lo == 8 and s[lo..hi] == "requires" { return Tag.Requires }
+        }
+        if c == 's' {
+            if hi - lo == 6 and s[lo..hi] == "struct" { return Tag.Struct }
+            if hi - lo == 5 and s[lo..hi] == "spawn" { return Tag.Spawn }
+            if hi - lo == 4 and s[lo..hi] == "self" { return Tag.Self }
+        }
+        if c == 't' {
+            if hi - lo == 4 and s[lo..hi] == "true" { return Tag.True }
+            if hi - lo == 5 and s[lo..hi] == "trait" { return Tag.Trait }
+            if hi - lo == 5 and s[lo..hi] == "total" { return Tag.Total }
+        }
+        if c == 'v' {
+            if hi - lo == 3 and s[lo..hi] == "var" { return Tag.Var }
+            if hi - lo == 8 and s[lo..hi] == "verified" { return Tag.Verified }
+        }
+        if c == 'w' {
+            if hi - lo == 5 and s[lo..hi] == "while" { return Tag.While }
+        }
+    }
+    return Tag.Other
+}
+
+pub fn error(file: str, source: str, at: int, why: str) {
+    var line = 1
+    var column = 1
+    for i in 0..at {
+        if source[i] == '\n' { line += 1 column = 1 }
+        else if (source[i] & 192) != 128 { column += 1 }
+    }
+    write(2, file + ":" + to_str(line) + ":" + to_str(column) + ": " + why + "\n")
+    process.exit(1)
+}
+
+fn letter(c: int) -> bool {
+    return c == '_' or (c >= 'a' and c <= 'z') or (c >= 'A' and c <= 'Z')
+}
+
+fn hex(c: int) -> bool {
+    return is_digit(c) or (c >= 'a' and c <= 'f') or (c >= 'A' and c <= 'F')
+}
+
+pub fn hole_end(file: str, s: str, start: int) -> int {
+    var depth = 0
+    var i = start
+    while i < len(s) and s[i] != '\n' {
+        if s[i] == '"' or s[i] == '\'' { i = literal(file, s, i, false) continue }
+        if s[i] == '{' { depth += 1 }
+        if s[i] == '}' {
+            if depth == 0 { return i }
+            depth -= 1
+        }
+        i += 1
+    }
+    error(file, s, start, "unterminated interpolation")
+    return i
+}
+
+fn literal(file: str, s: str, start: int, formatted: bool) -> int {
+    let quote = s[start]
+    var i = start + 1
+    var size = 0
+    while i < len(s) and s[i] != '\n' {
+        if formatted and (s[i] == '{' or s[i] == '}') {
+            if i + 1 < len(s) and s[i] == s[i + 1] { i += 2 continue }
+            if s[i] == '}' { error(file, s, i, "unmatched brace") }
+            i = hole_end(file, s, i + 1) + 1
+            continue
+        }
+        if s[i] == quote {
+            if quote == '\'' and size != 1 { error(file, s, start, "expected one byte") }
+            return i + 1
+        }
+        if s[i] == '\\' {
+            let slash = i
+            i += 1
+            if i >= len(s) { break }
+            if s[i] == 'x' {
+                if i + 2 >= len(s) or not hex(s[i + 1]) or not hex(s[i + 2]) {
+                    error(file, s, slash, "expected two hex digits")
+                }
+                i += 2
+            } else if find_byte("nrt0\\'\"", s[i], 0) < 0 { error(file, s, slash, "invalid escape") }
+        }
+        size += 1
+        i += 1
+    }
+    error(file, s, start, "unterminated literal")
+    return i
+}
+
+fn number(file: str, s: str, start: int) -> int {
+    var i = start
+    while i < len(s) and is_digit(s[i]) { i += 1 }
+    if i + 1 < len(s) and s[i] == '.' and is_digit(s[i + 1]) {
+        i += 1
+        while i < len(s) and is_digit(s[i]) { i += 1 }
+    }
+    if i < len(s) and (s[i] == 'e' or s[i] == 'E') {
+        i += 1
+        if i < len(s) and (s[i] == '+' or s[i] == '-') { i += 1 }
+        if i == len(s) or not is_digit(s[i]) { error(file, s, start, "missing exponent") }
+        while i < len(s) and is_digit(s[i]) { i += 1 }
+    }
+    return i
+}
+
+fn pair(a: int, b: int) -> bool {
+    return (a == b and find_byte(".&|<>", a, 0) >= 0) or
+    (b == '>' and (a == '-' or a == '=')) or
+    (b == '=' and find_byte("=!<>+-*/%&|^", a, 0) >= 0)
+}
+
+pub fn scan(file: str, s: str) -> Vec[Token] {
+    if len(s) > 4194304 { error(file, s, 0, "source exceeds 4 MiB") }
+    var tokens = Vec[Token]()
+    reserve(inout tokens, len(s) / 4 + 1)
+    var i = 0
+    var depth = 0
+    var newline = false
+    while i < len(s) {
+        let start = i
+        let c = s[i]
+        i += 1
+        if c == ' ' or c == '\t' { continue }
+        if c == '\n' or c == '\r' { newline = depth == 0 continue }
+        if c == '/' and i < len(s) and s[i] == '/' {
+            i = find_byte(s, '\n', i)
+            if i < 0 { break }
+            continue
+        }
+        var kind = Kind.Symbol
+        if c == 'f' and i < len(s) and s[i] == '"' {
+            kind = Kind.Text
+            i = literal(file, s, i, true)
+        } else if letter(c) {
+            kind = Kind.Word
+            while i < len(s) and (letter(s[i]) or is_digit(s[i])) { i += 1 }
+        } else if is_digit(c) {
+            kind = Kind.Number
+            i = number(file, s, start)
+        } else if c == '"' or c == '\'' {
+            kind = Kind.Text
+            if c == '\'' { kind = Kind.Byte }
+            i = literal(file, s, start, false)
+        } else if find_byte("@(){}[],:;.+-*/%=!<>&|^~?", c, 0) >= 0 {
+            if i < len(s) and pair(c, s[i]) { i += 1 }
+            if c == '(' or c == '[' { depth += 1 }
+            if depth > 0 and (c == ')' or c == ']') { depth -= 1 }
+        } else { error(file, s, start, "unexpected character") }
+        if len(tokens) >= 262144 { error(file, s, start, "too many tokens") }
+        push(inout tokens, Token(u32(start), u32(i), kind, classify(s, start, i, kind), newline))
+        newline = false
+    }
+    push(inout tokens, Token(u32(len(s)), u32(len(s)), Kind.End, Tag.Eof, newline))
+    return move(tokens)
+}

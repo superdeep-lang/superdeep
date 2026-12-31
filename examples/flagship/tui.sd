@@ -1,0 +1,95 @@
+import std.tty
+
+trait Widget { fn line(self, selected: int, width: int, height: int) -> str }
+struct Header { label: str }
+struct Item { id: int, normal: str, focused: str }
+fn item(id: int, label: str) -> Item {
+    return Item(id, "  " + label, "> " + label)
+}
+impl Widget for Header {
+    fn line(self, selected: int, width: int, height: int) -> str {
+        return self.label + "  " + to_str(width) + "x" + to_str(height)
+    }
+}
+impl Widget for Item {
+    fn line(self, selected: int, width: int, height: int) -> str {
+        return if self.id == selected { self.focused } else { self.normal }
+    }
+}
+
+struct Dashboard { rows: Vec[Box[dyn Widget]] }
+fn dashboard() -> Dashboard {
+    var rows = Vec[Box[dyn Widget]]()
+    push(inout rows, Box.new(Header("Superdeep")))
+    push(inout rows, Box.new(item(0, "Render")))
+    push(inout rows, Box.new(item(1, "Inference")))
+    push(inout rows, Box.new(item(2, "Disk usage")))
+    push(inout rows, Box.new(item(-1, "j/k move   q quit")))
+    return Dashboard(move rows)
+}
+
+// Only changed runs are emitted. Equal rows can reuse all their cells.
+// Trailing blanks are implicit after the first full paint.
+fn frame(tree: Dashboard, selected: int, cols: int, height: int, inout previous: Vec[str]) {
+    var updates = Vec[u8]()
+    for row in 0..len(tree.rows) {
+        if row >= height { break }
+        // The size header stays fixed until a resize clears the frame.
+        if row == 0 and len(previous) > 0 { continue }
+        let line = tree.rows[row].line(selected, cols, height)
+        var old = ""
+        var limit = cols
+        if row < len(previous) {
+            old = previous[row]
+            if old == line { continue }
+            limit = len(line)
+            if len(old) > limit { limit = len(old) }
+            if limit > cols { limit = cols }
+        }
+        var dirty = false
+        for col in 0..limit {
+            let ch = if col < len(line) { line[col] } else { 32 }
+            let before = if col < len(old) { old[col] } else { 32 }
+            if row < len(previous) and before == ch { dirty = false }
+            else {
+                if not dirty {
+                    extend_bytes(inout updates, "\x1b[" + to_str(row + 1) + ";" + to_str(col + 1) + "H")
+                }
+                push(inout updates, u8(ch))
+                dirty = true
+            }
+        }
+        if row >= 0 and row < len(previous) { previous[row] = line }
+        else { push(inout previous, line) }
+    }
+    print(byte_string(updates))
+    flush()
+}
+
+fn main() {
+    let tree = dashboard()
+    if arg_count() > 0 and arg(0) == "--snapshot" {
+        var old = Vec[str]()
+        for i in 0..300 { frame(tree, i % 3, 80, 24, inout old) }
+        return
+    }
+    let raw = as_Ok(tty.raw_mode())
+    print("\x1b[?1049h\x1b[?25l")
+    var old = Vec[str]()
+    var selected = 0
+    var redraw = true
+    while not tty.interrupted() {
+        if tty.resized() { old = Vec[str]() redraw = true print("\x1b[2J") }
+        if redraw {
+            let size = as_Ok(tty.size())
+            frame(tree, selected, size.cols, size.rows, inout old)
+            redraw = false
+        }
+        let input = as_Ok(tty.read_timeout(50, 16))
+        if input == "q" or input == "\x03" { break }
+        if input == "j" or input == "\x1b[B" { selected = (selected + 1) % 3 redraw = true }
+        if input == "k" or input == "\x1b[A" { selected = (selected + 2) % 3 redraw = true }
+    }
+    print("\x1b[?25h\x1b[?1049l")
+    flush()
+}

@@ -1,0 +1,34 @@
+trait Reader[T] {
+    verified fn read(self, offset: int) -> T requires(offset >= 0)
+    fn put(inout self, value: T)
+    fn finish(move self) -> T
+    fn identity[U](self, x: U) -> U
+}
+struct Cell[T] { data: T }
+impl[T] Reader[T] for Cell[T] {
+    fn read(self, i: int) -> T { return self.data }
+    fn put(inout self, value: T) { self.data = value }
+    fn finish(move self) -> T { return self.data }
+    fn identity[A](self, x: A) -> A { return x }
+}
+trait Index {
+    verified fn index(self, x: int) -> int requires(x >= 0) ensures(result == x)
+}
+struct Key { id: int }
+impl Index for Key {
+    fn index(self, i: int) -> int { return i }
+}
+
+verified fn process[R: Reader[int]](inout item: R, k: int) -> int requires(k >= 0) {
+    let next = item.identity(k)
+    item.put(next)
+    return item.read(k)
+}
+verified fn same[K: Index](key: K, n: int) -> int requires(n >= 0) ensures(result == n) {
+    return key.index(n)
+}
+fn main() {
+    var x = Cell(7)
+    let a = process(inout x, 42)
+    println(a, x.finish(), same(Key(1), 3))
+}

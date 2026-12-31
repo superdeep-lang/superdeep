@@ -1,0 +1,110 @@
+import std.time
+import std.map
+
+struct Point { x: int, y: int }
+struct Note { text: str }
+
+async fn fetch(n: int) -> Result[int, str] {
+    let ready = await time.async_sleep_ms(0)?
+    if n < 0 { return Result.Err("bad " + to_str(n)) }
+    return Result.Ok(n + int(ready))
+}
+
+async fn maybe(ok: bool) -> Option[int] {
+    await time.async_sleep_ms(0)
+    if ok { return Option.Some(42) }
+    return Option.None
+}
+
+async fn unwrap(ok: bool) -> Option[int] {
+    let value = to_str(42)
+    let n = await maybe(ok)?
+    return Option.Some(n + len(value))
+}
+
+async fn work(n: int) -> Result[str, str] {
+    let note = Note("entry:" + to_str(n))
+    var points = SoA[Point]()
+    push(inout points, Point(n, 2))
+    var values = map.new[int, str]()
+    map.put(inout values, n, note.text)
+    var words = Vec[str]()
+    for i in 0..4 {
+        let k = await fetch(i)?
+        push(inout words, to_str(k))
+    }
+    let k = await fetch(n)?
+    match await maybe(k == 42) {
+        Some(v) => { assert(v == 42) }
+        None => { return Result.Err("wrong number") }
+    }
+    assert(points.x[0] == n)
+    assert(note.text == as_Some(map.get(values, n)))
+    return Result.Ok(note.text + words[3])
+}
+
+async fn cancelled(move data: Vec[str], label: str) {
+    let owned = label + data[0]
+    let answer = await time.async_sleep_ms(60000)
+    assert(is_Err(answer) and owned == "task-0!")
+}
+
+async fn child(message: str) {
+    await time.async_sleep_ms(1)
+    assert(message == "go!")
+    println("joined")
+}
+
+async fn array_worker(id: int) {
+    let a = [id, id + 1, id + 2, id + 3]
+    let f = [float(id), float(id) + 0.5]
+    let flags = [id % 2 == 0, id % 2 == 1]
+    let buf = buffer(512, id)
+    await time.async_sleep_ms(1)
+    assert(a[0] == id and a[1] == id + 1 and a[2] == id + 2 and a[3] == id + 3)
+    assert(f[0] == float(id) and f[1] == float(id) + 0.5)
+    assert(flags[0] == (id % 2 == 0) and flags[1] == (id % 2 == 1))
+    assert(buf[0] == id and buf[255] == id and buf[511] == id)
+}
+
+async fn array_scopes() {
+    for i in 0..32 {
+        let row = [i, i + 10, i + 20]
+        await time.async_sleep_ms(0)
+        assert(row[0] == i and row[2] == i + 20)
+        if i == 15 { continue }
+        if i == 30 { break }
+    }
+    arena {
+        let scratch = [7, 8, 9, 10]
+        let block = buffer(128, 42)
+        await time.async_sleep_ms(0)
+        assert(scratch[0] == 7 and scratch[3] == 10)
+        assert(block[0] == 42 and block[127] == 42)
+    }
+}
+
+async fn subtree() {
+    spawn child("go" + "!")
+}
+
+async fn main() -> int {
+    assert(as_Ok(await work(41)) == "entry:414")
+    assert(as_Err(await work(-1)) == "bad -1")
+    assert(as_Some(await unwrap(true)) == 44)
+    assert(is_None(await unwrap(false)))
+    for i in 0..40 {
+        spawn array_worker(i)
+    }
+    await array_scopes()
+    async_join()
+    var data = Vec[str]()
+    push(inout data, "!")
+    spawn cancelled(move(data), "task-" + to_str(0))
+    await time.async_sleep_ms(5)
+    cancel_children()
+    spawn subtree()
+    async_join()
+    println("async OK")
+    return 0
+}

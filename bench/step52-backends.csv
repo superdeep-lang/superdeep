@@ -1,0 +1,39 @@
+source,strict exit,automatic backend,fallback,bytes,sha256
+apps/onebrc.sd,1,llvm,unsupported statement in output,89632,85682ed49e35388621ff16bd65e0cad7856aa6d26e19e3b61b5239c24291529a
+apps/qa/campaign.sd,0,native,,487712,389f7ef49d0526645677ce38b0c56a1eb4afcfd215aed2df4aab5f2a7b010bf6
+apps/qa/main.sd,0,native,,679880,7d2e7072fb28686f5d911f6c42f4595a7b590b7af71b0fe0c38af0a4f8de0521
+apps/sdeepdb/main.sd,0,native,,65024,e2b4d3a276c1080e7594ff947936b969d0c26bce3e29268688b65e69f7aa7550
+apps/sgrep.sd,1,llvm,call to $par$search_part,188696,780f810527d87539187a61a49ae6f5e1e3570498b09721fa13320a25e861f555
+apps/ssqlite/main.sd,0,native,,200488,4d7b702196c0d8ba99ce30ef43306b16667faeb897507a751fd014a37e27edc7
+bench/step33/https.sd,1,llvm,calling convention for main,235368,2ec25b0d2b9f3fcaa0039c80e16c96dcbf690ba71a157e943fc95e7ae276c3c3
+examples/browser/approve.sd,0,native,,128944,b6d49c909737cc61c1bbaf6130b8594b12618a57a87d55d2a43b567088fefeac
+examples/browser/server.sd,1,llvm,calling convention for main,144664,349e9bae0c8ce10ae7fc09b3ceb33d44e69b2590ba059c2e561426ddd0720d72
+examples/browser/verify.sd,0,native,,386584,d420b00f22291d988c357f3fb227c64b23e82ddf75d062d290b91a3194f5df3d
+examples/calc/main.sd,0,native,,36864,56f152052d7575c8f066729df79db92e105ec950951e1ee5a0363e4df5b72b91
+examples/classes.sd,0,native,,31728,6cfc1e67b3099ecf326f3bf855a1a77db7bf6cb14fcc841aecfa6fe75912a84c
+examples/flagship/infer.sd,1,llvm,"value type Simd(""f32x8"")",120656,d19e1c5da95ab72e1cff8d49d00f95e82cc98feb15d58f1a635857c9bd235d54
+examples/flagship/raytracer.sd,1,llvm,value type F32,179416,457580d8c6a71f2f29cb035aec27b6452575359856b68a1dd17af000ad1670c3
+examples/flagship/sdu.sd,1,llvm,value type Pointer(true),97976,9c866c3990f5a9934721c3fb80e95effb6ce1b6831c41df7f3066383fbea22f9
+examples/flagship/tui.sd,1,llvm,foreign ABI for sd31_event,93408,1ec8ffe179fd6112dfe72d1af1295916bc2ab8dae8d871fcce09c52792e5dff3
+examples/flagship/web_mcp.sd,0,native,,112328,d9d0bc441f1c14ecb75b75c03ad823351dfd267e6c988ad2c098033bd52394c4
+examples/frequency.sd,0,native,,32288,07ff94eb94fcf9f5b10748e7c0280e9b3debf90bf9609eb0e3474b27f81cd09a
+examples/hello.sd,0,native,,27552,d3cd69923d9ac70deb914e51ce4b57baf3baa755b4eb44aa5e12840c2dc5ec23
+examples/histogram.sd,1,llvm,unsupported statement in histogram,51760,a22c9790db80eb61b7c8058952509b7b23527324258b609c49676f76543643c2
+examples/http_async.sd,1,llvm,calling convention for main,71248,1941236b6f0e752010a4edb5f74b62f40c07ac8015ef42a3348a2a177db9fa48
+examples/http_json.sd,1,llvm,call to os_send,102848,ae1d7722943c27b41c0529b06b6352981a9e254715f84a267502b63212a58bb7
+examples/lines.sd,0,native,,27584,7f884860fa2c4a7f2662ee4ea9dab1baac826d50ec1792bbb3b4e0721e1e0090
+examples/orders/confirm.sd,0,native,,378888,318da61924ac55f6e950b47731f9560274e901f3a91f70de2d2e21fcd0d13e76
+examples/orders/consumer.sd,0,native,,206856,8b5071d37558579d746df58902ad839cc4c507cca0b1596cb10708c4af9c348f
+examples/orders/overlap.sd,1,llvm,call to $par$submit,385072,4692b7579e0238ff194d3ed85940fa05c59bab33f57070b62b039e464ff7bee2
+examples/orders/reader.sd,0,native,,201104,ea66946aeaaf3e6c8168c7b22eb2f78895bcbe501ccbda8ca998cf3492f895d9
+examples/orders/reserve.sd,1,llvm,calling convention for main,588968,ae55acc64765387745e052c64d8555aca41a6ccd949d4ee69158336159f44272
+examples/orders/retry.sd,0,native,,229400,9ac39f3cbbfc680fc6b6f890419998865c960ee063a6cdcb13ca989e753b5a77
+examples/orders/server.sd,1,llvm,calling convention for main,567888,055e001c8d8db856b46d71e6e02f6acd8027bc65bdc098cb33736d2267deaa32
+examples/orders/workload.sd,0,native,,217576,94fc8c0bc920987bf6e92995846696cfa8502ee744501fa0d06c1665083f11af
+examples/particles.sd,1,llvm,call to $columns,55856,c2d0aac3a07609471e47fa972bca733ea00a288adbbf90e58fcc8798411452c2
+examples/pycli/tool.sd,0,native,,177064,e4bf1886a5eedf896bc361405549f070a87f5308b3f7916955104ab427aa0709
+examples/records.sd,1,llvm,call to $par$$lambda$0,55976,81d5ed4ad71548bd79439def7c64638664784aa8d0420f30e991fcf6dc240c5f
+examples/sort.sd,0,native,,32024,056dc15aeb0281d411eb57ca1c686a1dc0d260a4adfcbce6148299939356aac9
+examples/spectral.sd,1,llvm,call to sqrt,56024,994360e21a6aa8b09c3c20ed5e4727fe06be615276e72ad2478fab968cee576b
+examples/verification/weak.sd,0,native,,27688,97743c46b3acc5737db245911779ac39161bade368de3203b6c958aa997e3748
+examples/words.sd,0,native,,31720,180771cd8bc4847783b1a09baa77e5a57fdfd3f11e37eed80c1eed59bf68ac80

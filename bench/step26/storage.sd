@@ -1,0 +1,18 @@
+// One writer, then a separate reader after the harness cuts the last byte.
+import std.dbtest
+
+fn main() {
+    if arg(0) == "reader" {
+        var db = dbtest.reopen("case.wal")
+        print(dbtest.run(inout db, "SELECT COUNT(*) FROM orders"))
+        print(dbtest.run(inout db, "SELECT COUNT(*) FROM orders WHERE id=7 AND units=3"))
+        print(dbtest.run(inout db, "SELECT COUNT(*) FROM reservations"))
+        print(dbtest.run(inout db, "SELECT COUNT(*) FROM reservations WHERE id=7"))
+        return
+    }
+    var db = dbtest.fresh("case.wal", "CREATE TABLE orders(id INT PRIMARY KEY, units INT); CREATE TABLE reservations(id INT); INSERT INTO orders VALUES(7,3); INSERT INTO reservations VALUES(7)")
+    let before = len(read_file("case.wal"))
+    let mid = if arg(0) == "split" { "COMMIT; BEGIN;" } else { "" }
+    dbtest.run(inout db, "BEGIN; UPDATE orders SET units=1; " + mid + " INSERT INTO reservations VALUES(8); COMMIT")
+    println(before)
+}

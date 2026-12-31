@@ -1,0 +1,18 @@
+import cases
+import std.service
+
+fn main() {
+    let origin = arg(0)
+    let ca = arg(1)
+    let first = cases.order("empty", 201)
+    if arg(2) == "lost" {
+        let r = service.send(origin, ca, 4000, first)
+        if is_Ok(r) { fail("expected a lost reply") }
+    } else if arg(2) != "restart" {
+        service.live(origin, ca, 4000, first)
+    }
+    service.live(origin, ca, 4000, cases.order("existing", 200))
+    service.live(origin, ca, 4000, cases.conflict())
+    service.live(origin, ca, 4000, cases.invalid())
+    println("consumer passed")
+}

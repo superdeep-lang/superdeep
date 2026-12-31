@@ -1,0 +1,2156 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler_sha256": "8151309b1831d5552ab672c9fc247eaec1c1fc0f654e9138ad980ec006e0634a",
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+  "seed": 129442,
+  "rounds": 31,
+  "resamples": 4000,
+  "build": {
+    "swift": "Swift version 6.1.2 (swift-6.1.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "flags": {
+      "Superdeep-lines": [
+        "/workspace/superdeep/target/release/sdeep",
+        "build",
+        "/workspace/superdeep/bench/step13/lines.sd",
+        "--release",
+        "--no-cache",
+        "--workers",
+        "4"
+      ],
+      "Rust-lines": [
+        "rustc",
+        "--edition=2021",
+        "-O",
+        "-Ctarget-cpu=native",
+        "-Ccodegen-units=1",
+        "--cfg",
+        "lines",
+        "/workspace/superdeep/bench/step13/control.rs"
+      ],
+      "Swift-lines": [
+        "/workspace/scratch/step13/swift/usr/bin/swiftc",
+        "-O",
+        "-whole-module-optimization",
+        "-target-cpu",
+        "native",
+        "-module-cache-path",
+        "/workspace/superdeep/build/step13/modules",
+        "-D",
+        "LINES",
+        "/workspace/superdeep/bench/step13/control.swift"
+      ],
+      "Superdeep-words": [
+        "/workspace/superdeep/target/release/sdeep",
+        "build",
+        "/workspace/superdeep/examples/words.sd",
+        "--release",
+        "--no-cache",
+        "--workers",
+        "4"
+      ],
+      "Rust-words": [
+        "rustc",
+        "--edition=2021",
+        "-O",
+        "-Ctarget-cpu=native",
+        "-Ccodegen-units=1",
+        "--cfg",
+        "words",
+        "/workspace/superdeep/bench/step13/control.rs"
+      ],
+      "Swift-words": [
+        "/workspace/scratch/step13/swift/usr/bin/swiftc",
+        "-O",
+        "-whole-module-optimization",
+        "-target-cpu",
+        "native",
+        "-module-cache-path",
+        "/workspace/superdeep/build/step13/modules",
+        "-D",
+        "WORDS",
+        "/workspace/superdeep/bench/step13/control.swift"
+      ],
+      "Superdeep-score": [
+        "/workspace/superdeep/target/release/sdeep",
+        "build",
+        "/workspace/superdeep/bench/step13/score.sd",
+        "--release",
+        "--no-cache",
+        "--workers",
+        "1"
+      ],
+      "Rust-score": [
+        "rustc",
+        "--edition=2021",
+        "-O",
+        "-Ctarget-cpu=native",
+        "-Ccodegen-units=1",
+        "--cfg",
+        "score",
+        "/workspace/superdeep/bench/step13/control.rs"
+      ],
+      "Swift-score": [
+        "/workspace/scratch/step13/swift/usr/bin/swiftc",
+        "-O",
+        "-whole-module-optimization",
+        "-target-cpu",
+        "native",
+        "-module-cache-path",
+        "/workspace/superdeep/build/step13/modules",
+        "-D",
+        "SCORE",
+        "/workspace/superdeep/bench/step13/control.swift"
+      ]
+    },
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpu_quota": "400000 100000",
+    "objcopy": "GNU objcopy (GNU Binutils for Debian) 2.44",
+    "artifacts_sha256": {
+      "Superdeep-lines": "fe6a9eb1fc3de631ccd3368695971e5e262a7169b501b7f91ac56f402ca891b0",
+      "Rust-lines": "a11420b84ad982ef3268e74c6c9026e96cb1870f1081497fb1a7989e8af985c8",
+      "Swift-lines": "872583c9e31aa2f8af2e25e40e5ce48af5656ea21bba60665598d5d57e010f63",
+      "Superdeep-words": "4c9ca95772a973ca491029363de5d76332e9275acfe40e74aeaf8ff7dd0a55bf",
+      "Rust-words": "b811016789ab811ca6899f97aa23b3f3e3f5bbcfeb5fc062ec19f16f6ef6981b",
+      "Swift-words": "47799a79f317a83c4f688c20f5ff5305c95616273d85f7e0331841f4719d785c",
+      "Superdeep-score": "77a4ceeb6a43fd2b71c74b9d31d6abb6c7f6ea81749577e198d0fe0832b63ad1",
+      "Rust-score": "ffa8abcf60ba792564349d05443598e4547c5ba1201b9f3a5465d1f626442cfc",
+      "Swift-score": "5f0eb7626f0d36f68b182321c4f75be45a45925a195e8bed3274ae17446c4fdb",
+      "Blood": "2f03618cda42ed15998233c1befb27243e6a0fe2b322e9b2e945607d91973bc6"
+    },
+    "sources_sha256": {
+      "bench/step13/control.swift": "452b97b6cd0774ee1e602beb04c54c87fa5842ff50850f4e5c132044e99f95d9",
+      "bench/step13/lines.sd": "8ec5f899f98123314d43517645c7a252e0ae33773094f0557fa5c54ed2f5e91d",
+      "bench/step13/score.sd": "12e392fc0cf7e2b22e4c293d2602d2bf8252251201c810660d3b342d351daa56",
+      "bench/step13/control.rs": "4c7702306d43df7d9c213db158d6e1716b92f988ed407ef15bc3dc92f0b49ba4",
+      "examples/words.sd": "c54eb89aefae5888d4cdafb89cb335d8974d6d8f0433e65bd33021f61f81dcc2",
+      "examples/flate/codec.sd": "90399306759cf589756baffa0987f07ac4d1ba35e3c41ed435a924fe981977ef",
+      "bench/inflate_control.c": "1ec51b32dc7029b08bb21d2eb166aedd95201a28479d8a95c8b0d4a017f686d9",
+      "bench/corpus.py": "aace256b8a9b839d0668b836a2fa299625a3aab5ac4879935c7addafff54d0f7",
+      "bench/step13.py": "2911a92be811efa782ecdafbb48772a3767f7ef427de090f195e7d25379af739",
+      "bench/step4.py": "6972a13aea3b9e964550d0fb96c5ae6b15ca74d474a2394548b39609af17a582",
+      "bench/step5.py": "c958d46256dd1d082e5ff4b4d316bf9d514e9f4a5c179a53efe6b4ad9f51409c",
+      "bench/step6.py": "fbaa4e6943297048432a4c5d527dde58cc69b1745e01dac2c24699bbcfa1604b",
+      "bench/step7.py": "dd983c1e122fbb0f2696a9902e0285964898ecd2fd51650b47c81f2a8ce2e325",
+      "bench/step10.py": "2fed3dedb0d4b8189ee85085d262ee52a3a8fcb83631eb0f971f8e2bc006455f",
+      "bench/step11.py": "33ce8695da1ec4b2535ec7bfdd00767203106aff12293104f4c8c56b8225dcc3",
+      "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+      "src/abi.rs": "07374bb41a23bebbeaaa6235c19e1682184775b479d4c9c49d87f9a712417920",
+      "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+      "src/bounds/contracts.rs": "f30afe13aa119a04b8b34c87532ca8513c12402e971fd8da0b1716332480689a",
+      "src/bounds/witness.rs": "2fa65c550b7a78e784bf8af5c6ca737275890eb455b5c92540d6e320097e7909",
+      "src/bounds.rs": "956e4ba4840ca0002c1662b3b1ec2ef37a0eb68f8560a98c88b55c8f51394e59",
+      "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+      "src/cache.rs": "ce412dd10e3642477a872daf180c05f1a21c6e27d47c5bbaebe101c5c698cf21",
+      "src/check.rs": "040abedcbd74aab6068336ce88175f28edf66511a5a6290f4a43add87ca1f38e",
+      "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+      "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+      "src/codegen/target.rs": "4b5d7d8d187db0682d0923488d6e1aca39d2d014887ffbbbe08f91bbec8c691e",
+      "src/codegen/values.rs": "63a1a5edc0221aa49880a7b279d2991f370046d0701dc65f585c8a7c2d1ee514",
+      "src/codegen/vector.rs": "c9724ac1fea99d37950f6c1ddc6d9e126873a144518a4c74e810f2e0cda0e5ac",
+      "src/codegen.rs": "52254c2dd668b4e47c70df0749b3d313ecfe0f76e9e731aa199bad936f629010",
+      "src/contracts.rs": "233917211db2ca73e4c114ba5d0d4988672baa72ab17eb0662dc8c49cebba6c1",
+      "src/ctypes.py.in": "79cf0cce6c23094f15da81503200336f48ec1f0f5a6d6af139c48b90090c0b9d",
+      "src/fast.rs": "906af99376f4f03eabd45d39edcddc9144b1ef7898e23c44dea8df57e4ff98a8",
+      "src/lib.rs": "982bc64ac0275128b5d5a1e2f9cd9ed267bb290bc23fbfc7d2e88a96a316ba7a",
+      "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+      "src/modules/functional.rs": "5e652d43e96e9a0a24bfcada664e49821c60f74083e08a78aca862192bde72d5",
+      "src/modules/infer.rs": "bf99e4a9fde34a92416ac84b66b8ee5ff69a6a5267dac2c06dc3124a2fde260b",
+      "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+      "src/modules/scoped.rs": "ca1ee6fce1c721f6241ece43f28f8ffa9cdf70131edb0dd646713cd27052055d",
+      "src/modules/traits.rs": "c2b82fe5a4e9853bde47df6114317c889d1a3a33a838820d9ece6b5c2538326b",
+      "src/modules.rs": "ddfc1a9d3392b8f8f105a0b23ba8921b3bc1a3f57996f77a03ac5788b0097e2e",
+      "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+      "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+      "src/pipeline.rs": "2846bc896e7e0ec96b8413f4d8ca2d0d09d117aa13a53c3175e2c785fc93385a",
+      "src/project.rs": "1d37ec95c1a169ac6879208527b97f4ba654cbc5e5fbdda6148b62ffb1aa0e1c",
+      "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+      "src/report.rs": "4dd6cc5559787bfb1d4cc3191e7678a41528225d8f185c9029be7c560b36e22d",
+      "src/runtime.ll": "2ecf3502b11eb97692251e1a56fbca683ea5aa55708c88485d366d8c2b632068",
+      "src/sdir/effects.rs": "607d81d54212bf9a1d965b36c4dd37a2c3b9f7ecf1e7465ac633306dca5d4f9b",
+      "src/sdir/template.rs": "3fb21c9dfbf5ad51a920b2538838a8978300bfbb98aee393fdd9881fac69a44d",
+      "src/sdir.rs": "8a0cd3ee578a156470f0cc137db6373e061706f321afec17222979da6b9039b8",
+      "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+      "src/syntax/format.rs": "8ea37ad86e2c6741f549db9b2173345fa4cf50e1c7040e474b6bd7bb9037656b",
+      "src/syntax.rs": "9871bff6ddd061404abbc3e3e66dc32f2e9728111aea0384419e3a06d8053c59",
+      "std/core.sd": "de41dfd14fecf7ea15ce07970734949c7f378ff97bebf7f07d4b0bf1100385b7",
+      "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+      "std/flate.sd": "547dddc1e29aba93bb6f22b5f95848fa895a101378e6ecd38c31d186a9f04986",
+      "std/fs.sd": "b6972bad775b845bf862f8f861bc5af9f7934788128d4f5fffad0ccedeb9770e",
+      "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+      "std/json.sd": "438e6ca37ee1406dac2da8cac2b2ed4a737fec0c4fd329e473f398a24cae9a11",
+      "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+      "std/net.sd": "8c831c3e1ffb65e56daa2b242b543901064f4395c2e43d3cfe2f3eb1b1be1a3d",
+      "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+      "std/process.sd": "8d009e6769eb2d66ccb4cb4793b97e081cfc041e614f94d19db6825b631dd792",
+      "std/regex.sd": "20e5c0b1aef5099533c34f184bf866815916ce270dba79fe8175058c0bfe1cf7",
+      "std/time.sd": "b53403024e1139cc9c8c9b3e017ec510e3295bdc2237f9bda9d3f384752f2624"
+    }
+  },
+  "corpus_sha256": "5cd8bb327d8124c941add4ff761722957628528ea7ac02b142b62b2ff62663a4",
+  "lines": {
+    "expected": "500000 /workspace/superdeep/build/step13/log50m.txt",
+    "argv": {
+      "Superdeep": [
+        "/workspace/superdeep/build/step13/Superdeep-lines",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Rust": [
+        "/workspace/superdeep/build/step13/Rust-lines",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Swift": [
+        "/workspace/superdeep/build/step13/Swift-lines",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Blood": [
+        "/workspace/scratch/step13/bwc-bin",
+        "-l",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ]
+    },
+    "samples_ns": {
+      "Superdeep": [
+        6619698,
+        7203071,
+        9751176,
+        10511379,
+        8910571,
+        6383412,
+        23994899,
+        7189776,
+        7852002,
+        6442472,
+        13891741,
+        8744736,
+        10757197,
+        8564694,
+        6278020,
+        6558378,
+        16658635,
+        10063176,
+        5731158,
+        6103776,
+        6213125,
+        8164005,
+        7743295,
+        6585306,
+        6621330,
+        25580098,
+        26180933,
+        11926736,
+        16223894,
+        12917280,
+        23133870
+      ],
+      "Rust": [
+        9835041,
+        10854723,
+        19344022,
+        8148091,
+        10220432,
+        12029913,
+        21540798,
+        9788198,
+        8819795,
+        8595867,
+        25200759,
+        8833210,
+        27273131,
+        8743565,
+        8239617,
+        19447472,
+        31964990,
+        9807116,
+        8296283,
+        10939755,
+        8996549,
+        12095619,
+        20783578,
+        10627791,
+        28003838,
+        38757890,
+        84078969,
+        18485259,
+        29880780,
+        22506841,
+        23070132
+      ],
+      "Swift": [
+        46581917,
+        45324846,
+        45864453,
+        57781744,
+        58802443,
+        36730162,
+        41393674,
+        44460997,
+        35698540,
+        104431220,
+        92865932,
+        63521255,
+        53907789,
+        42501341,
+        78852633,
+        50065585,
+        67348606,
+        50141353,
+        59485489,
+        57024146,
+        57550985,
+        46369519,
+        49495584,
+        45175663,
+        68408061,
+        85159299,
+        82925870,
+        78147468,
+        76129704,
+        47395773,
+        65459653
+      ],
+      "Blood": [
+        7711634,
+        7612502,
+        14259439,
+        16822406,
+        11123296,
+        11007131,
+        8304148,
+        9463597,
+        9553095,
+        7629222,
+        17716742,
+        9410524,
+        9535320,
+        11608863,
+        9303347,
+        12886471,
+        111193950,
+        10448148,
+        11976496,
+        36562933,
+        7367246,
+        10745602,
+        10993772,
+        11334309,
+        11040705,
+        19781387,
+        23995485,
+        16514022,
+        25549429,
+        22202915,
+        16735765
+      ]
+    },
+    "order": [
+      [
+        "Swift",
+        "Rust",
+        "Superdeep",
+        "Blood"
+      ],
+      [
+        "Blood",
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust",
+        "Blood"
+      ],
+      [
+        "Blood",
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Blood",
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Blood",
+        "Superdeep",
+        "Rust",
+        "Swift"
+      ],
+      [
+        "Superdeep",
+        "Rust",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Blood",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Blood",
+        "Swift"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Blood",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Blood",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Blood",
+        "Superdeep",
+        "Rust",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Blood",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Blood",
+        "Swift"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Rust",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Blood",
+        "Superdeep"
+      ],
+      [
+        "Superdeep",
+        "Blood",
+        "Rust",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Blood",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust",
+        "Blood"
+      ],
+      [
+        "Superdeep",
+        "Blood",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep",
+        "Blood"
+      ],
+      [
+        "Blood",
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Rust",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ]
+    ],
+    "median_ms": {
+      "Superdeep": 8.564694,
+      "Rust": 12.029913,
+      "Swift": 57.024146,
+      "Blood": 11.123296
+    },
+    "output_sha256": {
+      "Superdeep": "5bf9bdd14f5a8fc4fd739c85968a5421f1dbe03c338de2eb5aaa764bd716c1a5",
+      "Rust": "5bf9bdd14f5a8fc4fd739c85968a5421f1dbe03c338de2eb5aaa764bd716c1a5",
+      "Swift": "5bf9bdd14f5a8fc4fd739c85968a5421f1dbe03c338de2eb5aaa764bd716c1a5",
+      "Blood": "5bf9bdd14f5a8fc4fd739c85968a5421f1dbe03c338de2eb5aaa764bd716c1a5"
+    },
+    "ratios": {
+      "Rust": {
+        "reference": "Superdeep",
+        "time_ratio": 1.4045934390650736,
+        "paired_95": [
+          1.1246812939807445,
+          2.463287399413773
+        ]
+      },
+      "Swift": {
+        "reference": "Superdeep",
+        "time_ratio": 6.658048261852672,
+        "paired_95": [
+          5.1420826575174114,
+          8.021820692868362
+        ]
+      },
+      "Blood": {
+        "reference": "Superdeep",
+        "time_ratio": 1.2987382853374563,
+        "paired_95": [
+          1.0938028908567237,
+          1.6623746286622174
+        ]
+      }
+    },
+    "median_95_ms": {
+      "Superdeep": [
+        7.189776,
+        10.511379
+      ],
+      "Rust": [
+        9.835041,
+        20.783578
+      ],
+      "Swift": [
+        47.395773,
+        63.521255
+      ],
+      "Blood": [
+        10.448148,
+        14.259439
+      ]
+    }
+  },
+  "words": {
+    "expected": "500000 4000502 50347177 /workspace/superdeep/build/step13/log50m.txt",
+    "argv": {
+      "Superdeep": [
+        "/workspace/superdeep/build/step13/Superdeep-words",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Rust": [
+        "/workspace/superdeep/build/step13/Rust-words",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Swift": [
+        "/workspace/superdeep/build/step13/Swift-words",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Blood": [
+        "/workspace/scratch/step13/bwc-bin",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ]
+    },
+    "samples_ns": {
+      "Superdeep": [
+        8183050,
+        13661097,
+        7254636,
+        17280371,
+        7856892,
+        6680251,
+        7008777,
+        10649214,
+        7406559,
+        10545883,
+        7503834,
+        8252921,
+        7643123,
+        11585105,
+        7020587,
+        6434625,
+        6714711,
+        7840385,
+        7728590,
+        7470081,
+        9757274,
+        7508184,
+        7668628,
+        15140858,
+        6632169,
+        6879803,
+        8587971,
+        9216213,
+        6757683,
+        6736327,
+        7513416
+      ],
+      "Rust": [
+        28773094,
+        17623713,
+        17990961,
+        57200937,
+        20473544,
+        16214454,
+        18116204,
+        19049682,
+        17556055,
+        18920698,
+        16701814,
+        20174087,
+        16928536,
+        39078641,
+        17617102,
+        17843510,
+        17517700,
+        18741623,
+        17305077,
+        18286886,
+        16542488,
+        22429831,
+        19283019,
+        17742837,
+        19493512,
+        16420845,
+        21082480,
+        17012152,
+        18014076,
+        16830037,
+        21942038
+      ],
+      "Swift": [
+        127433542,
+        59667048,
+        63478943,
+        62473863,
+        79910553,
+        76676854,
+        54418601,
+        63026933,
+        55844440,
+        58343845,
+        56688112,
+        57511616,
+        55532468,
+        51475947,
+        58364695,
+        55752368,
+        52090275,
+        54287979,
+        98639205,
+        54571631,
+        75223276,
+        59491205,
+        58655775,
+        59394756,
+        55120776,
+        66733222,
+        56027955,
+        63624333,
+        53134263,
+        54242707,
+        60023374
+      ],
+      "Blood": [
+        18417774,
+        8859430,
+        9470799,
+        9393028,
+        17230291,
+        10529516,
+        9383742,
+        9931892,
+        8710729,
+        11386719,
+        8550103,
+        13215995,
+        7385080,
+        9212254,
+        8424243,
+        8912134,
+        9805662,
+        9771188,
+        12959509,
+        39066747,
+        7987727,
+        14182836,
+        11805016,
+        8788917,
+        7177989,
+        19371178,
+        10267284,
+        13588621,
+        9684172,
+        9014487,
+        10960758
+      ]
+    },
+    "order": [
+      [
+        "Swift",
+        "Rust",
+        "Superdeep",
+        "Blood"
+      ],
+      [
+        "Blood",
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust",
+        "Blood"
+      ],
+      [
+        "Blood",
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Blood",
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Blood",
+        "Superdeep",
+        "Rust",
+        "Swift"
+      ],
+      [
+        "Superdeep",
+        "Rust",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Blood",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Blood",
+        "Swift"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Blood",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Blood",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Blood",
+        "Superdeep",
+        "Rust",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Blood",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Blood",
+        "Swift"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Rust",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Blood",
+        "Superdeep"
+      ],
+      [
+        "Superdeep",
+        "Blood",
+        "Rust",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Blood",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust",
+        "Blood"
+      ],
+      [
+        "Superdeep",
+        "Blood",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep",
+        "Blood"
+      ],
+      [
+        "Blood",
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Rust",
+        "Swift",
+        "Blood"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust",
+        "Blood"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Blood",
+        "Rust"
+      ]
+    ],
+    "median_ms": {
+      "Superdeep": 7.643123,
+      "Rust": 18.014076,
+      "Swift": 58.364695,
+      "Blood": 9.771188
+    },
+    "output_sha256": {
+      "Superdeep": "74aba1343bcd58568041e654d1c8f9eaeb6e7e25a22bfb0df147b810ee783270",
+      "Rust": "74aba1343bcd58568041e654d1c8f9eaeb6e7e25a22bfb0df147b810ee783270",
+      "Swift": "74aba1343bcd58568041e654d1c8f9eaeb6e7e25a22bfb0df147b810ee783270",
+      "Blood": "74aba1343bcd58568041e654d1c8f9eaeb6e7e25a22bfb0df147b810ee783270"
+    },
+    "ratios": {
+      "Rust": {
+        "reference": "Superdeep",
+        "time_ratio": 2.356899921668145,
+        "paired_95": [
+          2.21386940077355,
+          2.5182550786486466
+        ]
+      },
+      "Swift": {
+        "reference": "Superdeep",
+        "time_ratio": 7.636236522688435,
+        "paired_95": [
+          7.132388901448726,
+          8.042284271740167
+        ]
+      },
+      "Blood": {
+        "reference": "Superdeep",
+        "time_ratio": 1.2784287260587066,
+        "paired_95": [
+          1.1749746983088203,
+          1.4523163084465878
+        ]
+      }
+    },
+    "median_95_ms": {
+      "Superdeep": [
+        7.406559,
+        8.18305
+      ],
+      "Rust": [
+        17.617102,
+        19.049682
+      ],
+      "Swift": [
+        55.84444,
+        62.473863
+      ],
+      "Blood": [
+        9.212254,
+        10.960758
+      ]
+    }
+  },
+  "score": {
+    "expected": "6348448295",
+    "argv": {
+      "Superdeep": [
+        "/workspace/superdeep/build/step13/Superdeep-score",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Rust": [
+        "/workspace/superdeep/build/step13/Rust-score",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ],
+      "Swift": [
+        "/workspace/superdeep/build/step13/Swift-score",
+        "/workspace/superdeep/build/step13/log50m.txt"
+      ]
+    },
+    "samples_ns": {
+      "Superdeep": [
+        14985247,
+        15503094,
+        29053307,
+        20276715,
+        15693823,
+        17136080,
+        14834347,
+        17801507,
+        15140674,
+        18021660,
+        15890650,
+        17441401,
+        53427706,
+        18095630,
+        14490580,
+        14778290,
+        23352260,
+        17017295,
+        16142265,
+        17337018,
+        14706095,
+        15736367,
+        16897087,
+        15080114,
+        15951545,
+        19698417,
+        21448842,
+        18381282,
+        16596773,
+        18432100,
+        22253541
+      ],
+      "Rust": [
+        74980845,
+        52457236,
+        53649227,
+        53805480,
+        55084783,
+        56224794,
+        53422008,
+        52129198,
+        56492356,
+        56882626,
+        57531657,
+        62316204,
+        51860295,
+        65466980,
+        70923083,
+        56911542,
+        54926309,
+        50153375,
+        55549815,
+        53271702,
+        53903719,
+        52722870,
+        55729353,
+        54102790,
+        56474391,
+        52361316,
+        100547563,
+        55956249,
+        55491914,
+        54086942,
+        57811386
+      ],
+      "Swift": [
+        83952423,
+        81782177,
+        80880457,
+        82693003,
+        79539076,
+        108173641,
+        81976721,
+        77373888,
+        79568424,
+        82763322,
+        81733100,
+        115884054,
+        78154465,
+        73859792,
+        78339101,
+        81827277,
+        88147009,
+        78459161,
+        82679419,
+        82238168,
+        82652847,
+        87134237,
+        82677906,
+        79023324,
+        77848090,
+        79161458,
+        87462526,
+        80458211,
+        75467865,
+        82165554,
+        93310592
+      ]
+    },
+    "order": [
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Superdeep",
+        "Swift"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Swift",
+        "Superdeep",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Rust",
+        "Swift",
+        "Superdeep"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Superdeep",
+        "Swift",
+        "Rust"
+      ],
+      [
+        "Swift",
+        "Rust",
+        "Superdeep"
+      ]
+    ],
+    "median_ms": {
+      "Superdeep": 17.017295,
+      "Rust": 55.491914,
+      "Swift": 81.827277
+    },
+    "output_sha256": {
+      "Superdeep": "2912afd48907f9298a2ac33b79a915ef37baa3b6aa125e4f33a66bdeef399792",
+      "Rust": "2912afd48907f9298a2ac33b79a915ef37baa3b6aa125e4f33a66bdeef399792",
+      "Swift": "2912afd48907f9298a2ac33b79a915ef37baa3b6aa125e4f33a66bdeef399792"
+    },
+    "ratios": {
+      "Rust": {
+        "reference": "Superdeep",
+        "time_ratio": 3.260912736131095,
+        "paired_95": [
+          3.0392252745792816,
+          3.5078889850481567
+        ]
+      },
+      "Swift": {
+        "reference": "Superdeep",
+        "time_ratio": 4.808477316753338,
+        "paired_95": [
+          4.530789929088838,
+          5.158802251638543
+        ]
+      }
+    },
+    "median_95_ms": {
+      "Superdeep": [
+        15.89065,
+        18.02166
+      ],
+      "Rust": [
+        53.903719,
+        56.474391
+      ],
+      "Swift": [
+        79.568424,
+        82.677906
+      ]
+    }
+  },
+  "raw_deflate": {
+    "input_sha256": "c90def38718dbda6de40edfdd4efc8cd9bf8edb805e63dfdfc42447a48ab8b09",
+    "plain_bytes": 1048576,
+    "library_sha256": "8ae12142e79945ba9939bbae8f8d356b7506e84724e34bd3a99c1760eddae65c",
+    "wrapper_sha256": "dce5080a39d17dbb1e795973d76cc1317c7fbece829e9beebf2630f45e665889",
+    "rattle_driver": "unavailable",
+    "flags": [
+      "clang",
+      "-std=c99",
+      "-O3",
+      "-march=native",
+      "-ffp-contract=off",
+      "-pthread",
+      "/workspace/superdeep/build/step13/raw.c",
+      "-DSUPERDEEP",
+      "-I",
+      "/workspace/superdeep/build/step13",
+      "/workspace/superdeep/build/step13/libcodec.so",
+      "-Wl,-rpath,/workspace/superdeep/build/step13"
+    ],
+    "samples_ns": {
+      "Superdeep": [
+        9757303,
+        11731396,
+        10844380,
+        12516027,
+        11082769,
+        12683155,
+        8716945,
+        10666021,
+        8193199,
+        8994281,
+        8749852,
+        11330998,
+        13069233,
+        13076672,
+        8808612,
+        9336964,
+        8278011,
+        8048044,
+        14400276,
+        9382432,
+        7202055,
+        9923841,
+        10054974,
+        9755380,
+        11225389,
+        24896736,
+        19062953,
+        20123550,
+        13496607,
+        8881595,
+        31457324
+      ]
+    },
+    "order": [
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ],
+      [
+        "Superdeep"
+      ]
+    ],
+    "median_ms": {
+      "Superdeep": 10.666021
+    },
+    "output_sha256": {
+      "Superdeep": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e"
+    },
+    "ratios": {},
+    "median_95_ms": {
+      "Superdeep": [
+        9.382432,
+        11.731396
+      ]
+    }
+  },
+  "latency": {
+    "order": [
+      [
+        "rustc",
+        "structure",
+        "literal",
+        "verify"
+      ],
+      [
+        "verify",
+        "rustc",
+        "literal",
+        "structure"
+      ],
+      [
+        "rustc",
+        "literal",
+        "structure",
+        "verify"
+      ],
+      [
+        "verify",
+        "structure",
+        "literal",
+        "rustc"
+      ],
+      [
+        "verify",
+        "literal",
+        "rustc",
+        "structure"
+      ],
+      [
+        "verify",
+        "literal",
+        "structure",
+        "rustc"
+      ],
+      [
+        "literal",
+        "structure",
+        "rustc",
+        "verify"
+      ],
+      [
+        "rustc",
+        "verify",
+        "literal",
+        "structure"
+      ],
+      [
+        "rustc",
+        "literal",
+        "verify",
+        "structure"
+      ],
+      [
+        "structure",
+        "literal",
+        "verify",
+        "rustc"
+      ],
+      [
+        "rustc",
+        "literal",
+        "verify",
+        "structure"
+      ],
+      [
+        "rustc",
+        "verify",
+        "structure",
+        "literal"
+      ],
+      [
+        "rustc",
+        "structure",
+        "literal",
+        "verify"
+      ],
+      [
+        "rustc",
+        "verify",
+        "structure",
+        "literal"
+      ],
+      [
+        "verify",
+        "literal",
+        "structure",
+        "rustc"
+      ],
+      [
+        "structure",
+        "rustc",
+        "verify",
+        "literal"
+      ],
+      [
+        "structure",
+        "literal",
+        "verify",
+        "rustc"
+      ],
+      [
+        "rustc",
+        "literal",
+        "verify",
+        "structure"
+      ],
+      [
+        "literal",
+        "structure",
+        "rustc",
+        "verify"
+      ],
+      [
+        "rustc",
+        "structure",
+        "verify",
+        "literal"
+      ],
+      [
+        "literal",
+        "verify",
+        "structure",
+        "rustc"
+      ],
+      [
+        "structure",
+        "rustc",
+        "verify",
+        "literal"
+      ],
+      [
+        "structure",
+        "literal",
+        "rustc",
+        "verify"
+      ],
+      [
+        "rustc",
+        "literal",
+        "structure",
+        "verify"
+      ],
+      [
+        "literal",
+        "verify",
+        "rustc",
+        "structure"
+      ],
+      [
+        "structure",
+        "literal",
+        "rustc",
+        "verify"
+      ],
+      [
+        "rustc",
+        "structure",
+        "literal",
+        "verify"
+      ],
+      [
+        "verify",
+        "rustc",
+        "literal",
+        "structure"
+      ],
+      [
+        "literal",
+        "structure",
+        "rustc",
+        "verify"
+      ],
+      [
+        "literal",
+        "rustc",
+        "structure",
+        "verify"
+      ],
+      [
+        "rustc",
+        "literal",
+        "verify",
+        "structure"
+      ]
+    ],
+    "samples_ns": {
+      "literal": [
+        8340387,
+        9567327,
+        9046691,
+        9006897,
+        13300220,
+        12341624,
+        12092159,
+        9685114,
+        8888478,
+        12920342,
+        9288909,
+        11445050,
+        14070047,
+        12994786,
+        8926388,
+        11790299,
+        9116019,
+        9212903,
+        9430355,
+        9544356,
+        7767830,
+        11295703,
+        11426555,
+        11366233,
+        13825464,
+        8834684,
+        9256754,
+        10090684,
+        8674455,
+        13292612,
+        12260830
+      ],
+      "structure": [
+        144114928,
+        121751793,
+        164751104,
+        109977954,
+        134534872,
+        128659906,
+        244404149,
+        132998986,
+        129875567,
+        153851449,
+        116743027,
+        160467900,
+        200284347,
+        129529053,
+        179333734,
+        118205366,
+        118241501,
+        120605576,
+        115364756,
+        116434851,
+        105809527,
+        133932859,
+        121511744,
+        111296867,
+        137864821,
+        115922014,
+        121743059,
+        120391181,
+        125933190,
+        127673383,
+        118918421
+      ],
+      "rustc": [
+        180623545,
+        170081293,
+        156565557,
+        288240948,
+        186692432,
+        166864043,
+        230832522,
+        166527880,
+        169994139,
+        172976831,
+        281189776,
+        167009597,
+        158189505,
+        273905955,
+        179399021,
+        154430981,
+        160817341,
+        157066216,
+        167571230,
+        159207707,
+        172685598,
+        161096200,
+        150977492,
+        175995652,
+        289064113,
+        162495401,
+        151342449,
+        202682783,
+        262899085,
+        219570984,
+        165672563
+      ],
+      "verify": [
+        1478338,
+        1499975,
+        1475887,
+        1191496,
+        3756910,
+        2690178,
+        1670175,
+        1810161,
+        3123974,
+        1845495,
+        1658248,
+        1486885,
+        3422100,
+        2068340,
+        1986784,
+        1827589,
+        2477022,
+        1718753,
+        3806511,
+        2094343,
+        1479577,
+        1633358,
+        2159108,
+        1610912,
+        1575999,
+        2130077,
+        1501650,
+        1833949,
+        3935450,
+        2511949,
+        2320739
+      ]
+    },
+    "input_sha256": {
+      "literal": [
+        "8122b085898b0177618159d012543c1cb5fa63c4cebcc898417d52ea7b5797a9",
+        "462c94eb85e4f0c501d95734aef629322ce0f7ce272f86badcdc3219f11aa4fd",
+        "b4f90d5a767032af9c623253c1ffb42ad8ae811ef1d7af692f50673739c580f6",
+        "4f5639c2763a45eb893582754ee294c2282f0257a37f381957b59575eb77abdb",
+        "e3bf0b07bc42c16832670ddf8769c74d4ddf114e9139e56dd9914c24a6734e7c",
+        "61a72a2c3349a38c0ce42391e0650210d71efccda33241a75175219ec4f1a0e7",
+        "e0198ec558f80782a0bf05f96b822273988418db8c27810475cc205c06495a22",
+        "8b27dd851d54e87fdec3c3698bc36302228ca246608baf685542412aad0ababb",
+        "6b63b680087c9f24e90f275f25c989454cd11f321899df414087003ed931468d",
+        "3c9610db7fe841beb8748224c0326a45f987833ffadd6f69f65b9cedb2816d58",
+        "eb4c15ceea2777d0a8c98458c63569e6972ce8215eb4920c39e955c52fae45d2",
+        "5a60e001b6bdc2189f433fdca7e246b363b75c101cecb529b7b5f50b7091fc2c",
+        "66c3bceaa04a1808efab2ab8dceaf6b5b391b78e63f7defb5cea065f8f5349ca",
+        "a8528ab87ea190c18ec25a37aa41378bf50af1f2bfd9885223b1190a48d99d0f",
+        "59bcc6ff8ff6279cd6bf27e693c1d0f541d85457acdf6bc040b3713281007256",
+        "cbd2cb839e9597705d3b96be76f584b578264c5845443038cc4d4b1e5cccab09",
+        "1b6ecad1b72e4d18e625d1e286194653f4e4eb532e314202524abcb9d2115625",
+        "3fc2a3e24fb25847d5540bd5c2975fccac44aac809c385b71d87687c48e69b54",
+        "da734462098d2e9bcc061d60d0eaa841f93325c76dc335820a927f1b20f915eb",
+        "7e2ffca4a3be8e438f7b7ff8a1c6b5117fbfe6a08f592dfe33198cbf1262072f",
+        "5b8234dcab1fa08a68244c58a81bb375babf057e99e7989eca9cc8004d31f16f",
+        "5a50d5b4abd7250502a7b756fc3c5b515ddf722c03ccf41435a7214ae11fa9c2",
+        "f598bec267248ac52d1aab2dc8c0fff129c8e63dc9d94ecb34d144e24bbfcc29",
+        "20ffb5b75b3465570cef70fe8392f2e6d669d8358e8fc30f69a1f8455f3c36d3",
+        "74bb875d50e7396eef199ef8b2fe5a2ac4cdd2c1b98271d4c98774f50c249468",
+        "7a143a3c91ccad8c72a383423b5a2fb7ee27457deb6fcefa25bea6ba13212f57",
+        "c1013bc5758e50b21144867dc0da91a16a21ba98cd1a7bf84d2e0a47533f48cb",
+        "64f86d38bbfd00ec3c69bc0f956ddd15ede7f29cd4020f2933ab2d8fe9b4753a",
+        "9c7b12c97abd1864ce998f9cac0dfaeb7f87d4aec24e9bd35c1d6331aeac24ab",
+        "64741ba08b50de96e54d43177d4855dc9433b2f10b61f8707bc87922cdc9cea8",
+        "05776a793073f48cb39bfcc5b81c6bbada16203d461c3dab94f67647ab8cc7d2"
+      ],
+      "structure": [
+        "1f9ec8581ab429f73261714af8a5f41b685ea06938882a3de8dc66263759e8f0",
+        "236bd68a5613f686c47a6429cb3479aa23c58c20e0305aa814a1ada9f788a946",
+        "467cf2307eff843331156a1dc12371edabcce9005417a0dba30295a63bad599f",
+        "a09966e886f94ec576e021eb72a60672c1915d5b7daaa4868fc6187ca48b491f",
+        "8c841f8eae400f06a5076b2ad723d460b2e46eeb8fe8cb4ad962e188d49f9535",
+        "04f276019c7bc91eaa4a2206da214a8b0bf34763eaa7c0bda82697af228c8966",
+        "7f03e580f9b6dec5b8fc97f2008b6b39876ec68c9c7ec34a03afd5b4040082e2",
+        "0e72fe397ce0d0ba927b369b38a76d6844e0c35fd71d9cc252aaee3430e55273",
+        "9708af80ba09cf5676b7c9f313c77f99a677a0a24ca9db8b30b5ff6bec2849ae",
+        "6a74d99dd6bee1b6458cb3f4a89dfb1af7370197b81478556ed0bfd89c47085a",
+        "1a28d36d519110df0eedf78706e11edd7225429d937c943289f36355f0695d21",
+        "6869f052dca52729c49b521adad6d3b354b59f4eecd59de9a30f55896ca91ae1",
+        "630f1633a055424990aa8de1b673f6ae5c06755605c1991f859ef48efd5be791",
+        "84e181ff8f4dedf4d2b6a499cb39fcb87fe6c671935158f107d069fff141d43f",
+        "4289d08110df361e26d438421592882c4ee8eedb3bd8b997bea17061e641a027",
+        "221051c57ba241ac3d162f2d582a9f632d99c131a0dd936545809696f7cdf4cc",
+        "79de40a128ca1292ed8c425cddccf6a3acebd913879577dfda7bf41a5b379836",
+        "d499ee310e876bfa9bb31de8e75e5d1b150c277f9deb341eae6318127038b303",
+        "1d63beef0de22cfec2449bdf85f02ec258ccb7d1a60b3e281d873fac8f8d2269",
+        "48684f6a3a65cf4996aa19b52ebcc42a83df7b599239cce184fce8e5839df726",
+        "209d97dd002dfd521136badce130ce1aeab8f9c7049a42197a14b5cfbbd880d6",
+        "d59cd755ea79fba0f8abfb10030a8a992e9c746998a0fce68315f8c9e991dba0",
+        "fc000c03327315c86cc15f2c73d370c1a7eb2e4a1dfc10ede18c61d04c79b172",
+        "77c1258ffabd8d7dd63a75047e75376e4b72be23c9fd105ad38e8c5ac88008af",
+        "d18aa87b6088a342b102b60c00cdb119bc6c89cecde6299be11fdbb5d76521bd",
+        "5aa987e73d07599f2a5d2e57e5dfdfeee1f5b52399226152b414b8e6567fc66f",
+        "50a5d5ce2c889d3924c543fa0211f45c246940b4314ffcbe3fcb41e95f15f03b",
+        "d29c23a1a575c0c6a9881e349e2b0f9f5e3f44b62277cc46ae310767d0d33582",
+        "0d3c5670208297699a41fb6f1b6c29427bebc8307faa8d8f6e7297a1fa1ca9f2",
+        "8d365d200c849d517f596b9ec678924c26d83fe0260f10c06ae5a8e31100c056",
+        "45b63999bec7154bdcaebcde5e0d19f8004abece58cbb5f418c7eb9065c42262"
+      ],
+      "rustc": [
+        "db3dac3b72c26eccf92e1efc89b2edef7970b8f61d5194c4f81c7bd5bd3079f3",
+        "19950d04b89b3b3e445cf9029749cc46b81b7d5e1a594ed40d39532fd6f19cd0",
+        "6eef9bc29aca583553aeed8767066e719c82e696b6c72b55120eaad57beca173",
+        "e318915bea0fc1c5ad153fbe718225ca751e4b387e37f8b12a11f9bb0ae7ab77",
+        "e2a70b02491102940663aa9b829f703c9b9237c5dc18a7d075ded9e27f051de8",
+        "893ecfa378abe668df870f97fcbb5b90f744b34a9e4178bd88fb09fef99489b0",
+        "f3fb4e6b0117fcce4fdddddc1d06ab2cbf64af9c2d28325ceabf3ead3a98cad5",
+        "9ddbb6825aee3a7616fc9a68327ef2d2bc4d9f27143460797611d12291224083",
+        "7b1c5b09286af13e93ec05d01cb0e900187d41be1091a9d5a7daf3e6b756c623",
+        "f4e97f78887702df8ab38030f46d150fae7f1762e7b998453b97b42f9e78359b",
+        "8b378513d10eb8c1520e758eacb068a5e61bd13623a4eda5683a258622085089",
+        "604111f9b1564a83150018158cb945cc379c78bef0c012949064e4872dfcd1b8",
+        "6547c0a0d10f986be9057fc0acc7dda2a3e688ce68b21699a2e13dd4adb39dba",
+        "4128961ebdeb46dba9ffb9a09d76308dd3bcc2e90dc48d26e4ad72378af9693d",
+        "67537a1e5ea6668b9192556a8aa3c76a0d0bcdddd2b26067368952804e9a2952",
+        "e60c769fc33698688a9e661bc7b1cea3968e3bf3baecd4231c465de8c7416b6e",
+        "fc1b66716830aabca7f134b4940949e654bfb4c592922d10fa316ecafde30095",
+        "c9b5fdebddd5855f1b1cf66f4cc4d1caa6025f42a8d6496dff222f08c905bdf3",
+        "28b0cf74fa2e9d63eede52b297c6dd95b79b3ec683ab10af2d3b27d750cd83cc",
+        "7f6fe00892ef880c2a6fe1380d47c3c56525db002ba4789404273008099f766f",
+        "46c8894cb17fcfa7bcfa9f9030d8973d1e59223fddd1ba7c6566a6552f63e90e",
+        "c9e378dc8ca9cdba4d0f2966020484b764660248c58afa9be4dfd168cf350212",
+        "1fd6e90871ffdce5c85f97f3b914c1aeea8cfb8636752448a944fcafb5c8e971",
+        "99e7645e7a83d3f0339fa725b289fa760959fb65cbf42463fd599b5f40af5280",
+        "0dd8a2eb8dba1db02b9157af6cc6d6b802492dbbe98b36afcb90ef2b357f4367",
+        "b271016f5d175d0b730295f2b999d4b41ae98dc08717b247255303082e4fa30a",
+        "8c2b91f97f9d3fb43ea6c95a9b6569bb869d55a91577510606c40decbc7572db",
+        "60ee2693ec3426f2eafe51091e33e7b7b81126ba63a33f8036fce88b1e970482",
+        "ba4a42a78b0da7aa714807a460ba3797d010e0013c0bfee0d2aa96de60668f13",
+        "6e9cf7d6e2a9cbd89c62550471c20086feec8029bb16b02bd1d7ee29ed3b8eb3",
+        "12c0b8deaf7ab7258064bb63917bf211c13d2eabe5ed369ef56127db5063be70"
+      ],
+      "verify": [
+        "65f04d509f85b6ba5431e96eec7d34a995503ec6fba61fba551359c0753e4d89",
+        "1ab0cb92b73969ffb776a9166d757bf8f1624145c829dff2626dd49f3d1b97d2",
+        "79e7afe7179c437eca00bc4ca04d910de79bb4dd8f072ee0422dfe865a1ffe20",
+        "fb82641a100d8a7ff0abafdd0714ac5a97421efe739644fe1417f0218dd66e06",
+        "3d820036c6d9bb530f0b6fe9b93b9fd23bebb6c5428c24fb51265b7a69293f28",
+        "7d394c3d48206675475ffcf27318818949e86f6a61164809c4f1147398764416",
+        "aa657a9021e019f2f62859833c158ec81c9949218caafb4ab6f02c6c9d10dfff",
+        "aaa1c3b2d9f0bd0510fe8ecf3555275816d8a25e94283485c06b1ded7a63e01b",
+        "3fa56d637825396b0be228d53b9ae83b67822f226d94fa1377a4c8cd76ed7dca",
+        "e1b782febade8787bd060bc04b175df8ca2344ed24e7ff286fa1041a9bc4e320",
+        "7385c774c21acc3dee14632f4cb1c5a1434c9f3e96cd8e207e54cc424f1bc40e",
+        "055ed00c34a03f2f9bc8bd4e09e3edcc1f3ecfae3420e1006f48fb8bf75aea38",
+        "8065a3cc1b9dd71b7f4f28a0519c09869faf099c0fc9310a244c3616ba1bede4",
+        "467227d1b827b9952aba6067835001f6528c58b6817c48c82819cf47e303566b",
+        "1336acd25a76dd05bbed2d5b7609933426bb09a5f80b13e3464bab9fdc6b65ec",
+        "c3ba85d13a77c22fbb70e484d60109cef2370b8db0bb12ff98e8f89103003cdd",
+        "a0291e56e198fbc6147220f9e28994cbbca96a7fe086758c453d2be7cf9ec35d",
+        "cfecd044d2d22cb5c9fe35afa536a07f7ccdb466abc68f5fd7ae8e2c6450a974",
+        "636c61efcd3575d7ac80e5e2f6f0d2c6bcfb2163e4a4c2ce68d20cc4f46cea63",
+        "2895d9fdae39d31bce281c83597ceeb2f180448ff4dd568e829df14023fc7f68",
+        "ddea6347133630c6c9e680e67c73bc6060d036f6193a03dd70f139d9e87b7e5c",
+        "1d24f961700a967476247eb5fc278c750d1338dbadab4ad75504dd9cb0ef1612",
+        "00f22e1a2fe3a0c2830d719043d3365e43dc3f65fca1474ed5912e2f03984318",
+        "88c9652c755b5f65bb3bb66ea4598adc50e42144e5a81d463490350e03825950",
+        "186b1995b79580d73265b735f254229f14abde49d5da9c3df6af1cae3c52d866",
+        "05760a5babb0fd86c0b7f1f95cb9d851a5cbc1199b624a59822ee2be3e5d98f4",
+        "64acf21ca68da2b4ad6247c55e9ef164188b9ef5f38965bf7ec50e427ba22692",
+        "dc59bc5d6509055045769b0aabe6f8999a537175868f7b55587a7964075648d5",
+        "7815633ee68328a4bdbddeee23b2f6017abf222151ec530ef048ff8f9cc36aba",
+        "e5d5c29f00e5fcb55a2d4da4e862f7ed8df590c4f64e406a9e398b8d90ad68a2",
+        "2178f6ccefccd3d179e00d1bc12761ad6915382fedd81294d6ca54c12397ab6e"
+      ]
+    },
+    "output_sha256": {
+      "literal": [
+        "3f3e43e96ffd07adae607a654911dd998f3fe056e1a774adb65366bc860389f3",
+        "2418689b0e0e2fca1d9dcb2be01e1a6991dc061bdbd2675b6ca6fdceab5bceab",
+        "dc335ca9f4bcdc2653db61cd897817a09c8a93f0619f8759ce8146219fd550c5",
+        "93a5e51a01d309f043a7cc5383361135aae2eb41ffad14ef265f50c35ab817b3",
+        "f11b640f92d45ca8d4992d106df61ff65f93de7be701433617335d2ee4028d16",
+        "0e34860dfc56bcabd4477eea3d31bd0a7ac96fd2c49db90333c1ad85d708e5ef",
+        "8300cee4a8f5956f5bff6ccfbbee7a925cc9054b6e9800e51312982b6f227f79",
+        "866c15a5c91877caf672df265def8390f6717c8718a373236e4f916564b95885",
+        "119ccd2f11ebefbfc20a1837c759c871b0c82c76ee5adc02a7bcf14aad21758c",
+        "1e82f5fb6a1e903001dcf4a326ca8f536ed56e818ea48fa9fdbe60c441541527",
+        "4912112229b20ec9b07ddbe0945aba82abe1a16114d77e374387305cec194c92",
+        "e498c72a37024dfc8aec34ad0f081f6c8ae769085f7114bcdd9bf0f324f1b9e7",
+        "a5f639f114a1b0aad3e1d1f420933a5b114ab3eceb74849f204ef40f7c2c659b",
+        "f215c70a69c161a0e150766c79071a33771958bd78cc513ba4fa617a4c644fda",
+        "a5ebb1affad1ed0d47b319884a6bba3b19cee7909e7a776688736f71217a238d",
+        "a640eecef23a0755b37e2f284806857f2a4e260ac9efbb9bb395b0e757a7f4b4",
+        "bc194d370a1b2d04c76f6c7020fa5553a091bc90d8d29182b4a1df18168dccdf",
+        "c9dbcfd2ee7fe0fd555ef356665bd510691f283071dcec2509bea59ef51bfa31",
+        "46306b6e8149e4099ae9d2b55eb76e0c52febc1bd5086529a9b79e3bf43e141d",
+        "f6bfc60fd534ff2bec8a749e0dfd7c70d26fe2fe59c05c81029c2f52b294ee78",
+        "2aaf5419ce3eead0600420cdc8b558870599f74bc59d6e03602293ed68cb5c4e",
+        "fb0647e5e33de10a6b3573e458f2724d835f4960ca9d54788053dad756745a03",
+        "05f9f2c6122fb1add0884d10752c42561f9d4bda35fa9dc8d6ab0ff60f464918",
+        "2c8aa3999c2c6c22adebe074059a7453e8426fc4bacd6130333e384e5a9a005c",
+        "a94bd63ae56229a07a97254f782055dd22c55bac52c433528cd14545cb4c60e0",
+        "d8159b7ec417a53c6055d1f0c781491b3f9c85f0c38972d381bd849eb1a03046",
+        "90b673970893c4e185285af062e08cf62711b339a90e891ebea71b97ffa068ed",
+        "1adfb4c8316153d9a4046ce96cfac83c0a22f7a53b086af654bb35d81e73d899",
+        "d409f55a5fee25ccb58211a16c0ef27fec7ca916fb9f53ba83f993c7315ab704",
+        "63966d9ddccbed65be56598de6e1f0eb79ad43fc906f2aed343c7f530e02c840",
+        "bcfb851385ea173e041030dfcaae68c16b21d615915ac1aa3d40fbcdc528047d"
+      ],
+      "structure": [
+        "3f3e43e96ffd07adae607a654911dd998f3fe056e1a774adb65366bc860389f3",
+        "2418689b0e0e2fca1d9dcb2be01e1a6991dc061bdbd2675b6ca6fdceab5bceab",
+        "dc335ca9f4bcdc2653db61cd897817a09c8a93f0619f8759ce8146219fd550c5",
+        "93a5e51a01d309f043a7cc5383361135aae2eb41ffad14ef265f50c35ab817b3",
+        "f11b640f92d45ca8d4992d106df61ff65f93de7be701433617335d2ee4028d16",
+        "0e34860dfc56bcabd4477eea3d31bd0a7ac96fd2c49db90333c1ad85d708e5ef",
+        "8300cee4a8f5956f5bff6ccfbbee7a925cc9054b6e9800e51312982b6f227f79",
+        "866c15a5c91877caf672df265def8390f6717c8718a373236e4f916564b95885",
+        "119ccd2f11ebefbfc20a1837c759c871b0c82c76ee5adc02a7bcf14aad21758c",
+        "1e82f5fb6a1e903001dcf4a326ca8f536ed56e818ea48fa9fdbe60c441541527",
+        "4912112229b20ec9b07ddbe0945aba82abe1a16114d77e374387305cec194c92",
+        "e498c72a37024dfc8aec34ad0f081f6c8ae769085f7114bcdd9bf0f324f1b9e7",
+        "a5f639f114a1b0aad3e1d1f420933a5b114ab3eceb74849f204ef40f7c2c659b",
+        "f215c70a69c161a0e150766c79071a33771958bd78cc513ba4fa617a4c644fda",
+        "a5ebb1affad1ed0d47b319884a6bba3b19cee7909e7a776688736f71217a238d",
+        "a640eecef23a0755b37e2f284806857f2a4e260ac9efbb9bb395b0e757a7f4b4",
+        "bc194d370a1b2d04c76f6c7020fa5553a091bc90d8d29182b4a1df18168dccdf",
+        "c9dbcfd2ee7fe0fd555ef356665bd510691f283071dcec2509bea59ef51bfa31",
+        "46306b6e8149e4099ae9d2b55eb76e0c52febc1bd5086529a9b79e3bf43e141d",
+        "f6bfc60fd534ff2bec8a749e0dfd7c70d26fe2fe59c05c81029c2f52b294ee78",
+        "2aaf5419ce3eead0600420cdc8b558870599f74bc59d6e03602293ed68cb5c4e",
+        "fb0647e5e33de10a6b3573e458f2724d835f4960ca9d54788053dad756745a03",
+        "05f9f2c6122fb1add0884d10752c42561f9d4bda35fa9dc8d6ab0ff60f464918",
+        "2c8aa3999c2c6c22adebe074059a7453e8426fc4bacd6130333e384e5a9a005c",
+        "a94bd63ae56229a07a97254f782055dd22c55bac52c433528cd14545cb4c60e0",
+        "d8159b7ec417a53c6055d1f0c781491b3f9c85f0c38972d381bd849eb1a03046",
+        "90b673970893c4e185285af062e08cf62711b339a90e891ebea71b97ffa068ed",
+        "1adfb4c8316153d9a4046ce96cfac83c0a22f7a53b086af654bb35d81e73d899",
+        "d409f55a5fee25ccb58211a16c0ef27fec7ca916fb9f53ba83f993c7315ab704",
+        "63966d9ddccbed65be56598de6e1f0eb79ad43fc906f2aed343c7f530e02c840",
+        "bcfb851385ea173e041030dfcaae68c16b21d615915ac1aa3d40fbcdc528047d"
+      ],
+      "rustc": [
+        "3f3e43e96ffd07adae607a654911dd998f3fe056e1a774adb65366bc860389f3",
+        "2418689b0e0e2fca1d9dcb2be01e1a6991dc061bdbd2675b6ca6fdceab5bceab",
+        "dc335ca9f4bcdc2653db61cd897817a09c8a93f0619f8759ce8146219fd550c5",
+        "93a5e51a01d309f043a7cc5383361135aae2eb41ffad14ef265f50c35ab817b3",
+        "f11b640f92d45ca8d4992d106df61ff65f93de7be701433617335d2ee4028d16",
+        "0e34860dfc56bcabd4477eea3d31bd0a7ac96fd2c49db90333c1ad85d708e5ef",
+        "8300cee4a8f5956f5bff6ccfbbee7a925cc9054b6e9800e51312982b6f227f79",
+        "866c15a5c91877caf672df265def8390f6717c8718a373236e4f916564b95885",
+        "119ccd2f11ebefbfc20a1837c759c871b0c82c76ee5adc02a7bcf14aad21758c",
+        "1e82f5fb6a1e903001dcf4a326ca8f536ed56e818ea48fa9fdbe60c441541527",
+        "4912112229b20ec9b07ddbe0945aba82abe1a16114d77e374387305cec194c92",
+        "e498c72a37024dfc8aec34ad0f081f6c8ae769085f7114bcdd9bf0f324f1b9e7",
+        "a5f639f114a1b0aad3e1d1f420933a5b114ab3eceb74849f204ef40f7c2c659b",
+        "f215c70a69c161a0e150766c79071a33771958bd78cc513ba4fa617a4c644fda",
+        "a5ebb1affad1ed0d47b319884a6bba3b19cee7909e7a776688736f71217a238d",
+        "a640eecef23a0755b37e2f284806857f2a4e260ac9efbb9bb395b0e757a7f4b4",
+        "bc194d370a1b2d04c76f6c7020fa5553a091bc90d8d29182b4a1df18168dccdf",
+        "c9dbcfd2ee7fe0fd555ef356665bd510691f283071dcec2509bea59ef51bfa31",
+        "46306b6e8149e4099ae9d2b55eb76e0c52febc1bd5086529a9b79e3bf43e141d",
+        "f6bfc60fd534ff2bec8a749e0dfd7c70d26fe2fe59c05c81029c2f52b294ee78",
+        "2aaf5419ce3eead0600420cdc8b558870599f74bc59d6e03602293ed68cb5c4e",
+        "fb0647e5e33de10a6b3573e458f2724d835f4960ca9d54788053dad756745a03",
+        "05f9f2c6122fb1add0884d10752c42561f9d4bda35fa9dc8d6ab0ff60f464918",
+        "2c8aa3999c2c6c22adebe074059a7453e8426fc4bacd6130333e384e5a9a005c",
+        "a94bd63ae56229a07a97254f782055dd22c55bac52c433528cd14545cb4c60e0",
+        "d8159b7ec417a53c6055d1f0c781491b3f9c85f0c38972d381bd849eb1a03046",
+        "90b673970893c4e185285af062e08cf62711b339a90e891ebea71b97ffa068ed",
+        "1adfb4c8316153d9a4046ce96cfac83c0a22f7a53b086af654bb35d81e73d899",
+        "d409f55a5fee25ccb58211a16c0ef27fec7ca916fb9f53ba83f993c7315ab704",
+        "63966d9ddccbed65be56598de6e1f0eb79ad43fc906f2aed343c7f530e02c840",
+        "bcfb851385ea173e041030dfcaae68c16b21d615915ac1aa3d40fbcdc528047d"
+      ],
+      "verify": [
+        "74dd50bbd5fbb853b4856f5d129fa7f7665cd4b2fa929e1c759898a674d24241",
+        "f839b3629f37745957da9a0a25ac3c41b0a375ffc7a267d288ddd6bc6d147db8",
+        "092d50ff16c531338e91f17bb8d7feba0748e6adc94e047d35614fda4881bd10",
+        "7a7ba1646867c05864c94d6d2352d502b41898166676089a0cdcf0794dc9ddc1",
+        "715ba92cccdfb08b6ccc158ae1fa687618f9963871ea9a7add0ceacf72ec6c65",
+        "ec0e6dd30bf90b5a856c96dbed3ff65822dca25033e8be5f65651c9006b8e884",
+        "4ae2d9eea4939d9cae8e74e7e7afa1d9f52934947607bae6051fc0114b81f546",
+        "fb9a6fb7f57473b77738ecbacfa87782453bcee2d09d7c5b13fc8edaa006e526",
+        "278b726cbfae85972a485b7bfb5dc57df031fd2222fd98693c1b03d45fade364",
+        "15507beee5a9fc077133d9d60ef44e6770d1cb22c4d461bc1d8a4ce3b959513a",
+        "ba9d9c255a62367b5320ab020c54c1dbfeb7745544a85b5912620ec56504515b",
+        "8df47e96a78bbd5674f78313625584978d258c9477a7cdc232c545ddc41f2757",
+        "e7678eb6714cade8280790404bd87717bc0bd8093568304210a05c047838b350",
+        "f33255b3e510b8df829588f97c7f8320531497203ca233b502b42de033f78d50",
+        "564e1971eb509dfb7c953ff514dd353510e65477218eb82d142126f86cc51bce",
+        "daf208b77c2f08840683573d033ede0a34cdb07e9587ab1a3f459ed44b867872",
+        "2cf40daee9e9efb0afafad29311426048ff80e64a6ffae0eed372481817aaaaf",
+        "6cba9c2b25d58963539ea50b19c9d279ffd4727dca85993d70a212d33870eaa5",
+        "6be604a4a160fcb458dab364c72750c352e3531f3915ffb3cd6c6d0b68046d9a",
+        "f3507ee96115c4f57fea5e68705b048594605bc66cd5726f0585ee8aec43262a",
+        "983bd4e60ff4d02b10d2688ed7d1889d1bc60f8dfdfd9999f2f92d519db5da54",
+        "3455f9865a6f3b6e896fd1336aee4f7918b07f8ced64cd9befa2ececc5645acd",
+        "22b7747b9dedd30c8c1f6c9fcda3029d39a3cd6cbecf86165251921345b0a98b",
+        "64796b42ff9091caa2d29ea6cdaecedee5117249007fd5d1e5c9bef37831222b",
+        "b244868fc87cb981d999d9da52b0b84aa3fc213d132305773f55699676f3f8b8",
+        "00969d0bc06b5ae486bb6f62ac745516ed11254ef91bb2e67c91e6ddd8e65c85",
+        "17f8860e64f5453e23878ffef03b97d18be1b245ec8243748b53d8592038d3dc",
+        "9426b3800b849b0013ff808de4a68e16a76232ad3cf39f314849a149746fce86",
+        "a6835662c023c8ec4a4bcdb59108d6093288b06925c1840a4d6d87e35351bb1d",
+        "1241bfbc336c38cd093158f284015781ed63996a0811f67a891c0950f1b00322",
+        "394f9b5f4c7a1187897424d03435823998e5d1f31d5179df82db716205d59dc3"
+      ]
+    },
+    "flags": {
+      "literal": [
+        "/workspace/superdeep/target/release/sdeep",
+        "build",
+        "main.sd",
+        "--fast"
+      ],
+      "structure": [
+        "/workspace/superdeep/target/release/sdeep",
+        "build",
+        "main.sd",
+        "--fast"
+      ],
+      "rustc": [
+        "rustc",
+        "--edition=2021",
+        "main.rs"
+      ],
+      "verify": [
+        "/workspace/superdeep/target/release/sdeep",
+        "verify",
+        "main.sd",
+        "--json",
+        "--session"
+      ]
+    },
+    "reused_functions": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "median_ms": {
+      "literal": 9.685114,
+      "structure": 125.93319,
+      "rustc": 169.994139,
+      "verify": 1.833949
+    },
+    "median_95_ms": {
+      "literal": [
+        9.256754,
+        11.44505
+      ],
+      "structure": [
+        120.391181,
+        132.998986
+      ],
+      "rustc": [
+        165.672563,
+        179.399021
+      ],
+      "verify": [
+        1.658248,
+        2.130077
+      ]
+    },
+    "ratios": {
+      "rustc": {
+        "reference": "literal",
+        "paired_95": [
+          14.592299465707882,
+          18.796346343325837
+        ],
+        "time_ratio": 17.55210511719325
+      }
+    }
+  }
+}

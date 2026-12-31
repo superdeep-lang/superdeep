@@ -1,0 +1,40 @@
+import std.http
+import std.tls
+
+@derive(Json)
+struct Payload { id: int, text: str }
+
+fn echo(request: http.Request) -> http.Response {
+    var routes = http.router()
+    http.add(inout routes, "POST", "/echo", 1)
+    if http.resolve(routes, request) != 1 { return http.status(404, "") }
+    let parsed = Payload.from_json(request.body)
+    if is_Err(parsed) { return http.status(400, "") }
+    let msg = as_Ok(parsed)
+    var response = http.status(200, msg.to_json())
+    push(inout response.headers, http.Header("Content-Type", "application/json"))
+    return move(response)
+}
+
+async fn worker(listener: tls.Listener) {
+    while true {
+        let accepted = await tls.async_accept(listener, 120000)
+        if is_Err(accepted) { continue }
+        let c = as_Ok(accepted)
+        let request = await http.async_read_tls(c, 5000)
+        if is_Ok(request) {
+            let req = as_Ok(move request)
+            let sent = await http.async_write_tls(c, echo(req), 5000)
+            assert(is_Ok(sent))
+        }
+        as_Ok(tls.close(c))
+    }
+}
+
+async fn main() {
+    let listener = as_Ok(tls.listen_tls("127.0.0.1", 0, "chain.pem", "leaf.key"))
+    println(as_Ok(tls.port(listener)))
+    flush()
+    for i in 0..8 { spawn worker(listener) }
+    async_join()
+}

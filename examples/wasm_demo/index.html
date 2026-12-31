@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drift · Superdeep particle lab</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#070d18;color:#eef5ff;font:15px system-ui,sans-serif;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  main{height:100dvh;display:flex;flex-direction:column;justify-content:space-between;position:relative;pointer-events:none;padding:clamp(20px,4vw,64px)}
+  header,section,nav,footer,label{display:flex;align-items:center}
+  header,footer{justify-content:space-between;gap:1rem}
+  header{align-items:flex-start}
+  .mark{display:inline-block;width:17px;height:17px;border:2px solid #8effdd;border-radius:50%;box-shadow:5px 3px 0 -1px #070d18,5px 3px 0 1px #8effdd;margin-right:13px}
+  small,output,label,footer{font:12px ui-monospace,monospace;letter-spacing:.06em}
+  small{color:#8effdd;text-transform:uppercase}
+  h1{font-size:clamp(48px,7vw,96px);line-height:1;margin:20px 0 10px;font-weight:500;letter-spacing:-.065em}
+  p,footer{color:#b0c2dc;margin:0}
+  output{text-align:right;line-height:1.8;white-space:pre}
+  section{flex-direction:column;gap:18px}
+  nav{pointer-events:auto;gap:16px;padding:10px 15px;background:#111c2fe8;border:1px solid #344661;border-radius:18px;box-shadow:0 12px 40px #0005}
+  button,select{border:0;border-radius:10px;padding:10px 13px;color:#edf6ff;font:inherit;background:#22344c;cursor:pointer}
+  button:hover,select:hover{background:#324969}
+  #play{background:#90f5da;color:#092529;min-width:85px}
+  label{gap:10px}
+  input{accent-color:#90f5da;max-width:120px}
+  footer{margin-top:28px;width:100%}
+  a{color:#90f5da;pointer-events:auto;text-underline-offset:4px}
+  @media(max-width:620px){
+    nav{gap:8px;flex-wrap:wrap;justify-content:center;padding:10px}
+    label{flex-basis:100%;justify-content:center;order:1}
+    small,output,footer{font-size:10px}
+    p{font-size:13px}
+    footer{margin-top:0}
+    header p{max-width:190px}
+  }
+</style>
+<canvas aria-label="Swirling field of luminous particles. Drag to move the centre."></canvas>
+<main>
+  <header>
+    <div><small><i class="mark"></i>Superdeep / Wasm lab</small>
+      <h1>Drift</h1><p>Drag anywhere to steer the current.</p></div>
+    <output aria-live="off">Loading module…</output>
+  </header>
+  <section>
+    <nav aria-label="Simulation controls">
+      <button id="play">Pause</button>
+      <label>Speed <input id="speed" type="range" min="1" max="8" value="2"></label>
+      <select id="count" aria-label="Particle count">
+        <option value="4096">4,096</option>
+        <option value="16384" selected>16,384</option>
+        <option value="65536">65,536</option>
+      </select>
+      <button id="reset">Reset</button>
+    </nav>
+    <footer><span>VERIFIED SoA · WASM32</span><a href="sim.sd">View sim.sd ↗</a></footer>
+  </section>
+</main>
+<script type="module">
+const $ = s => document.querySelector(s);
+const canvas = $("canvas"), ctx = canvas.getContext("2d"), meter = $("output");
+const play = $("#play"), count = $("#count"), speed = $("#speed");
+let x, y, size, cx = 0, cy = 0, tx = 0, ty = 0;
+let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const colors = ["#fff9cf", "#ffbc77", "#ff8869", "#ab99ff", "#789dff", "#49dcff", "#79ffcf"];
+function seed() {
+  x = new Float64Array(+count.value);
+  y = new Float64Array(x.length);
+  cx = cy = tx = ty = 0;
+  for (let i = 0; i < x.length; i++) {
+    const t = i / x.length, radius = 0.05 + 1.3 * Math.pow(t, .75);
+    const angle = i % 3 * 2 * Math.PI / 3 + 9 * t + .44 * (Math.random() - .5);
+    x[i] = radius * Math.cos(angle) + (Math.random() - .5) * .11;
+    y[i] = radius * Math.sin(angle) + (Math.random() - .5) * .11;
+  }
+  resize();
+}
+function resize() {
+  const scale = Math.min(devicePixelRatio, 2);
+  canvas.width = innerWidth * scale;
+  canvas.height = innerHeight * scale;
+  ctx.setTransform(scale, 0, 0, scale, innerWidth * scale / 2, innerHeight * scale / 2);
+  size = Math.min(innerWidth * .37, innerHeight * .33);
+  draw();
+}
+function draw() {
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "rgba(7,13,24,.24)";
+  ctx.fillRect(-innerWidth/2, -innerHeight/2, innerWidth, innerHeight);
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = x.length > 20000 ? .25 : .6;
+  let i = 0;
+  for (const [j, color] of colors.entries()) {
+    ctx.fillStyle = color;
+    const end = Math.floor((j+1) * x.length / colors.length);
+    for (; i < end; i++) ctx.fillRect(x[i]*size, y[i]*size, 1.25, 1.25);
+  }
+  ctx.globalAlpha = 1;
+}
+function steer(event) {
+  tx = (event.clientX - innerWidth/2) / size;
+  ty = (event.clientY - innerHeight/2) / size;
+}
+canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); steer(e); };
+canvas.onpointermove = e => { if (canvas.hasPointerCapture(e.pointerId)) steer(e); };
+function toggle() {
+  play.textContent = running ? "Pause" : "Play";
+  if (!running) meter.textContent = "Paused";
+}
+try {
+  const {instantiate} = await import("./sim.mjs");
+  const api = await instantiate("./sim.wasm");
+  play.onclick = () => { running = !running; toggle(); };
+  $("#reset").onclick = count.onchange = seed;
+  window.onresize = resize;
+  seed();
+  toggle();
+  let frames = 0, start = performance.now(), compute = 0;
+  function frame(now) {
+    if (running) {
+      cx += (tx - cx) * .06;
+      cy += (ty - cy) * .06;
+      const t = performance.now();
+      api.advance(x, y, cx, cy, +speed.value);
+      compute += performance.now() - t;
+      draw();
+      frames++;
+      if (now - start >= 500) {
+        meter.textContent = Math.round(1000*frames/(now-start)) + " FPS\n" + (compute/frames).toFixed(2) + " ms / call";
+        start = now;
+        compute = frames = 0;
+      }
+    } else { start = now; compute = frames = 0; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+} catch (err) {
+  meter.textContent = "Build sim.wasm and sim.mjs\nSee README.md";
+  console.error(err);
+}
+</script>
+</html>

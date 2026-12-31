@@ -1,0 +1,3227 @@
+{
+  "artifacts": {
+    "Superdeep": {
+      "bytes": 42144,
+      "sha256": "06dfb600fe4368a1b198d48d60e5ae0f76ab23e9c4a12519b44d5704308f49bb"
+    },
+    "blood.wasm": {
+      "bytes": 279180,
+      "sha256": "9d488f67b82a2459e7941c7c7d6a8ee334e8112f8445cdbfedfe7c3a44ab2ddb"
+    },
+    "compute.mjs": {
+      "bytes": 4858,
+      "sha256": "f2c2c7aceac3a034ba5f023d5b1a406cd370c40a66e9eda66e2a231615356148"
+    },
+    "compute.wasm": {
+      "bytes": 40990,
+      "sha256": "0959c5c559f89eec17f749ae8240e48ed4785ce9b46975d49c6e38b8a6e82ab6"
+    },
+    "profile.mjs": {
+      "bytes": 4999,
+      "sha256": "ca9dd34f012999913d44f00095c239e29a21e202a5f3b4a3317ef673d904c05a"
+    },
+    "profile.wasm": {
+      "bytes": 43377,
+      "sha256": "0de9a192251576fe2c40fb6d914ce326d5fc18f1f37c52c8467e5da14c90c3e6"
+    },
+    "sim.mjs": {
+      "bytes": 4844,
+      "sha256": "592e7b6d3ab7d07488bdc5d967d2c0ec4d4b57fb43945ef7f79708879e7142c1"
+    },
+    "sim.wasm": {
+      "bytes": 2157,
+      "sha256": "6b45d5a5708fabd7a3f1f3615bba396d4123c45bd576b54cea72226d8c198c63"
+    },
+    "v2.9": {
+      "bytes": 38048,
+      "sha256": "ff13ae85a8b8aa8b4bd2c43ae6adc0bb3100662e399e92a06ceec31a9f7c339f"
+    }
+  },
+  "draws": 4000,
+  "inputs": {
+    "gzip": "678c053fb4a759f3c07712fd3ea1eb650429a89046df34ac9399ab77a38dc657",
+    "jobs.json": "af057668002b806a8b5728267a6c81dcd069fca91a1c6cb2435fa2fc7170e345",
+    "raw": "7d53479b62603a419e48b610981f5caaf4465cf0c26c93ceef20c53f8f6b30c0",
+    "size.json": "6eb7ba6b5a5befdf7d58ad0b3c753154128315a410d3bfade0429f97c7ae68ce"
+  },
+  "profile": {
+    "bun": {
+      "count": [
+        811148,
+        824548,
+        826501,
+        808223,
+        803937,
+        834463,
+        804998,
+        790987,
+        832931,
+        844277,
+        847122,
+        831578,
+        806490,
+        798879,
+        921193,
+        852530,
+        874713,
+        822525,
+        818669,
+        806962,
+        829525,
+        807623,
+        815835,
+        803857,
+        789685,
+        826501,
+        811928,
+        813661,
+        806711,
+        800542,
+        804938,
+        817968,
+        805198,
+        805520,
+        808323,
+        809365,
+        815524,
+        802425,
+        804137,
+        803496,
+        803486,
+        801974,
+        806741,
+        802815,
+        809936
+      ],
+      "crc": [
+        103114,
+        103655,
+        103134,
+        103084,
+        137377,
+        113200,
+        102924,
+        103456,
+        102664,
+        102925,
+        102985,
+        103015,
+        103285,
+        119329,
+        113320,
+        107170,
+        103245,
+        128763,
+        132559,
+        114212,
+        105788,
+        103345,
+        137777,
+        103605,
+        102904,
+        103205,
+        103015,
+        103165,
+        103025,
+        102804,
+        104858,
+        117786,
+        103475,
+        140251,
+        104467,
+        103245,
+        102965,
+        103145,
+        102995,
+        102804,
+        133340,
+        104917,
+        103135,
+        125899,
+        107060
+      ],
+      "decode": [
+        733000,
+        720050,
+        757647,
+        731097,
+        723276,
+        763306,
+        741092,
+        737047,
+        715904,
+        758339,
+        787942,
+        834602,
+        740521,
+        720401,
+        731108,
+        768593,
+        752209,
+        719510,
+        753561,
+        745790,
+        718178,
+        759350,
+        733141,
+        730897,
+        715083,
+        728884,
+        750376,
+        1022024,
+        808564,
+        736836,
+        755024,
+        757126,
+        735665,
+        715814,
+        734573,
+        731077,
+        729606,
+        733030,
+        898679,
+        731588,
+        727682,
+        713832,
+        757246,
+        749495,
+        729464
+      ],
+      "parse": [
+        523,
+        555,
+        499,
+        568,
+        413,
+        535,
+        2049,
+        245,
+        245,
+        239,
+        239,
+        242,
+        241,
+        288,
+        305,
+        236,
+        243,
+        233,
+        240,
+        237,
+        245,
+        292,
+        235,
+        267,
+        237,
+        240,
+        249,
+        247,
+        258,
+        296,
+        421,
+        262,
+        264,
+        359,
+        316,
+        306,
+        306,
+        395,
+        338,
+        271,
+        277,
+        245,
+        299,
+        404,
+        244
+      ],
+      "rawCRC": [
+        82233,
+        81121,
+        80641,
+        80721,
+        80992,
+        80200,
+        80561,
+        80901,
+        79950,
+        80881,
+        94622,
+        82543,
+        82784,
+        81602,
+        80611,
+        81502,
+        79870,
+        81432,
+        97857,
+        80121,
+        90606,
+        98268,
+        81312,
+        80220,
+        100742,
+        80651,
+        80691,
+        80531,
+        81002,
+        80781,
+        80951,
+        80371,
+        82233,
+        94862,
+        80511,
+        80501,
+        80311,
+        80711,
+        80110,
+        95293,
+        81352,
+        80501,
+        80040,
+        80782,
+        81532
+      ],
+      "rawDecode": [
+        686411,
+        694973,
+        694082,
+        716665,
+        716345,
+        691929,
+        680200,
+        693210,
+        707763,
+        697757,
+        677667,
+        688333,
+        725670,
+        678569,
+        710306,
+        692119,
+        690697,
+        691278,
+        720592,
+        715253,
+        695644,
+        688002,
+        693691,
+        673601,
+        690186,
+        691948,
+        693050,
+        686961,
+        698338,
+        672770,
+        688253,
+        708484,
+        690546,
+        684428,
+        699129,
+        693541,
+        783696,
+        1027642,
+        738999,
+        708623,
+        700031,
+        682064,
+        772169,
+        722204,
+        680622
+      ],
+      "rawTransfer": [
+        212,
+        338,
+        91,
+        65,
+        80,
+        46,
+        56,
+        53,
+        53,
+        73,
+        47,
+        55,
+        54,
+        52,
+        72,
+        49,
+        57,
+        54,
+        57,
+        74,
+        46,
+        58,
+        58,
+        55,
+        79,
+        51,
+        54,
+        55,
+        53,
+        67,
+        45,
+        52,
+        55,
+        55,
+        64,
+        65,
+        50,
+        61,
+        77,
+        58,
+        496,
+        54,
+        54,
+        66,
+        59
+      ],
+      "rawUnpack": [
+        776706,
+        913191,
+        838939,
+        792950,
+        766400,
+        845579,
+        875575,
+        837978,
+        799320,
+        773872,
+        781763,
+        822174,
+        790756,
+        772139,
+        795033,
+        756725,
+        782524,
+        791438,
+        795003,
+        767622,
+        773171,
+        3349658,
+        813721,
+        1380722,
+        2873613,
+        799450,
+        841833,
+        1395664,
+        774692,
+        795193,
+        803697,
+        822915,
+        777968,
+        766481,
+        778458,
+        792509,
+        776566,
+        775815,
+        760051,
+        824898,
+        796366,
+        801473,
+        778579,
+        765229,
+        780541
+      ],
+      "transfer": [
+        52669,
+        50195,
+        50216,
+        50396,
+        49394,
+        49404,
+        49624,
+        49445,
+        49264,
+        85708,
+        50285,
+        49525,
+        88993,
+        54321,
+        49664,
+        51037,
+        49895,
+        49364,
+        78027,
+        55563,
+        63675,
+        51398,
+        49474,
+        49274,
+        49184,
+        49595,
+        75994,
+        56945,
+        49294,
+        49514,
+        49815,
+        49254,
+        49544,
+        49344,
+        49465,
+        49664,
+        49234,
+        49475,
+        49384,
+        49374,
+        49334,
+        49475,
+        54572,
+        49534,
+        49485
+      ],
+      "unpack": [
+        797797,
+        870186,
+        852480,
+        815915,
+        815194,
+        913912,
+        804738,
+        849145,
+        829916,
+        812770,
+        812740,
+        815494,
+        831448,
+        818298,
+        812249,
+        811357,
+        811047,
+        814332,
+        831829,
+        819851,
+        819329,
+        842754,
+        811377,
+        798999,
+        811268,
+        814953,
+        827653,
+        808614,
+        811338,
+        811598,
+        808293,
+        857477,
+        811008,
+        896135,
+        800441,
+        870867,
+        846851,
+        824597,
+        887792,
+        811357,
+        794893,
+        828584,
+        811989,
+        886721,
+        811498
+      ]
+    },
+    "node": {
+      "count": [
+        756396,
+        777437,
+        797887,
+        869044,
+        768724,
+        809766,
+        787573,
+        797217,
+        767232,
+        750617,
+        763216,
+        764728,
+        791177,
+        766531,
+        748404,
+        764358,
+        765429,
+        779770,
+        786440,
+        765129,
+        766791,
+        776425,
+        748724,
+        780482,
+        762936,
+        768223,
+        747753,
+        761203,
+        795575,
+        764167,
+        921112,
+        852961,
+        777637,
+        784137,
+        773331,
+        765960,
+        804197,
+        784418,
+        783667,
+        765119,
+        764107,
+        758619,
+        762875,
+        786060,
+        765289
+      ],
+      "crc": [
+        107041,
+        106280,
+        105999,
+        105809,
+        106269,
+        105869,
+        173861,
+        203646,
+        158748,
+        140301,
+        130586,
+        162944,
+        161913,
+        138087,
+        186370,
+        169504,
+        158758,
+        107471,
+        106029,
+        105688,
+        187421,
+        144207,
+        106289,
+        105939,
+        105909,
+        105769,
+        105769,
+        105709,
+        105859,
+        106059,
+        121773,
+        105989,
+        135724,
+        107281,
+        105769,
+        105238,
+        157988,
+        108683,
+        141913,
+        107311,
+        105869,
+        105749,
+        106620,
+        105919,
+        105699
+      ],
+      "decode": [
+        796606,
+        785519,
+        792770,
+        790496,
+        791569,
+        798759,
+        811377,
+        796876,
+        915574,
+        923877,
+        964167,
+        961183,
+        815655,
+        876686,
+        913211,
+        1039751,
+        918859,
+        787582,
+        803356,
+        818118,
+        828724,
+        797126,
+        810427,
+        788233,
+        796686,
+        810166,
+        790477,
+        999410,
+        819871,
+        797086,
+        825730,
+        798588,
+        792600,
+        792269,
+        770106,
+        813441,
+        792600,
+        806630,
+        786140,
+        771358,
+        845870,
+        828414,
+        814303,
+        803667,
+        777747
+      ],
+      "parse": [
+        844,
+        659,
+        1245,
+        220,
+        217,
+        376,
+        217,
+        220,
+        385,
+        218,
+        218,
+        221,
+        302,
+        218,
+        220,
+        330,
+        217,
+        221,
+        301,
+        217,
+        221,
+        302,
+        218,
+        253,
+        297,
+        264,
+        222,
+        299,
+        218,
+        251,
+        298,
+        248,
+        217,
+        380,
+        208,
+        206,
+        291,
+        205,
+        207,
+        328,
+        205,
+        207,
+        296,
+        205,
+        207
+      ],
+      "rawCRC": [
+        81552,
+        81552,
+        81852,
+        97486,
+        81803,
+        81522,
+        102954,
+        81933,
+        81913,
+        81442,
+        81643,
+        81402,
+        81602,
+        81462,
+        81743,
+        96585,
+        81542,
+        81362,
+        81082,
+        81613,
+        81332,
+        81342,
+        81042,
+        81272,
+        81472,
+        81752,
+        81793,
+        97106,
+        81453,
+        81643,
+        81332,
+        81362,
+        81232,
+        81413,
+        81413,
+        81543,
+        81282,
+        81462,
+        81833,
+        95784,
+        81763,
+        81813,
+        81232,
+        81483,
+        81692
+      ],
+      "rawDecode": [
+        760192,
+        756896,
+        742915,
+        830737,
+        1056436,
+        1126571,
+        1204147,
+        805960,
+        772980,
+        770727,
+        855755,
+        772449,
+        776686,
+        795264,
+        776946,
+        863967,
+        781092,
+        824117,
+        774122,
+        791698,
+        801843,
+        808764,
+        768173,
+        761864,
+        779661,
+        779571,
+        751609,
+        779841,
+        763306,
+        787642,
+        771468,
+        791067,
+        794713,
+        774482,
+        814413,
+        739540,
+        761152,
+        805469,
+        784036,
+        752299,
+        734162,
+        782134,
+        768354,
+        755194,
+        744657
+      ],
+      "rawTransfer": [
+        260,
+        264,
+        280,
+        281,
+        264,
+        266,
+        266,
+        267,
+        264,
+        263,
+        268,
+        265,
+        296,
+        265,
+        263,
+        1534,
+        264,
+        651,
+        189,
+        197,
+        181,
+        192,
+        188,
+        192,
+        186,
+        189,
+        188,
+        190,
+        189,
+        204,
+        189,
+        192,
+        902,
+        189,
+        188,
+        188,
+        192,
+        190,
+        189,
+        191,
+        188,
+        192,
+        189,
+        190,
+        191
+      ],
+      "rawUnpack": [
+        890767,
+        919790,
+        1008944,
+        905158,
+        836275,
+        929776,
+        1156146,
+        967843,
+        867752,
+        920222,
+        885660,
+        853721,
+        869264,
+        846951,
+        852119,
+        1006601,
+        2221715,
+        2318801,
+        1779721,
+        2157468,
+        1842747,
+        2166102,
+        1890117,
+        1801244,
+        1744679,
+        1649406,
+        2090979,
+        1846292,
+        9122930,
+        3166944,
+        1533412,
+        974794,
+        944157,
+        1247463,
+        1039410,
+        1031999,
+        943536,
+        1169656,
+        1111358,
+        973622,
+        1072340,
+        997387,
+        1109165,
+        952139,
+        977347
+      ],
+      "transfer": [
+        51978,
+        52228,
+        51457,
+        66861,
+        51648,
+        51047,
+        76645,
+        52799,
+        50756,
+        51087,
+        50616,
+        50555,
+        50746,
+        50837,
+        50496,
+        50516,
+        50806,
+        51117,
+        51057,
+        50767,
+        50586,
+        67261,
+        50826,
+        50496,
+        50967,
+        50496,
+        50416,
+        50546,
+        50586,
+        50616,
+        50636,
+        50786,
+        50416,
+        50486,
+        50616,
+        50866,
+        50706,
+        50355,
+        50636,
+        50215,
+        50816,
+        66450,
+        50697,
+        50486,
+        50446
+      ],
+      "unpack": [
+        873111,
+        872130,
+        886872,
+        887803,
+        868063,
+        873672,
+        869645,
+        905479,
+        866191,
+        871969,
+        864908,
+        880501,
+        877818,
+        869695,
+        995915,
+        963917,
+        907052,
+        987482,
+        914953,
+        1086330,
+        1012700,
+        913371,
+        888033,
+        955545,
+        892149,
+        873471,
+        867563,
+        854894,
+        870687,
+        890717,
+        872920,
+        865009,
+        870998,
+        870807,
+        887813,
+        859570,
+        868103,
+        870947,
+        885590,
+        876215,
+        868493,
+        874713,
+        868984,
+        872459,
+        870126
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "order": [
+        "raw/Superdeep",
+        "particles-node/Blood",
+        "gzip/Superdeep",
+        "raw/v2.9",
+        "compute-bun/Blood",
+        "particles-bun/Blood",
+        "compute-node/Blood",
+        "compute-node/Superdeep",
+        "gzip/v2.9",
+        "particles-node/Superdeep",
+        "particles-bun/Superdeep",
+        "compute-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1313351,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1025259,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1095404,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1071209,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11328245,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12563540,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1741674,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1703026,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1939190,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1857498,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 24375842,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12924782,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-bun/Superdeep",
+        "particles-bun/Blood",
+        "gzip/Superdeep",
+        "compute-bun/Blood",
+        "gzip/v2.9",
+        "raw/Superdeep",
+        "raw/v2.9",
+        "compute-bun/Superdeep",
+        "compute-node/Blood",
+        "particles-node/Superdeep",
+        "particles-node/Blood",
+        "compute-node/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1202255,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1068324,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1069186,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1002525,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 10957389,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13230661,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1772321,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1837158,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1816256,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1750878,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10404259,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11551661,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "raw/v2.9",
+        "compute-node/Superdeep",
+        "raw/Superdeep",
+        "compute-node/Blood",
+        "compute-bun/Blood",
+        "compute-bun/Superdeep",
+        "particles-bun/Blood",
+        "gzip/Superdeep",
+        "particles-node/Superdeep",
+        "gzip/v2.9",
+        "particles-node/Blood",
+        "particles-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1076927,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1545760,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1180812,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1046931,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 14448264,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 14044874,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1885330,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1742425,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1982226,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1811829,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 12109027,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11503619,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "raw/Superdeep",
+        "compute-node/Blood",
+        "gzip/Superdeep",
+        "raw/v2.9",
+        "particles-bun/Blood",
+        "compute-node/Superdeep",
+        "gzip/v2.9",
+        "particles-node/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood",
+        "particles-node/Blood",
+        "particles-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1116126,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 4078762,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1410217,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1056917,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11033002,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13673125,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1718019,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1748255,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 2301896,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 2044519,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10503037,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11503018,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Blood",
+        "particles-node/Superdeep",
+        "raw/v2.9",
+        "raw/Superdeep",
+        "compute-node/Blood",
+        "gzip/Superdeep",
+        "gzip/v2.9",
+        "compute-bun/Superdeep",
+        "particles-bun/Blood",
+        "compute-bun/Blood",
+        "compute-node/Superdeep",
+        "particles-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1036846,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1067283,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1056686,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1146461,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 13457672,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12621367,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1745580,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1882366,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 2707955,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1776727,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9902695,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11438632,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "gzip/v2.9",
+        "compute-bun/Blood",
+        "compute-node/Blood",
+        "particles-bun/Blood",
+        "particles-node/Superdeep",
+        "compute-node/Superdeep",
+        "particles-node/Blood",
+        "compute-bun/Superdeep",
+        "gzip/Superdeep",
+        "particles-bun/Superdeep",
+        "raw/v2.9",
+        "raw/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1013602,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1437177,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1066300,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1057988,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11936559,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12600766,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1724539,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1838240,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1840973,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1789958,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 11698321,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12408087,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "raw/Superdeep",
+        "gzip/v2.9",
+        "particles-node/Blood",
+        "raw/v2.9",
+        "particles-node/Superdeep",
+        "particles-bun/Superdeep",
+        "particles-bun/Blood",
+        "compute-node/Blood",
+        "compute-bun/Blood",
+        "compute-bun/Superdeep",
+        "compute-node/Superdeep",
+        "gzip/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1222695,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1497137,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1410437,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1014142,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11624060,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13200536,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1732861,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1889847,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1866082,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1762576,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10027383,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11797109,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-bun/Superdeep",
+        "particles-node/Superdeep",
+        "raw/Superdeep",
+        "particles-bun/Superdeep",
+        "compute-node/Superdeep",
+        "particles-node/Blood",
+        "gzip/v2.9",
+        "gzip/Superdeep",
+        "particles-bun/Blood",
+        "compute-bun/Blood",
+        "compute-node/Blood",
+        "raw/v2.9"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1157237,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1472781,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1007572,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1008073,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11029758,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13994477,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1958661,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1687794,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 2264649,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1871559,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10049336,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12543020,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-bun/Blood",
+        "gzip/Superdeep",
+        "particles-bun/Superdeep",
+        "compute-node/Superdeep",
+        "particles-node/Superdeep",
+        "raw/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-node/Blood",
+        "raw/v2.9",
+        "particles-node/Blood",
+        "gzip/v2.9",
+        "particles-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1884129,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1039861,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1356937,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1246010,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11774306,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 15058866,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1808435,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1696817,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1975375,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1792861,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 11324729,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12459273,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Superdeep",
+        "particles-bun/Superdeep",
+        "compute-node/Blood",
+        "raw/Superdeep",
+        "compute-node/Superdeep",
+        "compute-bun/Blood",
+        "particles-node/Blood",
+        "raw/v2.9",
+        "gzip/Superdeep",
+        "compute-bun/Superdeep",
+        "gzip/v2.9",
+        "particles-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1279371,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1046632,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1115014,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 986982,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 10954084,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13078654,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1897899,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1729816,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1797488,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1789106,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10260222,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12277751,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "gzip/v2.9",
+        "particles-bun/Superdeep",
+        "particles-node/Superdeep",
+        "raw/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood",
+        "compute-node/Blood",
+        "gzip/Superdeep",
+        "particles-bun/Blood",
+        "compute-node/Superdeep",
+        "raw/v2.9",
+        "particles-node/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1110097,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1055084,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1107252,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1024428,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11385061,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13527037,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1741264,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1728885,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 2072681,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1749205,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9945721,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11651341,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "gzip/v2.9",
+        "particles-bun/Blood",
+        "compute-node/Blood",
+        "raw/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-node/Superdeep",
+        "particles-node/Blood",
+        "gzip/Superdeep",
+        "particles-node/Superdeep",
+        "raw/v2.9",
+        "compute-bun/Blood",
+        "particles-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1189937,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1009726,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1024578,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1014993,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11334295,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 14575680,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1763327,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 2582176,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 2573473,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1766922,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 11029242,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 13263420,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-bun/Blood",
+        "gzip/v2.9",
+        "particles-bun/Superdeep",
+        "gzip/Superdeep",
+        "compute-node/Blood",
+        "compute-bun/Superdeep",
+        "particles-node/Blood",
+        "raw/v2.9",
+        "raw/Superdeep",
+        "particles-node/Superdeep",
+        "particles-bun/Blood",
+        "compute-node/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1207433,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1026410,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1390056,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1080022,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11360675,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13506845,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1769336,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1658170,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1850508,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1742716,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10762647,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11726373,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Blood",
+        "particles-bun/Superdeep",
+        "raw/Superdeep",
+        "compute-node/Superdeep",
+        "gzip/Superdeep",
+        "gzip/v2.9",
+        "raw/v2.9",
+        "particles-node/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood",
+        "particles-bun/Blood",
+        "compute-node/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1047873,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1470257,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1033722,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1110908,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11267804,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13370000,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 2011900,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1707323,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1972911,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1759842,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10016135,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12329718,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Blood",
+        "particles-bun/Blood",
+        "particles-node/Superdeep",
+        "raw/v2.9",
+        "compute-bun/Blood",
+        "compute-bun/Superdeep",
+        "particles-bun/Superdeep",
+        "gzip/v2.9",
+        "compute-node/Blood",
+        "gzip/Superdeep",
+        "raw/Superdeep",
+        "compute-node/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1040693,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1066771,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1070246,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1040662,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11467004,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 14300447,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 2000984,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1797148,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1776206,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1750187,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9873551,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11286002,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-bun/Blood",
+        "particles-node/Blood",
+        "compute-bun/Superdeep",
+        "gzip/Superdeep",
+        "raw/v2.9",
+        "particles-bun/Superdeep",
+        "raw/Superdeep",
+        "particles-node/Superdeep",
+        "particles-bun/Blood",
+        "compute-node/Superdeep",
+        "compute-node/Blood",
+        "gzip/v2.9"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1033261,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1044217,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1015634,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1075705,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 10984299,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 14665044,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1736466,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1662375,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1831890,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1759341,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9911578,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11351531,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-bun/Blood",
+        "compute-bun/Superdeep",
+        "compute-node/Superdeep",
+        "compute-node/Blood",
+        "raw/v2.9",
+        "particles-node/Blood",
+        "gzip/v2.9",
+        "particles-node/Superdeep",
+        "particles-bun/Superdeep",
+        "gzip/Superdeep",
+        "raw/Superdeep",
+        "compute-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1074323,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1149596,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1175955,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1190067,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11390008,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13186986,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1733663,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1784970,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1921284,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1841414,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9939881,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 16320329,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-bun/Superdeep",
+        "compute-node/Superdeep",
+        "raw/Superdeep",
+        "particles-bun/Superdeep",
+        "raw/v2.9",
+        "compute-node/Blood",
+        "gzip/Superdeep",
+        "compute-bun/Blood",
+        "particles-node/Blood",
+        "particles-node/Superdeep",
+        "gzip/v2.9",
+        "particles-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1131939,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1033351,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1342806,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 2189246,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11430289,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13445423,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 2739052,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1659552,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1855325,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1839851,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9959261,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11595907,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-bun/Blood",
+        "gzip/Superdeep",
+        "raw/v2.9",
+        "particles-bun/Superdeep",
+        "particles-node/Superdeep",
+        "gzip/v2.9",
+        "compute-node/Blood",
+        "compute-bun/Superdeep",
+        "particles-node/Blood",
+        "compute-bun/Blood",
+        "compute-node/Superdeep",
+        "raw/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1220712,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1492390,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1098378,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1265039,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11582247,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 15294118,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1762335,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1715416,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1904058,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1836277,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10471269,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 13540786,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Blood",
+        "compute-node/Blood",
+        "gzip/Superdeep",
+        "particles-bun/Blood",
+        "raw/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood",
+        "raw/v2.9",
+        "particles-node/Superdeep",
+        "gzip/v2.9",
+        "particles-bun/Superdeep",
+        "compute-node/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1322505,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1515194,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1043877,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1075744,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 13697011,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13290872,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1773963,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1827894,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1759180,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1760793,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10790969,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 21154547,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-node/Blood",
+        "particles-node/Superdeep",
+        "raw/v2.9",
+        "particles-bun/Superdeep",
+        "gzip/Superdeep",
+        "particles-bun/Blood",
+        "compute-bun/Blood",
+        "particles-node/Blood",
+        "compute-node/Superdeep",
+        "raw/Superdeep",
+        "gzip/v2.9",
+        "compute-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1070937,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1051669,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1049265,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1014003,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11070468,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12738852,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1752361,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1822406,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1867023,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1748885,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10071168,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12612422,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "gzip/v2.9",
+        "raw/Superdeep",
+        "compute-node/Blood",
+        "particles-node/Superdeep",
+        "compute-node/Superdeep",
+        "particles-bun/Superdeep",
+        "particles-node/Blood",
+        "gzip/Superdeep",
+        "raw/v2.9",
+        "particles-bun/Blood",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1216306,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1093621,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1247032,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 995164,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11238030,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 14392705,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1793192,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1726131,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1885921,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 2401254,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 11381786,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11666924,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Blood",
+        "particles-node/Superdeep",
+        "compute-node/Blood",
+        "gzip/v2.9",
+        "particles-bun/Superdeep",
+        "compute-bun/Blood",
+        "compute-bun/Superdeep",
+        "gzip/Superdeep",
+        "raw/Superdeep",
+        "raw/v2.9",
+        "particles-bun/Blood",
+        "compute-node/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1123156,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1046481,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1095725,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1007192,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11541395,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12991502,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 2022156,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1680343,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 2007223,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 2497439,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10177698,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11373323,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Superdeep",
+        "raw/Superdeep",
+        "compute-bun/Superdeep",
+        "gzip/Superdeep",
+        "particles-bun/Blood",
+        "compute-node/Blood",
+        "particles-bun/Superdeep",
+        "particles-node/Blood",
+        "compute-node/Superdeep",
+        "raw/v2.9",
+        "compute-bun/Blood",
+        "gzip/v2.9"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1127402,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1016236,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1044488,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1017237,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11071190,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13784012,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1928444,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1670007,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1854735,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1846052,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10326521,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 15059066,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "gzip/v2.9",
+        "raw/Superdeep",
+        "particles-bun/Blood",
+        "raw/v2.9",
+        "compute-node/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood",
+        "gzip/Superdeep",
+        "particles-node/Blood",
+        "particles-node/Superdeep",
+        "particles-bun/Superdeep",
+        "compute-node/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1028964,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1543757,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1132630,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1064228,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11725101,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 13696391,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1732191,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1674153,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1990999,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 3807936,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10618520,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11838401,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "gzip/v2.9",
+        "particles-bun/Superdeep",
+        "particles-bun/Blood",
+        "compute-bun/Superdeep",
+        "compute-bun/Blood",
+        "raw/v2.9",
+        "gzip/Superdeep",
+        "particles-node/Superdeep",
+        "compute-node/Blood",
+        "compute-node/Superdeep",
+        "raw/Superdeep",
+        "particles-node/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1162715,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1563237,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1059791,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1030807,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11138711,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 15852213,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1749136,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1654603,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1848505,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1852461,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10636247,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12095127,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-bun/Blood",
+        "raw/Superdeep",
+        "compute-bun/Superdeep",
+        "compute-node/Blood",
+        "particles-bun/Superdeep",
+        "particles-node/Blood",
+        "raw/v2.9",
+        "compute-node/Superdeep",
+        "gzip/Superdeep",
+        "particles-node/Superdeep",
+        "gzip/v2.9",
+        "compute-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 971148,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1024027,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1045930,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1020371,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 11113554,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 14378604,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1743768,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 2188496,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1888645,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1788144,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9919480,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 14295820,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Superdeep",
+        "gzip/Superdeep",
+        "compute-node/Superdeep",
+        "compute-bun/Superdeep",
+        "gzip/v2.9",
+        "compute-bun/Blood",
+        "raw/Superdeep",
+        "raw/v2.9",
+        "particles-node/Blood",
+        "particles-bun/Blood",
+        "compute-node/Blood",
+        "particles-bun/Superdeep"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 977577,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1425480,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1334773,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1087712,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 10986082,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12725022,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1858069,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1687854,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1846622,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1782666,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 9882915,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11375306,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "particles-node/Superdeep",
+        "compute-bun/Superdeep",
+        "particles-node/Blood",
+        "raw/Superdeep",
+        "raw/v2.9",
+        "gzip/v2.9",
+        "compute-node/Superdeep",
+        "compute-bun/Blood",
+        "particles-bun/Superdeep",
+        "gzip/Superdeep",
+        "particles-bun/Blood",
+        "compute-node/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1569396,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1493967,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1121373,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1020531,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 12384411,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12937781,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1750488,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1758510,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1851088,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1777749,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10107873,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 12026084,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-bun/Superdeep",
+        "gzip/v2.9",
+        "raw/Superdeep",
+        "raw/v2.9",
+        "particles-node/Blood",
+        "gzip/Superdeep",
+        "compute-node/Superdeep",
+        "particles-bun/Superdeep",
+        "compute-node/Blood",
+        "compute-bun/Blood",
+        "particles-node/Superdeep",
+        "particles-bun/Blood"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 976546,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1018009,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1068744,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1003296,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 19307574,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 16036613,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1755225,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1719742,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1842115,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1790267,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 10911980,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11821677,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    },
+    {
+      "order": [
+        "compute-node/Superdeep",
+        "particles-node/Superdeep",
+        "particles-node/Blood",
+        "compute-node/Blood",
+        "compute-bun/Superdeep",
+        "gzip/Superdeep",
+        "particles-bun/Superdeep",
+        "raw/Superdeep",
+        "compute-bun/Blood",
+        "gzip/v2.9",
+        "particles-bun/Blood",
+        "raw/v2.9"
+      ],
+      "samples": {
+        "compute-bun/Blood": {
+          "ns": 1115224,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-bun/Superdeep": {
+          "ns": 1142224,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Blood": {
+          "ns": 1036656,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "compute-node/Superdeep": {
+          "ns": 1008594,
+          "output": "4daeb8353471fff5e74555921fc3960216f8b942c72849b5819da41b8548f9bc"
+        },
+        "gzip/Superdeep": {
+          "ns": 15289703,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "gzip/v2.9": {
+          "ns": 12812563,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "particles-bun/Blood": {
+          "ns": 1755606,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-bun/Superdeep": {
+          "ns": 1859501,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Blood": {
+          "ns": 1978470,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "particles-node/Superdeep": {
+          "ns": 1778640,
+          "output": "3a639456f048987328fc9fbdbdcf2643bbafdd74e8a695a8b537297a41093879"
+        },
+        "raw/Superdeep": {
+          "ns": 13949079,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        },
+        "raw/v2.9": {
+          "ns": 11840354,
+          "output": "59da8205810579776383f6dffb8b0c0b1985001073c571871af2e02e8ca88e62"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "seed": 220826,
+  "sources": {
+    "Cargo.lock": "c0da86605a4691158c4f12f3ca016695627851c16b0a9bb2699a4c305c7a1e7a",
+    "Cargo.toml": "d7b673e554ec1ab933d2cbcf467db532b7628ca59aebd87e15d559e9aa99a387",
+    "bench/check_step20.py": "d0e6bb32484a810f0e8b87c6ba7a2c7f85a7cdef92171213e64b637f68f8d0d4",
+    "bench/sanitize.py": "d54bf0ac1d350029b4d1a317a11bddfb2639d827500433c108534e572ad98a88",
+    "bench/step20.py": "a859a917e35d572b398754305690b3596bb165e1c9f9f990763ed89d376d7ef2",
+    "bench/step20/blood/main.blood": "9da3b76562ee2363f57dc6b6794fa43c50e47bb54e72db2a58abc936e48f2536",
+    "bench/step20/blood/package.blood": "12493581cc97e53c892b8eb5294d1d2b90148026f9121b0d0c7a7f4ff1ebb55f",
+    "bench/step20/control.c": "7c6f02f435c7c6ebf692a7d89f666b7f69e2c14a0792ea4b061873e8ae03bc4d",
+    "bench/step20/control.go": "56a98621359f123bb75f062c80782f0b7ff2e5b72da8de6666479e82b6b391b8",
+    "bench/step20/control.rs": "58b79bf9aab96cd90144be8ad5272deed0ae2c5dcda0071b8a5cbb34878b03b4",
+    "bench/step20/run.mjs": "a9b8cdbf98e8fe78f5dc36e3099962aea23106f8eac40771639e21679252b299",
+    "bench/step21/profile.inc": "82b85d99bce0c0e9124fc15db45273c0b7653957fa691a0f129d14b13d7291cb",
+    "bench/step21/profile.mjs": "ecfa311e9761e576f9e5214d9bde8bef5d07b67f89c5fe9182b1125b42395b67",
+    "bench/step22.py": "0b8795fa74c9aa3e555dafd1a90dc7a57ff814552a14965c97e8871df3c138f7",
+    "bench/step22.sd": "f5786c1c0b7e264812534730cc4adb8319619d2d32db27df4fa65f06cd261ff9",
+    "build.rs": "931495d395654cbe913a037a6f84dd2d7d75a898fd069cc36f2f90b7b02c6718",
+    "examples/pycli/tool.py": "26d01e657e30359e7473571e400672a1d1b71f528199e8b751ad3e0b301e0914",
+    "examples/pycli/tool.sd": "aac33a7f6f0495ad542c108c991280895a447d4033f55510eae0f9889f2f75e0",
+    "examples/wasm_demo/compute.sd": "5cd2cfd9e7b2dcf73cf1167a04d2e4fd060fe4741a714f7af7bffd495a32abe4",
+    "examples/wasm_demo/sim.sd": "93236f477cfc23051bbb7d0f134be4c634e6b5236021b5c0f1c3fdf5822e509b",
+    "src/abi.rs": "1cd9b13bd420d5c63f8863afd0ce8525e33e92a822cd2d065234d3d306491439",
+    "src/abi/node.rs": "53d152453d4f0771d0b68b67ec4e2ed64c2e311bdaa60bfde705c298c98631ce",
+    "src/bin/superdeep.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/bounds.rs": "06c050303b562d5fe81137faed4ae23ba03819226ac470b60ed2f2297a89198c",
+    "src/bounds/collections.rs": "ac5af72cb021a843b49ec32e56077ca3bedd92e0e60d36e012d5c0b706ee00d2",
+    "src/bounds/contracts.rs": "c7fd8e740d35520c42edcbb6b09f5929ccc571298e33a0feda91b517b23c0c07",
+    "src/bounds/session.rs": "ed4ca4804faf3f903c8fed15e9d201c115e6a90eb330775d34d7aed8db37e8a1",
+    "src/bounds/witness.rs": "c33b86d91663f2419bc3d23609fda32535246ce71a7b5e09daebc84dd66e98a2",
+    "src/bun.ts.in": "4d47b3a526b3c60ef34136255e214ed468c1732983185929220abd86fd3c5f2d",
+    "src/cache.rs": "ce412dd10e3642477a872daf180c05f1a21c6e27d47c5bbaebe101c5c698cf21",
+    "src/certificate.rs": "fa487e19ee47e8bd80091ecfb0649d259eac595d7608ef3b8bc702f33034f098",
+    "src/check.rs": "5d527f844bd50f22ba5de6d446d28da6a309689136d33669b4910c06f02b1128",
+    "src/codegen.rs": "3d126af1ab85427a4e55f6cd3c58d027f774887f57380b73cff0c82397bd1814",
+    "src/codegen/coroutine.rs": "f780de02944784501a6b69e5b9c15c355be7ea1d4fd4e64b3c620ff309614b3f",
+    "src/codegen/crc32.rs": "47685ebee76223fd2a10f41ede6ac125c536fe68661726639fd3ee6cd80ccae8",
+    "src/codegen/crc_arm.ll": "d7525a215de00da621836c87ed66f45d8a2bb44faf3e62686e2e93cd3dca92ca",
+    "src/codegen/crc_x86.ll": "26913063c1ee5433652788eb98aea6791e812a5d2a92446e896c37b4238e1179",
+    "src/codegen/histogram.rs": "2e777dfeec2750a679ddb88c836ce2f00fb769c32bf9a14fa1cecfdea93351db",
+    "src/codegen/parallel.rs": "09b6fcf6f5adfafe38e923ff39dc3fb3806a40ee81628f8606de394e8a75c599",
+    "src/codegen/target.rs": "3a3c1bfadb09c6a166427442c5d2d74de25a5e2c040d4f4e340e546d006f6031",
+    "src/codegen/values.rs": "16e484c03b7b205dc130fcfe6723db16eed6b3b9fb0e04d97f4f41e8fee32370",
+    "src/codegen/vector.rs": "c9724ac1fea99d37950f6c1ddc6d9e126873a144518a4c74e810f2e0cda0e5ac",
+    "src/contracts.rs": "69a5451222491f876eaecc53f984989a36ec1ee62b81f5b13d8c27109cb86142",
+    "src/ctypes.py.in": "fac74afbf1721a830410e0d3878e938688c6b09c6844e49dc11fe408fb072231",
+    "src/digest.rs": "0476f06f8957e59b5270eb57313d4c3b1f77ba101e6f63bc7bb98b2b80fab3fa",
+    "src/fast.rs": "906af99376f4f03eabd45d39edcddc9144b1ef7898e23c44dea8df57e4ff98a8",
+    "src/lib.rs": "8f0d179d6c195bbb2906c8a157b479ec65b49d9b86d38179757460325b7ff070",
+    "src/lsp.rs": "b29a048d6286481b43dca112b3b8d3dabc526e8540c8c9bf832e13441b2ff1ce",
+    "src/lsp/index.rs": "3dd824ce0eae06a65e5b7582b22f568b90380bf00b89894a278f4ce75541268c",
+    "src/lsp/json.rs": "b6247e6bd77db0800207faa40477f53bb65206ea219ae3f9d9ca8f3937bdc405",
+    "src/main.rs": "869c30f3ecc1f9e9c8830d8263a67e0438e9c32b04af81b421a06ed7b4b2a648",
+    "src/modules.rs": "09f7b572e33b22b63c398d32fcba8346887101a5491f480ea80fbf77900d9e6f",
+    "src/modules/functional.rs": "5e652d43e96e9a0a24bfcada664e49821c60f74083e08a78aca862192bde72d5",
+    "src/modules/infer.rs": "4d9d630f599102b730df017c72e4362512f1544ceff6fdd767b1b51f98be4dcd",
+    "src/modules/patterns.rs": "cf3bc37a8e6606a5c5d983709e3fdce945f015699df6a94be0c74008b2daab85",
+    "src/modules/scoped.rs": "2ba9e67663adb3883bf3d4566cba03ad08263502d9d5e4e729f8b5b448870596",
+    "src/modules/traits.rs": "585ac57705b0ca17432fdd856f194af0e98d78cbb8c615880960fb1095163041",
+    "src/node.c.in": "6197fd2d20da42b7c8855a33fc2725656cfb790ee064d25d6bbdf0b72a581b7c",
+    "src/node.js.in": "2985c44a7aa0b13bd848b92123421bf2ed2f5d2cdd43d0ced6673d0dd1f53275",
+    "src/package.rs": "fc38de08a36c7fab71554fdc256b83a72960d9ec92a4a498eaae205744a8d1c4",
+    "src/pipeline.rs": "2846bc896e7e0ec96b8413f4d8ca2d0d09d117aa13a53c3175e2c785fc93385a",
+    "src/portable.ll": "2f8ff11e2593fd974bbbf338504558d96ef34955770cf1a9e93b67a0ed06674d",
+    "src/process.c": "c261b57af5a72e7276d507500d3beb69c287b0ee353c53c478bba9c4ba7f8949",
+    "src/project.rs": "f83638b9bc7838181927c5a27ba5dba889e8e239e24bdf813850e38968bd1a44",
+    "src/reactor.c": "b380645ffbade76e12a894244e6705f31b6d7fe4c6c3d79bcaf042665070a075",
+    "src/recovery.ll": "94a089a4b768c609fbddec22379824ae96997afa90996f187d509fbf2e101356",
+    "src/report.rs": "177e916bc1f64ef630dd52b253c09a15075fbc1c695b9d38657cc46365060909",
+    "src/runtime.ll": "647992ae5b0a00d784deffb5847766e9fb1171d76191cd114ace5ed639454232",
+    "src/runtime_wasm.ll": "4acc2af5222f94f6e6a0ee302d6334b2a63626e58d37ea177d878ed7c6f21c7c",
+    "src/sdir.rs": "10dfc070de1798baec8c68e5d5d5195cf8ed21ad25059e328411deef5cb9abbe",
+    "src/sdir/effects.rs": "d6dcde65e7560ca5194413b58326e1154507dcf3925d0eaf0dffc5d1e36cbaf6",
+    "src/sdir/template.rs": "7cbf91e2b52c30008a4bd78553a6e4b97d4316a14b6cf3d6a743635a49a80623",
+    "src/ssa.rs": "105618c9864af04caf09d860068a9ed8d11e1bfdbd901745f58d560670e2c29e",
+    "src/syntax.rs": "aef7d493e7a1a538d2e7a0fc3614f626facee9c54529ff1cbc71be2e53192612",
+    "src/syntax/derive.rs": "3ed5d683ab5f92e8b7123bbf3fc2b0e8e45db44a075cce627ebeeae163ba24e0",
+    "src/syntax/format.rs": "8b4cdc2013bafcfe299fda02473e2b2a84da7f0e2c1abcc1e795f5958a2469d5",
+    "src/syntax/interpolate.rs": "eaed2f455db238562f05815c4b5b476cafec4f70bf57e44a9b6e98c7797f23bc",
+    "src/test_runner.rs": "9053731424983e57dc8d731b05e5d36ce318a4241c147678717482cacf581ab1",
+    "src/wasm.mjs.in": "8de33ceb259209d1bf5d1c495a877ac21b8b94f22fb670d5b89e45e0d354c991",
+    "src/wasm.rs": "f1dee5091e9ee409c4d5e0a27aaac7347abd324cf8821255879f84ab8829602a",
+    "std/bytes.sd": "19d8a0ddc0a2c1f71f8361f0f61dc8596e47b8dbca0a703767ecf0940694793b",
+    "std/cli.sd": "dc007a0e95c5a85e88b4711cbd6e0e51197d2125f26b065915d9e2a8f71d3e83",
+    "std/core.sd": "2acf71f0072143c25dcbb469a0239954bbd8ad86906e4750b193b7b464c0060a",
+    "std/env.sd": "cc1fa9dc62266c50fd6a9369eeb68a18e25f027006828df550efc9e0dc0b46b9",
+    "std/flate.sd": "302354fd1a9c8a495226177711d4516abba02f9f7075647f9fd58cc9a88da320",
+    "std/fs.sd": "4f4fdae03843628276323aee8077a3f64228b3d3050ebfe8ecab0a3117e2d85c",
+    "std/io.sd": "4e060b47432a658eedf1e9a485b47e93feca215ec96902a99ecaac20a32ac441",
+    "std/json.sd": "b914897093b94d53cd084e7e6da9ec053bb55e056f481fc11e167dda30bb466c",
+    "std/map.sd": "bdc8ae604d847474d8bf7688d93a819ba7a9801df649ea5c42736319f116cd53",
+    "std/net.sd": "aa63b39c5f325161b9055bccd3a3c4112b9fa487d50e6a55e44ee6faccdf480d",
+    "std/path.sd": "b41ca00e40591a66071009e0964ddac43354428a2389e980d669b5a85e4dfa49",
+    "std/process.sd": "2d353d80c3503ac346388634058029d1ad19a44cbc42ec342d3277d8b04ccb4e",
+    "std/prop.sd": "41b00117fb15531f6ad1d21d4ff429442a65f9727660f5a6f0e65f1675860fd3",
+    "std/regex.sd": "37cbac3380285e76cf2f614d4f8923fde2ecc62c89f631a0ba1078770cbfe6f2",
+    "std/time.sd": "af8e18f79bbc08188d3dbdf8f168275ebbec6f3209fb4ac23daeb65e0cb58d8f",
+    "tests/language.rs": "22039aa5771c7b233c6d980338376beecc094ea22e8f3468d8898570dd557753",
+    "tests/step22.mjs": "a1d8a5992dbe1e087aad7a203a69bfce09d8c8512b8012721a108979b5e483db",
+    "tests/step22.py": "96f17bb143adafcc9a1ef7e5679d5238d19753fda62dacc289be9d07af6129f7",
+    "tests/step22.sd": "f8d0c067c495bf9ec5d1b3cc3bcf9a4798d730356ad020234e64f57ac1fb75eb"
+  },
+  "summary": {
+    "compute-bun": {
+      "ci95": [
+        0.7698919304584164,
+        1.1138353158779546
+      ],
+      "median_ns": {
+        "Blood": 1123156,
+        "Superdeep": 1068324
+      },
+      "ratio": 1.051325253387549
+    },
+    "compute-node": {
+      "ci95": [
+        1.0046587761269201,
+        1.0883745154526638
+      ],
+      "median_ns": {
+        "Blood": 1095404,
+        "Superdeep": 1040662
+      },
+      "ratio": 1.052603054594095
+    },
+    "gzip": {
+      "ci95": [
+        1.147521029382295,
+        1.23362307852369
+      ],
+      "median_ns": {
+        "Superdeep": 11385061,
+        "v2.9": 13506845
+      },
+      "ratio": 1.1863656242158036
+    },
+    "particles-bun": {
+      "ci95": [
+        0.9833358543841073,
+        1.0476812014847077
+      ],
+      "median_ns": {
+        "Blood": 1762335,
+        "Superdeep": 1728885
+      },
+      "ratio": 1.0193477298952793
+    },
+    "particles-node": {
+      "ci95": [
+        1.027035136855714,
+        1.1033968676180703
+      ],
+      "median_ns": {
+        "Blood": 1885921,
+        "Superdeep": 1789106
+      },
+      "ratio": 1.0541136187570777
+    },
+    "raw": {
+      "ci95": [
+        1.1130242650438638,
+        1.2190990161220625
+      ],
+      "median_ns": {
+        "Superdeep": 10326521,
+        "v2.9": 11840354
+      },
+      "ratio": 1.1465966127411158
+    }
+  },
+  "versions": {
+    "base": "4a1344a8952b4227a6e1bce0bdd81fe6c6a22c40",
+    "baseline_sha256": "49585a1f30a784fe11d2a1cf8db3421b10079837f70fbd473a176e9092eff9b9",
+    "blood": "blood 0.0.26 (#9278c48e, store vintage #33f2e756)",
+    "blood_sha256": "f6f1c44da629d35f7fc79dfb3fe16bbc4ed8aaeaba0877659229b579e2413f40",
+    "bun": "1.5.0",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "compiler": "sdeep 2.9.0",
+    "compiler_sha256": "15f7c438325332e76fdd4fe476c2e214013ce732ab403113968a7848602b7547",
+    "node": "v22.24.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "zlib": "1.3.2"
+  }
+}

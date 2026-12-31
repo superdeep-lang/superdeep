@@ -1,0 +1,49 @@
+import std.net
+import std.time
+
+async fn send(ip: str, port: int) {
+    let client = as_Ok(await net.async_connect(ip, port, 5000))
+    assert(as_Ok(await net.async_write(client, "a", 5000)) == 1)
+    // Do not send the rest until the peer has seen the first short read.
+    assert(as_Ok(await net.async_read(client, 1, 5000)) == "!")
+    var block = "b"
+    for i in 0..22 { block += block }
+    assert(as_Ok(await net.async_write(client, block, 10000)) == len(block))
+    net.close(client)
+}
+
+async fn stop_accept(listener: int) {
+    assert(is_Err(await net.async_accept(listener, 60000)))
+}
+
+async fn main() {
+    let ip = arg(0)
+    let listener = as_Ok(net.listen(ip, 0))
+    let port = as_Ok(net.port(listener))
+    assert(is_Err(await net.async_accept(listener, 3)))
+    spawn stop_accept(listener)
+    await time.async_sleep_ms(3)
+    cancel_children()
+    spawn send(ip, port)
+    let fd = as_Ok(await net.async_accept(listener, 5000))
+    assert(as_Ok(await net.async_read(fd, 8192, 5000)) == "a")
+    assert(is_Err(await net.async_read(fd, 10, 3)))
+    assert(as_Ok(await net.async_write(fd, "!", 1000)) == 1)
+    await time.async_sleep_ms(10)
+    var count = 0
+    while true {
+        let part = as_Ok(await net.async_read(fd, 13001, 5000))
+        if len(part) == 0 { break }
+        assert(part[0] == 'b' and part[len(part)-1] == 'b')
+        count += len(part)
+    }
+    assert(count == 4194304)
+    net.close(fd)
+    async_join()
+    net.close(listener)
+    assert(is_Err(await net.async_connect(ip, port, 1000)))
+    assert(is_Err(await net.async_connect("not numeric", 5, 1)))
+    assert(is_Err(await net.async_read(-1, 0, 1)))
+    assert(is_Err(await net.async_write(-1, "x", -1)))
+    println("async TCP OK")
+}

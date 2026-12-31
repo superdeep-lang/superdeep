@@ -1,0 +1,39 @@
+// Compare every cell to an independent integer dot product. Small signed
+// input magnitudes keep all accumulations exactly representable in f32.
+import std.gpu
+import std.time
+
+fn left(i: int, k: int) -> int { return (i * 11 + k * 7 + i * k) % 17 - 8 }
+fn right(k: int, j: int) -> int { return (k * 5 + j * 3 + k * j) % 19 - 9 }
+fn main() {
+    let d = as_Ok(gpu.open(arg(0)))
+    println(gpu.backend_name(d))
+    println(gpu.device_name(d))
+    println(gpu.is_hardware_gpu(d))
+    if arg_count() > 1 and arg(1) == "hardware" { assert(gpu.is_hardware_gpu(d)) }
+    let kernel = as_Ok(gpu.kernel(d, ""))
+    let n = 256
+    var a = as_Ok(gpu.alloc_f32(d, n * n))
+    var b = as_Ok(gpu.alloc_f32(d, n * n))
+    var c = as_Ok(gpu.alloc_f32(d, n * n))
+    var x = Vec[f32]()
+    var y = Vec[f32]()
+    for i in 0..n {
+        for j in 0..n {
+            push(inout x, f32(left(i, j)))
+            push(inout y, f32(right(i, j)))
+        }
+    }
+    let start = time.monotonic_ns()
+    assert(a.upload(0, x) and b.upload(0, y))
+    assert(gpu.matmul_f32(kernel, a, b, inout c, n, n, n))
+    let result = as_Ok(c.download(0, n * n))
+    println(time.monotonic_ns() - start)
+    assert(len(result) == n * n)
+    for pos in 0..len(result) {
+        var sum = 0
+        for k in 0..n { sum += left(pos / n, k) * right(k, pos % n) }
+        assert(result[pos] == f32(sum))
+    }
+    println("65536 correct")
+}

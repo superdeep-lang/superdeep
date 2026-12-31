@@ -1,0 +1,41 @@
+// Disposable loopback origin. No path from the request reaches the filesystem.
+import std.net
+import std.http
+import std.service
+
+fn asset(file: str, media: str) -> http.Response {
+    var fields = Vec[http.Header]()
+    push(inout fields, http.Header("Content-Type", media))
+    push(inout fields, http.Header("Cache-Control", "no-store"))
+    return http.Response(200, move(fields), read_file(file))
+}
+
+fn route(path: str) -> http.Response {
+    if path == "/" { return asset("profile.html", "text/html; charset=utf-8") }
+    if path == "/drift" { return asset("index.html", "text/html; charset=utf-8") }
+    if path == "/sim.mjs" { return asset("sim.mjs", "text/javascript") }
+    if path == "/sim.wasm" { return asset("sim.wasm", "application/wasm") }
+    return http.status(404, "")
+}
+
+async fn serve(fd: int) {
+    let received = await http.read_request(fd, 4000)
+    if is_Ok(received) {
+        let req = as_Ok(move(received))
+        let response = route(req.path)
+        let sent = await http.write_response(fd, move(response), 4000)
+    }
+    net.close(fd)
+}
+
+async fn main() {
+    let fd = service.loopback()
+    for i in 0..256 {
+        let c = await net.async_accept(fd, 60000)
+        if is_Err(c) { break }
+        spawn serve(as_Ok(c))
+        if (i + 1) % 16 == 0 { async_join() }
+    }
+    net.close(fd)
+    async_join()
+}

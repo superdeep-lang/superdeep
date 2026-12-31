@@ -1,0 +1,12 @@
+// Run in a new process only after the provider has exited.
+import std.dbtest
+import std.qa
+
+fn main() {
+    var store = dbtest.reopen("case.wal")
+    qa.text("orders", dbtest.run(inout store, "SELECT COUNT(*) FROM orders"), "1\n")
+    qa.text("original units", dbtest.run(inout store, "SELECT units FROM orders WHERE id=7"), "3\n")
+    qa.text("durable reservations", dbtest.run(inout store, "SELECT COUNT(*) FROM reservations"), "1\n")
+    qa.text("reservation key", dbtest.run(inout store, "SELECT id FROM reservations"), "7\n")
+    println("one durable reservation")
+}

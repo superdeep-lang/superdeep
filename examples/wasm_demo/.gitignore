@@ -1,0 +1,4 @@
+/sim.mjs
+/compute.mjs
+/*.wasm
+/*.ll

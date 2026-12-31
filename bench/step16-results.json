@@ -1,0 +1,5869 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler_sha256": "bb630f6e289bb9199f113af9993077d1a9d33e0f8b9f7b421df14a424f22f7eb",
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "rust": "rustc 1.89.0 (29483883e 2025-08-04)",
+  "seed": 129442,
+  "rounds": 31,
+  "resamples": 4000,
+  "build": {
+    "baseline": "4b217875e98acde8baa4f60c1f273815255f4586",
+    "proof": {
+      "functions": 20,
+      "discharged": {
+        "bounds": 44,
+        "requires": 17,
+        "range": 4,
+        "ensures": 4,
+        "invariant": 2
+      },
+      "static_indices": 44,
+      "dynamic_index_guards": 0
+    },
+    "adapter": {
+      "functions": 2,
+      "discharged": {
+        "bounds": 46,
+        "requires": 17,
+        "range": 4,
+        "ensures": 4,
+        "invariant": 2
+      },
+      "static_indices": 46,
+      "dynamic_index_guards": 0
+    },
+    "artifact_sha256": {
+      "v2.3/sdeep": "f2ae5d3ce8880c859f766b3981c62573751ac8017f79dcb029a5879811af4770",
+      "v2.3/libcodec.so": "86f3faa2f54ca37f91dfbef768313a35d5d7e6a50020d4ef38b45ab30c513cbd",
+      "v2.3/codec.h": "c97326d741c0dbabd457dd6b3211f631a7b302089d28739057e4cac1cbbe6dd0",
+      "v2.3/raw": "3364315f459f488249ae1aa43ab5f1f338ad7fb69a82305bf25816e71b8f2fa1",
+      "v2.3/gzip": "aa1dded5e0d17a15d879568a91a77a9e45b62ef9c0c35cd28015d1b4ae6f861c",
+      "v2.3/direct-raw": "5a4de9f149285c0c8ac4496d44358847bfb31201366783170cfb4afaa70e90b4",
+      "v2.3/direct-gzip": "ff58f82e5ac68a7421453fede3ef10fa31bfd344343ce635c8d7af1f91d9b551",
+      "step16/sdeep": "bb630f6e289bb9199f113af9993077d1a9d33e0f8b9f7b421df14a424f22f7eb",
+      "step16/libcodec.so": "9abd8553f27950cf7c229df2826e7abaae79628115cbaf609315a8fbed87746a",
+      "step16/codec.h": "c97326d741c0dbabd457dd6b3211f631a7b302089d28739057e4cac1cbbe6dd0",
+      "step16/raw": "7524c115b7384898780dac0129e9f601d60215c9cda4e02270e092e8154b8e17",
+      "step16/gzip": "6648672b3ecafe4340f6c8ce6b8e134a00afcbfbb04934fa942d1c6f33f1d6a7",
+      "step16/direct-raw": "6739f4f600966940bba77eae6b11f34a258dd4a494c7de63d4819199da99d5e7",
+      "step16/direct-gzip": "ebedf74b131e0ca376ab03771412f8bc54a69ed2bde8cd2bcf81babfb7e29ba9",
+      "libcodec.so": "a0b9a00c92d3f7511e60ebc97ef71dec58c49126ca46bd43b16fe995d540ca9c",
+      "raw.c": "a7370908765a89d7cf94a5ad383c1c24889f8bf75eebf54467e971237657d72c",
+      "gzip.c": "1ec51b32dc7029b08bb21d2eb166aedd95201a28479d8a95c8b0d4a017f686d9",
+      "direct-raw.c": "b36c9da2044a2529e17847b52cd9d0a906ed1066144f44c44610c65752ba3b29",
+      "direct-gzip.c": "daf608479f289a5a672c334b94460ab3a4616b3ea004e9be6e5710152482a5be",
+      "zlib-raw": "2d1e86f414a629dcce4bd865a96ca7483975cf838581291a6eb4f19e77d65e68",
+      "zlib-gzip": "edfa11925cbe94d6d33baf878bb0b2144fe245bf4608d62cb25960c8b7abacee"
+    },
+    "source_sha256": {
+      "std/flate.sd": "603262d011ea16af1583b339b6639653dc87a3150b27acb029ffdefbf914190d",
+      "examples/flate/codec.sd": "6584c289c42b8b0ca8ccc42f8392cf4c849933510a8339d8724e5392cd2de975",
+      "bench/inflate_control.c": "1ec51b32dc7029b08bb21d2eb166aedd95201a28479d8a95c8b0d4a017f686d9",
+      "bench/corpus.py": "aace256b8a9b839d0668b836a2fa299625a3aab5ac4879935c7addafff54d0f7",
+      "bench/step16.py": "377225677fa2710c7dc3d7e7de1590f7f1a13f71f77cfb5c3fdd10c979f3756b",
+      "bench/step15_memory.c": "faae0f283e9fd9d5a2210b553d2c8a6d84a3c13fa826ecabab276c762d83ab5d",
+      "src/bounds.rs": "b75ddfd0f86d0f8801dc4c1f6867265d997149c881ce3ee2208b4c146e1abc62",
+      "src/bounds/session.rs": "4f1c43a984854696c15272e71801c2bd4732e98153021d0647aec6aa5baa9f6d",
+      "src/bounds/collections.rs": "ac5af72cb021a843b49ec32e56077ca3bedd92e0e60d36e012d5c0b706ee00d2",
+      "src/check.rs": "789ca4588937c3a7c6d5f2bdf87b47d640cac5454d9ac81ebd1449e991af5d23",
+      "src/codegen.rs": "5550126f4c1874503b94ec895d2c48fa7f711928d629b14d9dfba675c41bf551",
+      "src/lib.rs": "41618036dfe878f6a3f8dfa94e2871147f53030b3340518570d3e7021b8bb9f9",
+      "src/contracts.rs": "6d3f498a915567cec1cea9fa0b4b38751551ce5403525fa699436e82c18af759",
+      "src/codegen/crc32.rs": "15459aa065836a3e2f6518d6d074c3832a079c2dc77be5ee5b869046b10f64f8",
+      "src/codegen/crc_x86.ll": "26913063c1ee5433652788eb98aea6791e812a5d2a92446e896c37b4238e1179",
+      "src/codegen/crc_arm.ll": "d7525a215de00da621836c87ed66f45d8a2bb44faf3e62686e2e93cd3dca92ca",
+      "src/lsp.rs": "781c7de87e5bb57f9a3a40c8e51132a590b6c920e0c75b17cb26c34072464950",
+      "src/lsp/index.rs": "22a05450a980e7a4e00d28b8e3720c3a47db76632250bb92df9417fc60a27607",
+      "src/lsp/json.rs": "e1dd07823ac7b3336e22489c86c7b8dfa23ad490fec221ca9e2ade945e7fb37d",
+      "tests/lsp.py": "79eaf7e7aef6b9dbf45ab001506214b36782e761be07d971ad4d93cecb0807cb",
+      "tests/step13.sd": "5f98b6ee755512aa0446d9b4c2dcd9a6287eb220b658b8ca53074dfc9fed6bd9",
+      "tests/traits.sd": "d1d8f6cf4b7fee19997e2420d67d9ef7894ff927b9bc61114f02911a5c04770b",
+      "tests/contracts.sd": "b09f268bcf75ecf39f7f7b9d35f0e4cbd91961a746b8f43049a18def12706976",
+      "tests/step15.sd": "a0fd0a0cff466b2e063f7ab674c8e03eba20e540d8cb3670cdc76425dff43d7e",
+      "bench/step5.py": "c958d46256dd1d082e5ff4b4d316bf9d514e9f4a5c179a53efe6b4ad9f51409c",
+      "bench/step6.py": "fbaa4e6943297048432a4c5d527dde58cc69b1745e01dac2c24699bbcfa1604b",
+      "bench/step7.py": "dd983c1e122fbb0f2696a9902e0285964898ecd2fd51650b47c81f2a8ce2e325",
+      "bench/step9.py": "85cd8dd1f47ec50d89aed60cc9fedc09481737251865483b728c1601cf25f31f",
+      "bench/step10.py": "2fed3dedb0d4b8189ee85085d262ee52a3a8fcb83631eb0f971f8e2bc006455f"
+    },
+    "flags": {
+      "cc": [
+        "clang",
+        "-std=c99",
+        "-O3",
+        "-march=native",
+        "-ffp-contract=off",
+        "-pthread"
+      ],
+      "sdeep": [
+        "--release",
+        "--no-cache",
+        "--workers",
+        "10"
+      ],
+      "cargo": [
+        "cargo",
+        "build",
+        "--release",
+        "--bin",
+        "sdeep",
+        "--locked",
+        "--offline"
+      ]
+    },
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "python_zlib": "1.3.2",
+    "c_zlib": "1.3.1",
+    "rattle_driver": "unavailable"
+  },
+  "workloads": {
+    "raw text": {
+      "input_sha256": "eebab8257ac249e65693ec3688d679e0dbbec406737bb31839357f0a67443714",
+      "compressed_bytes": 643206,
+      "output_bytes": 3145728,
+      "samples_ns": {
+        "Step 16 direct": [
+          23313131,
+          25018904,
+          31542830,
+          21696523,
+          14762955,
+          13027166,
+          13739997,
+          38848101,
+          14958897,
+          14091713,
+          20469402,
+          13126478,
+          13492881,
+          13779619,
+          12640430,
+          14640385,
+          14103976,
+          13795713,
+          20761885,
+          13715387,
+          16093735,
+          15100583,
+          13274602,
+          13749659,
+          15369313,
+          18902200,
+          16697673,
+          15462194,
+          13435458,
+          13835789,
+          21986650
+        ],
+        "Step 16 owned/retry": [
+          25451711,
+          20089879,
+          17283691,
+          20502354,
+          19325789,
+          15041798,
+          14935138,
+          16659161,
+          16819675,
+          16732617,
+          17238066,
+          15660860,
+          15716117,
+          15662517,
+          14765478,
+          17505461,
+          16812906,
+          16742502,
+          86621420,
+          19561670,
+          15138911,
+          17606496,
+          14989848,
+          18579332,
+          15277855,
+          14575714,
+          15608434,
+          16447695,
+          15686861,
+          15687293,
+          18245209
+        ],
+        "v2.3 direct": [
+          22643412,
+          20747000,
+          35764733,
+          15308846,
+          13834481,
+          12931201,
+          13028387,
+          14731543,
+          14498887,
+          13542707,
+          15024984,
+          15799047,
+          16770927,
+          14003332,
+          12587941,
+          12121685,
+          13298874,
+          13817815,
+          27958224,
+          18130132,
+          13770439,
+          13167301,
+          13545085,
+          16390461,
+          13648243,
+          13335443,
+          14384798,
+          13788635,
+          13918962,
+          14292386,
+          18479334
+        ],
+        "v2.3 retry": [
+          34216579,
+          31155442,
+          22676598,
+          19135364,
+          21833090,
+          18392123,
+          21385146,
+          19715872,
+          20317514,
+          18022371,
+          19895948,
+          21857148,
+          27280430,
+          18576236,
+          23047466,
+          20801370,
+          21846265,
+          19327540,
+          21248396,
+          20323277,
+          19799244,
+          20691808,
+          21832552,
+          20929512,
+          20535495,
+          21006461,
+          20478867,
+          19476758,
+          20988155,
+          19413303,
+          20747730
+        ],
+        "C zlib": [
+          24815552,
+          29220213,
+          94321689,
+          16712881,
+          24541037,
+          14953285,
+          16313880,
+          18140489,
+          15217630,
+          15430040,
+          20809098,
+          15995405,
+          14087542,
+          16567533,
+          15257418,
+          14799377,
+          14090022,
+          14981999,
+          17708196,
+          14893962,
+          17762799,
+          16517463,
+          15116824,
+          13713077,
+          14139895,
+          14202798,
+          15557999,
+          14573893,
+          14261819,
+          13912848,
+          14815806
+        ],
+        "Python zlib": [
+          40963240,
+          45157436,
+          31864545,
+          41252379,
+          37927462,
+          35639421,
+          31586329,
+          36133580,
+          49638319,
+          32634943,
+          29074092,
+          62188269,
+          38148144,
+          34401098,
+          35286491,
+          37762058,
+          33122905,
+          120371476,
+          37250733,
+          33017751,
+          34263558,
+          34969434,
+          34165589,
+          28860364,
+          35680889,
+          29564943,
+          44550101,
+          35226815,
+          38734249,
+          30883386,
+          31479381
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 14.762955,
+        "Step 16 owned/retry": 16.732617,
+        "v2.3 direct": 14.003332,
+        "v2.3 retry": 20.74773,
+        "C zlib": 15.257418,
+        "Python zlib": 35.286491
+      },
+      "output_sha256": {
+        "Step 16 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Step 16 owned/retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "C zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Python zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.133419223996822,
+          "paired_95": [
+            1.0206892786944999,
+            1.2093720856830066
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 0.948545328492839,
+          "paired_95": [
+            0.8917644546433708,
+            1.043918413128839
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.2399572643059957,
+          "paired_95": [
+            1.188349746053487,
+            1.33790801255513
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.033493497744862,
+          "paired_95": [
+            0.9651212141941804,
+            1.1222369098869434
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 2.390205145243618,
+          "paired_95": [
+            2.1728600601414154,
+            2.611602417469651
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          13.795713,
+          16.093735
+        ],
+        "Step 16 owned/retry": [
+          15.686861,
+          17.283691
+        ],
+        "v2.3 direct": [
+          13.770439,
+          15.024984
+        ],
+        "v2.3 retry": [
+          20.317514,
+          21.248396
+        ],
+        "C zlib": [
+          14.893962,
+          16.517463
+        ],
+        "Python zlib": [
+          34.165589,
+          37.762058
+        ]
+      }
+    },
+    "gzip text": {
+      "input_sha256": "75774bb8c36997bb08fc1f81b8e29732769ff669b14ee91dd872c0c87422d4e7",
+      "compressed_bytes": 643224,
+      "output_bytes": 3145728,
+      "samples_ns": {
+        "Step 16 direct": [
+          22968843,
+          37180232,
+          29088553,
+          19376463,
+          15154933,
+          24669087,
+          14468436,
+          15518800,
+          25365467,
+          14719625,
+          17135480,
+          22925285,
+          14601298,
+          16999584,
+          21985227,
+          13472228,
+          13793598,
+          14536597,
+          15377377,
+          19771800,
+          16510723,
+          14600121,
+          15733889,
+          18623201,
+          15286759,
+          15055377,
+          14688632,
+          14366058,
+          17002183,
+          14439014,
+          14529377
+        ],
+        "Step 16 owned/retry": [
+          35495911,
+          64575515,
+          29084069,
+          39600178,
+          17657196,
+          28222317,
+          27192785,
+          16317112,
+          16253834,
+          27596682,
+          17847168,
+          16110028,
+          15855370,
+          16322093,
+          15899891,
+          15257098,
+          19048645,
+          20790643,
+          16886161,
+          28133865,
+          17044784,
+          17022263,
+          16222372,
+          21343441,
+          18042998,
+          19799023,
+          16120096,
+          17233930,
+          16732188,
+          15938042,
+          16429115
+        ],
+        "v2.3 direct": [
+          31291261,
+          24801491,
+          27198438,
+          20898333,
+          16380188,
+          26735474,
+          23869451,
+          19817893,
+          15891915,
+          13969021,
+          16478089,
+          14873309,
+          15295245,
+          16598703,
+          16380937,
+          15218639,
+          15652484,
+          14332646,
+          17230107,
+          22166884,
+          18925900,
+          21022643,
+          16259338,
+          24273970,
+          14549915,
+          14825721,
+          15872275,
+          15419741,
+          15019910,
+          17748742,
+          17509022
+        ],
+        "v2.3 retry": [
+          32054273,
+          31519770,
+          37963032,
+          88183169,
+          37014178,
+          32118418,
+          32781574,
+          20188994,
+          27600764,
+          23511197,
+          20769312,
+          21504357,
+          20464428,
+          20261455,
+          22601363,
+          58873434,
+          21987185,
+          20326198,
+          23086193,
+          31413127,
+          27955570,
+          19486337,
+          31674948,
+          22182617,
+          31350569,
+          21772893,
+          26360495,
+          21910707,
+          19775604,
+          25913751,
+          21681856
+        ],
+        "C zlib": [
+          26622722,
+          30622984,
+          35713693,
+          17045989,
+          42708700,
+          28196587,
+          16308058,
+          60965061,
+          15580436,
+          19175758,
+          21146843,
+          15613978,
+          15091969,
+          15078862,
+          14958446,
+          21994155,
+          17294044,
+          23771925,
+          15406347,
+          26899855,
+          15980538,
+          15726442,
+          14986596,
+          17440114,
+          16235031,
+          19601658,
+          15801422,
+          15268609,
+          21070256,
+          15874097,
+          16183705
+        ],
+        "Python zlib": [
+          42012267,
+          52828602,
+          63879358,
+          45101634,
+          36531506,
+          61698476,
+          36311758,
+          30052151,
+          34418727,
+          32377727,
+          46338380,
+          30885215,
+          49585669,
+          33256939,
+          31610327,
+          34009435,
+          32666857,
+          31849962,
+          220003485,
+          50311053,
+          42672217,
+          38909044,
+          33927294,
+          34542599,
+          69711221,
+          31414347,
+          56001116,
+          33133900,
+          32028157,
+          29999799,
+          30683865
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 15.5188,
+        "Step 16 owned/retry": 17.23393,
+        "v2.3 direct": 16.478089,
+        "v2.3 retry": 23.511197,
+        "C zlib": 17.045989,
+        "Python zlib": 34.542599
+      },
+      "output_sha256": {
+        "Step 16 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Step 16 owned/retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "C zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Python zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1105194989303298,
+          "paired_95": [
+            0.9841199803578164,
+            1.2758088898626183
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.0618146377297213,
+          "paired_95": [
+            0.9559660423869072,
+            1.1895019064684054
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.3642388590414374,
+          "paired_95": [
+            1.1660268792051,
+            1.7375476625336876
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.0984089620331468,
+          "paired_95": [
+            0.9400546507491007,
+            1.3027341389471538
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 2.225855027450576,
+          "paired_95": [
+            1.9785237145581087,
+            2.748278232161572
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          14.719625,
+          17.13548
+        ],
+        "Step 16 owned/retry": [
+          16.429115,
+          19.799023
+        ],
+        "v2.3 direct": [
+          15.872275,
+          18.9259
+        ],
+        "v2.3 retry": [
+          21.910707,
+          31.350569
+        ],
+        "C zlib": [
+          15.874097,
+          21.070256
+        ],
+        "Python zlib": [
+          33.1339,
+          42.672217
+        ]
+      }
+    },
+    "raw JSON": {
+      "input_sha256": "2d09fc803b49114ad52d4d651460cc731e6af263890ee7ab91b26a1c14eb49ad",
+      "compressed_bytes": 244051,
+      "output_bytes": 3294890,
+      "samples_ns": {
+        "Step 16 direct": [
+          10659533,
+          10763992,
+          10123161,
+          8612466,
+          9872311,
+          8817994,
+          9182776,
+          8645606,
+          10636668,
+          10171322,
+          8416265,
+          11839845,
+          8547662,
+          10812083,
+          8887630,
+          13745140,
+          9035689,
+          8963421,
+          10011364,
+          8735993,
+          9705857,
+          9085480,
+          10241733,
+          8843904,
+          11306482,
+          9726394,
+          9536597,
+          8424055,
+          9794616,
+          9197107,
+          9114902
+        ],
+        "Step 16 owned/retry": [
+          12603143,
+          12648378,
+          10265244,
+          10626579,
+          11202664,
+          11361851,
+          12645645,
+          35461881,
+          20336272,
+          21275285,
+          13388149,
+          11515773,
+          9872735,
+          11249438,
+          10813504,
+          10265440,
+          12149252,
+          11653820,
+          11726764,
+          11257003,
+          10909131,
+          12807058,
+          23233011,
+          11156217,
+          11856698,
+          10871341,
+          10966766,
+          12845686,
+          10971082,
+          10494201,
+          11394288
+        ],
+        "v2.3 direct": [
+          8675512,
+          9142001,
+          14786713,
+          8740381,
+          8194758,
+          9435450,
+          9502120,
+          8990608,
+          27490462,
+          28254014,
+          9822779,
+          9267592,
+          9020519,
+          10121668,
+          9148922,
+          9319230,
+          7866212,
+          8826650,
+          8145785,
+          12080041,
+          12148705,
+          8297535,
+          9481080,
+          8984824,
+          9547090,
+          10134637,
+          10078942,
+          8760805,
+          8627524,
+          7931900,
+          8188485
+        ],
+        "v2.3 retry": [
+          16046226,
+          11126705,
+          10489914,
+          10659578,
+          10384119,
+          10275102,
+          10605904,
+          60624694,
+          11947260,
+          29657980,
+          11390175,
+          10295340,
+          19982940,
+          12088300,
+          11058061,
+          10207791,
+          9719446,
+          11820772,
+          10487506,
+          13944631,
+          10341689,
+          11608263,
+          10798248,
+          11174513,
+          11952844,
+          11306578,
+          18014841,
+          12082444,
+          11679516,
+          12627616,
+          12659785
+        ],
+        "C zlib": [
+          14963621,
+          9698101,
+          11817125,
+          10141580,
+          8471285,
+          9312238,
+          8787755,
+          11217526,
+          99134544,
+          10202686,
+          12426030,
+          9906067,
+          8351684,
+          7825574,
+          8520157,
+          9618340,
+          12112258,
+          11696123,
+          9433733,
+          9965764,
+          9016573,
+          14906428,
+          10597339,
+          12854155,
+          11602399,
+          10514941,
+          8727631,
+          9202082,
+          16930213,
+          12530297,
+          9405998
+        ],
+        "Python zlib": [
+          26660637,
+          30181719,
+          27011784,
+          26335203,
+          26515728,
+          26311453,
+          32255874,
+          23902114,
+          47385971,
+          32691840,
+          29660367,
+          26428301,
+          26839658,
+          26220912,
+          29337564,
+          25261466,
+          31687138,
+          25339663,
+          25116303,
+          30516195,
+          28063363,
+          24161580,
+          26028268,
+          30445566,
+          26373002,
+          25796108,
+          25324703,
+          30187532,
+          25798864,
+          25796916,
+          25323080
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 9.536597,
+        "Step 16 owned/retry": 11.394288,
+        "v2.3 direct": 9.148922,
+        "v2.3 retry": 11.390175,
+        "C zlib": 10.14158,
+        "Python zlib": 26.428301
+      },
+      "output_sha256": {
+        "Step 16 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Step 16 owned/retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "C zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Python zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1947960053255893,
+          "paired_95": [
+            1.1375669121532297,
+            1.3209862623105286
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 0.9593487068815009,
+          "paired_95": [
+            0.9111492095127851,
+            1.0324851657058824
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 0.9996390296611776,
+          "paired_95": [
+            0.9210609607460615,
+            1.0620317210513095
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.0634380376983528,
+          "paired_95": [
+            0.978554722186084,
+            1.261527021486213
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 2.7712506882696206,
+          "paired_95": [
+            2.6343065740092957,
+            3.056087069966642
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          9.035689,
+          10.011364
+        ],
+        "Step 16 owned/retry": [
+          11.156217,
+          12.149252
+        ],
+        "v2.3 direct": [
+          8.82665,
+          9.50212
+        ],
+        "v2.3 retry": [
+          10.798248,
+          11.952844
+        ],
+        "C zlib": [
+          9.433733,
+          11.602399
+        ],
+        "Python zlib": [
+          26.028268,
+          28.063363
+        ]
+      }
+    },
+    "gzip JSON": {
+      "input_sha256": "4f3c3b0531d3e483e98f4ff51e592c8b951c67a9725bd27e3f23645776bcf1fb",
+      "compressed_bytes": 244069,
+      "output_bytes": 3294890,
+      "samples_ns": {
+        "Step 16 direct": [
+          28080267,
+          17969797,
+          16417275,
+          9086409,
+          8909778,
+          15294341,
+          11019008,
+          9051044,
+          8309195,
+          9656691,
+          8882869,
+          8497329,
+          9546843,
+          10291964,
+          8451185,
+          8482680,
+          7726181,
+          9766692,
+          10278867,
+          8539610,
+          9367805,
+          11463945,
+          8184864,
+          10888736,
+          12005829,
+          9352604,
+          12229570,
+          24902569,
+          23006250,
+          8912968,
+          12718874
+        ],
+        "Step 16 owned/retry": [
+          22147770,
+          22304279,
+          21789315,
+          11457826,
+          14807514,
+          11360516,
+          13980098,
+          13768688,
+          10293393,
+          13548560,
+          13633038,
+          10108946,
+          13246846,
+          11761337,
+          9818047,
+          10547060,
+          12841834,
+          10935602,
+          13561825,
+          13252171,
+          11566224,
+          15752465,
+          12166898,
+          12715954,
+          13971472,
+          17419946,
+          14493276,
+          22840841,
+          24309642,
+          27260991,
+          22820424
+        ],
+        "v2.3 direct": [
+          31746377,
+          24128210,
+          18011125,
+          10974358,
+          9967843,
+          10623641,
+          9668847,
+          10204097,
+          10000572,
+          11346868,
+          9674117,
+          10154281,
+          9311875,
+          9177044,
+          10159228,
+          10725733,
+          8936119,
+          9185013,
+          22051541,
+          14231107,
+          8707768,
+          9737270,
+          9882519,
+          9928577,
+          10112793,
+          9792465,
+          13772218,
+          18920344,
+          14795794,
+          20449644,
+          10445707
+        ],
+        "v2.3 retry": [
+          23967569,
+          21689785,
+          12624101,
+          16525374,
+          11455637,
+          11943491,
+          11658133,
+          16392067,
+          10832340,
+          10779468,
+          13847060,
+          10747709,
+          11872165,
+          11573236,
+          12232014,
+          12051897,
+          13127056,
+          12517201,
+          12445154,
+          11435094,
+          10882997,
+          11298679,
+          12289525,
+          13711041,
+          12621049,
+          13579529,
+          17646877,
+          20414650,
+          25916989,
+          11842043,
+          20912882
+        ],
+        "C zlib": [
+          21764181,
+          23743014,
+          19243923,
+          18172084,
+          11759585,
+          15542226,
+          9557923,
+          11228453,
+          9992293,
+          10744545,
+          10221211,
+          9674126,
+          9550633,
+          11615965,
+          9727352,
+          10033532,
+          10584066,
+          8983095,
+          10851848,
+          10058568,
+          10488597,
+          10564248,
+          9681398,
+          9246231,
+          10394538,
+          11535672,
+          12492442,
+          18031730,
+          11829182,
+          14709355,
+          12595692
+        ],
+        "Python zlib": [
+          34628070,
+          35389177,
+          36621287,
+          26916598,
+          26808454,
+          40735115,
+          33937350,
+          30483602,
+          25491243,
+          26621916,
+          30741081,
+          28855400,
+          27392979,
+          29536357,
+          26831540,
+          27026403,
+          26962274,
+          98816240,
+          35240871,
+          30694675,
+          26370087,
+          37040923,
+          27918615,
+          25551518,
+          25304590,
+          35883311,
+          52596062,
+          38334648,
+          29333696,
+          32369361,
+          38955331
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 9.656691,
+        "Step 16 owned/retry": 13.561825,
+        "v2.3 direct": 10.159228,
+        "v2.3 retry": 12.445154,
+        "C zlib": 10.744545,
+        "Python zlib": 30.483602
+      },
+      "output_sha256": {
+        "Step 16 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Step 16 owned/retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "C zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Python zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.4043967027628823,
+          "paired_95": [
+            1.2442729808124653,
+            1.5153057715099552
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.0520402899916752,
+          "paired_95": [
+            0.9260449760994819,
+            1.1714972717728434
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 0.9176607130677471,
+          "paired_95": [
+            0.8525469569030967,
+            1.0053518982406198
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1126528745716313,
+          "paired_95": [
+            0.972019709174692,
+            1.2357415344169518
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 3.156733709300629,
+          "paired_95": [
+            2.716117934009653,
+            3.474804980028038
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          9.051044,
+          11.019008
+        ],
+        "Step 16 owned/retry": [
+          12.715954,
+          14.493276
+        ],
+        "v2.3 direct": [
+          9.928577,
+          10.974358
+        ],
+        "v2.3 retry": [
+          11.872165,
+          13.579529
+        ],
+        "C zlib": [
+          10.221211,
+          11.759585
+        ],
+        "Python zlib": [
+          27.392979,
+          34.62807
+        ]
+      }
+    },
+    "raw Step13": {
+      "input_sha256": "c90def38718dbda6de40edfdd4efc8cd9bf8edb805e63dfdfc42447a48ab8b09",
+      "compressed_bytes": 187653,
+      "output_bytes": 1048576,
+      "samples_ns": {
+        "Step 16 direct": [
+          4611064,
+          4755169,
+          4959969,
+          5302178,
+          4521043,
+          6011158,
+          8110934,
+          4893014,
+          9500186,
+          5403653,
+          5283182,
+          5093159,
+          4900035,
+          4995525,
+          4458081,
+          4639893,
+          5958138,
+          6059162,
+          4869702,
+          4571763,
+          4866619,
+          7138117,
+          6440366,
+          6642047,
+          6696039,
+          5705573,
+          5498623,
+          5340775,
+          5721643,
+          4787849,
+          5045816
+        ],
+        "Step 16 owned/retry": [
+          5938400,
+          5743204,
+          8283507,
+          6405304,
+          5193949,
+          5728773,
+          5798450,
+          5952046,
+          5266324,
+          5329842,
+          5488905,
+          5851968,
+          5619012,
+          5698917,
+          5954107,
+          6628155,
+          20015527,
+          8912049,
+          5467621,
+          5380554,
+          5173043,
+          6317708,
+          8534508,
+          7268160,
+          9126333,
+          7430830,
+          5413103,
+          6460396,
+          5361387,
+          5914294,
+          5686646
+        ],
+        "v2.3 direct": [
+          6187750,
+          5375361,
+          5161529,
+          5507134,
+          4362039,
+          4441819,
+          5534921,
+          5267799,
+          5241296,
+          4921476,
+          4439436,
+          5255044,
+          4770630,
+          7296852,
+          5012760,
+          4834600,
+          8671913,
+          6824570,
+          4544423,
+          5068481,
+          5639243,
+          8610574,
+          6640529,
+          5779185,
+          8368652,
+          5553629,
+          6142443,
+          5133712,
+          5481367,
+          5871319,
+          4822773
+        ],
+        "v2.3 retry": [
+          7289961,
+          8149717,
+          6682169,
+          6375369,
+          5865923,
+          6218474,
+          6468447,
+          8088716,
+          7201517,
+          6375122,
+          6322223,
+          6644572,
+          6866124,
+          6381707,
+          8288323,
+          8005621,
+          6533220,
+          6637994,
+          6801887,
+          6308620,
+          8206542,
+          8968635,
+          6789988,
+          7660787,
+          7576353,
+          6203788,
+          11960049,
+          6810318,
+          7286943,
+          6465896,
+          7693710
+        ],
+        "C zlib": [
+          5480340,
+          5488630,
+          5263474,
+          4918993,
+          5905029,
+          5309347,
+          5225868,
+          4855102,
+          5085784,
+          4994949,
+          5318467,
+          5354595,
+          5386737,
+          6875171,
+          5279603,
+          8686914,
+          5036898,
+          6111895,
+          5268235,
+          7814837,
+          5614578,
+          7788320,
+          7925925,
+          8995514,
+          8371953,
+          5271153,
+          9084868,
+          5745134,
+          5989250,
+          7467730,
+          6738403
+        ],
+        "Python zlib": [
+          21412668,
+          20939155,
+          22945944,
+          19985841,
+          19888451,
+          25525989,
+          19722330,
+          21183907,
+          20357114,
+          19824290,
+          20084164,
+          22008567,
+          20374602,
+          19943675,
+          20980070,
+          22757460,
+          20151278,
+          21417484,
+          20579150,
+          19599784,
+          23386271,
+          29285362,
+          24144638,
+          22380005,
+          26135233,
+          20267119,
+          22748108,
+          26543855,
+          21839697,
+          19520566,
+          22290389
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 5.283182,
+        "Step 16 owned/retry": 5.851968,
+        "v2.3 direct": 5.375361,
+        "v2.3 retry": 6.801887,
+        "C zlib": 5.48863,
+        "Python zlib": 21.183907
+      },
+      "output_sha256": {
+        "Step 16 direct": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "Step 16 owned/retry": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "v2.3 direct": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "v2.3 retry": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "C zlib": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "Python zlib": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1076597399067456,
+          "paired_95": [
+            1.0364262107076627,
+            1.20699015415196
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.0174476290992813,
+          "paired_95": [
+            0.958005768622754,
+            1.1103162136698839
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.1623247085424937,
+          "paired_95": [
+            1.0619147818745216,
+            1.2724583216257284
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.038887170648295,
+          "paired_95": [
+            0.9619770003819073,
+            1.2112798009281354
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 4.009687154445938,
+          "paired_95": [
+            3.7128447922759027,
+            4.371852207725914
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          4.900035,
+          5.705573
+        ],
+        "Step 16 owned/retry": [
+          5.686646,
+          6.317708
+        ],
+        "v2.3 direct": [
+          5.133712,
+          5.639243
+        ],
+        "v2.3 retry": [
+          6.53322,
+          7.289961
+        ],
+        "C zlib": [
+          5.309347,
+          6.111895
+        ],
+        "Python zlib": [
+          20.357114,
+          22.290389
+        ]
+      }
+    }
+  },
+  "memory": {
+    "raw text": {
+      "input_sha256": "eebab8257ac249e65693ec3688d679e0dbbec406737bb31839357f0a67443714",
+      "compressed_bytes": 643206,
+      "output_bytes": 3145728,
+      "samples_ns": {
+        "Step 16 direct": [
+          6448524,
+          10995287,
+          12225571,
+          6399184,
+          6812257,
+          6526365,
+          6277259,
+          7207420,
+          6861404,
+          7072251,
+          7037286,
+          7301312,
+          6306011,
+          7254213,
+          7972895,
+          6284714,
+          7271831,
+          6572351,
+          6950862,
+          6528780,
+          6576414,
+          7281548,
+          6606524,
+          6960357,
+          6810698,
+          8229642,
+          13456417,
+          7208029,
+          6682405,
+          6507820,
+          6973109
+        ],
+        "Step 16 owned/retry": [
+          7551584,
+          58189810,
+          9207082,
+          9676902,
+          8232547,
+          9151484,
+          8717493,
+          9318881,
+          8411187,
+          8217631,
+          8397621,
+          7551352,
+          8752914,
+          8288570,
+          6927480,
+          8472641,
+          8870165,
+          8804889,
+          7512495,
+          8499004,
+          8480667,
+          7582035,
+          8958515,
+          7757332,
+          8229908,
+          9640722,
+          17539241,
+          8741403,
+          11709568,
+          11863649,
+          8451999
+        ],
+        "v2.3 direct": [
+          6170196,
+          6791365,
+          12434999,
+          7003899,
+          6499223,
+          6534419,
+          6424770,
+          6437559,
+          6813438,
+          6568467,
+          6410911,
+          7125366,
+          6509319,
+          7576446,
+          7711120,
+          6557481,
+          6216824,
+          6272906,
+          6563616,
+          6690239,
+          6449511,
+          10249777,
+          9116921,
+          6476058,
+          6494428,
+          7583169,
+          11982365,
+          6881343,
+          7034073,
+          7550771,
+          7490338
+        ],
+        "v2.3 retry": [
+          14446134,
+          12115378,
+          15742588,
+          12542025,
+          11943983,
+          12374870,
+          14317460,
+          13338790,
+          11941134,
+          11931431,
+          14905305,
+          11897277,
+          12833407,
+          14969690,
+          12964995,
+          13639603,
+          14666905,
+          13381995,
+          12080900,
+          13400213,
+          12771361,
+          12129300,
+          12537348,
+          12319358,
+          12540004,
+          39634375,
+          13646718,
+          12646551,
+          13251437,
+          14935950,
+          12769396
+        ],
+        "C zlib": [
+          8120682,
+          11467777,
+          18348329,
+          8513786,
+          7249325,
+          8273922,
+          9960780,
+          7548092,
+          7061250,
+          7173226,
+          7634133,
+          8001141,
+          8042456,
+          7347423,
+          7187018,
+          7205109,
+          7958494,
+          6988479,
+          7987803,
+          9966594,
+          7493137,
+          19412179,
+          7623378,
+          7439789,
+          7228353,
+          18824932,
+          8684133,
+          8582073,
+          7341285,
+          9674483,
+          8090434
+        ],
+        "Python zlib": [
+          8801733,
+          10396752,
+          18180026,
+          9008084,
+          9469876,
+          9617245,
+          9543918,
+          9836937,
+          9951079,
+          9830678,
+          9703952,
+          9429454,
+          9140656,
+          10761802,
+          10610262,
+          8784507,
+          9070949,
+          9178698,
+          10871231,
+          10914195,
+          9822116,
+          9667137,
+          10064321,
+          10110998,
+          10508620,
+          24910100,
+          16269306,
+          12021498,
+          26405287,
+          9683677,
+          11529768
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 6.950862,
+        "Step 16 owned/retry": 8.499004,
+        "v2.3 direct": 6.690239,
+        "v2.3 retry": 12.833407,
+        "C zlib": 7.987803,
+        "Python zlib": 9.836937
+      },
+      "output_sha256": {
+        "Step 16 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Step 16 owned/retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "C zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Python zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.2227266200940257,
+          "paired_95": [
+            1.1843922379699094,
+            1.3248894577541837
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 0.9625049382364375,
+          "paired_95": [
+            0.9313532887554175,
+            1.0283672833533362
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.5099895234782805,
+          "paired_95": [
+            1.438487418343783,
+            1.5800895141856177
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1491816410684028,
+          "paired_95": [
+            1.0725856530486326,
+            1.2236802325377936
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.4152110918041534,
+          "paired_95": [
+            1.3789338674028595,
+            1.523391272021414
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          6.606524,
+          7.20742
+        ],
+        "Step 16 owned/retry": [
+          8.397621,
+          8.870165
+        ],
+        "v2.3 direct": [
+          6.509319,
+          7.034073
+        ],
+        "v2.3 retry": [
+          12.540004,
+          13.400213
+        ],
+        "C zlib": [
+          7.493137,
+          8.273922
+        ],
+        "Python zlib": [
+          9.667137,
+          10.50862
+        ]
+      },
+      "mib_per_second": {
+        "Step 16 direct": 431.6011452967992,
+        "Step 16 owned/retry": 352.9825377185374,
+        "v2.3 direct": 448.4144736832272,
+        "v2.3 retry": 233.76489189503616,
+        "C zlib": 375.5726073865367,
+        "Python zlib": 304.97298091875547
+      }
+    },
+    "gzip text": {
+      "input_sha256": "75774bb8c36997bb08fc1f81b8e29732769ff669b14ee91dd872c0c87422d4e7",
+      "compressed_bytes": 643224,
+      "output_bytes": 3145728,
+      "samples_ns": {
+        "Step 16 direct": [
+          9089735,
+          7090618,
+          6969897,
+          7041041,
+          7282305,
+          6601330,
+          6809240,
+          10680341,
+          9097028,
+          7468311,
+          6957357,
+          6635964,
+          7171213,
+          6603707,
+          6514785,
+          6747314,
+          7676399,
+          7829869,
+          6537248,
+          9984829,
+          6838326,
+          8216170,
+          7767478,
+          9557275,
+          8048913,
+          7388747,
+          6729773,
+          9057817,
+          7613422,
+          7090692,
+          7808086
+        ],
+        "Step 16 owned/retry": [
+          31968844,
+          9437436,
+          8126856,
+          9158335,
+          8310464,
+          9598139,
+          8700194,
+          9350696,
+          8889725,
+          8410774,
+          8637320,
+          7066852,
+          9758342,
+          8981197,
+          7011338,
+          9502676,
+          13296039,
+          8904940,
+          7899948,
+          8224766,
+          8639650,
+          7441755,
+          9002789,
+          17931199,
+          10509833,
+          9088650,
+          9073846,
+          10507249,
+          9181444,
+          10654568,
+          9003985
+        ],
+        "v2.3 direct": [
+          9260011,
+          10875048,
+          8101564,
+          8557778,
+          7962668,
+          7917586,
+          8485205,
+          8159928,
+          8542052,
+          7446776,
+          8733150,
+          7650187,
+          8358250,
+          8381022,
+          9355944,
+          7707711,
+          7550270,
+          8140371,
+          7838931,
+          8797363,
+          7796644,
+          7712941,
+          7191560,
+          10573861,
+          10494999,
+          10079580,
+          12313791,
+          10167725,
+          7651519,
+          9061020,
+          8457316
+        ],
+        "v2.3 retry": [
+          15815488,
+          13651997,
+          13669522,
+          13722371,
+          14321373,
+          13363303,
+          14312845,
+          14571150,
+          13259761,
+          13650140,
+          13573468,
+          15198604,
+          14985152,
+          14974637,
+          15320442,
+          18207710,
+          13183354,
+          14174522,
+          14502809,
+          14169997,
+          14035501,
+          16230784,
+          14998045,
+          17865655,
+          15290413,
+          14546040,
+          13757881,
+          18667028,
+          15442879,
+          15916240,
+          15387258
+        ],
+        "C zlib": [
+          11089103,
+          7876916,
+          7826935,
+          8185372,
+          8336441,
+          9388866,
+          8775518,
+          7852741,
+          8393520,
+          9764662,
+          8387490,
+          9640060,
+          8381178,
+          8617985,
+          7925427,
+          7861679,
+          8256925,
+          8140703,
+          8541978,
+          8602030,
+          8648350,
+          8468837,
+          8410674,
+          8264721,
+          10445987,
+          9853548,
+          10084130,
+          9870782,
+          8660995,
+          11324834,
+          12410936
+        ],
+        "Python zlib": [
+          12612315,
+          12168230,
+          10143792,
+          9655798,
+          9651414,
+          9295964,
+          9734307,
+          11865640,
+          11329966,
+          9460329,
+          10900214,
+          9805956,
+          12412823,
+          11311690,
+          9964454,
+          10133363,
+          10289397,
+          11110982,
+          11993662,
+          11481287,
+          9386925,
+          10434038,
+          11790157,
+          10156709,
+          13276362,
+          13456239,
+          10791242,
+          11679679,
+          10711689,
+          10859221,
+          10552666
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 7.282305,
+        "Step 16 owned/retry": 9.003985,
+        "v2.3 direct": 8.381022,
+        "v2.3 retry": 14.54604,
+        "C zlib": 8.541978,
+        "Python zlib": 10.791242
+      },
+      "output_sha256": {
+        "Step 16 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Step 16 owned/retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 direct": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "v2.3 retry": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "C zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832",
+        "Python zlib": "b4c40403b94ab75502d1b93cd432c5a467b8075a55a0a48636f690f6fdfe5832"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.2364196500970503,
+          "paired_95": [
+            1.1590363049628207,
+            1.3039211079074071
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1508748946933698,
+          "paired_95": [
+            1.0604413605910792,
+            1.2178065272918264
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.615511354139306,
+          "paired_95": [
+            1.547718226074936,
+            1.6856710415676526
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.172977237289567,
+          "paired_95": [
+            1.0902943014450766,
+            1.242628836552391
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.4818442787002193,
+          "paired_95": [
+            1.3746896168372698,
+            1.5780311462466985
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          6.957357,
+          7.767478
+        ],
+        "Step 16 owned/retry": [
+          8.700194,
+          9.350696
+        ],
+        "v2.3 direct": [
+          7.962668,
+          8.73315
+        ],
+        "v2.3 retry": [
+          14.169997,
+          15.198604
+        ],
+        "C zlib": [
+          8.381178,
+          8.775518
+        ],
+        "Python zlib": [
+          10.156709,
+          11.329966
+        ]
+      },
+      "mib_per_second": {
+        "Step 16 direct": 411.95747774914673,
+        "Step 16 owned/retry": 333.18580606253784,
+        "v2.3 direct": 357.9515720159188,
+        "v2.3 retry": 206.24169877162444,
+        "C zlib": 351.2067111388018,
+        "Python zlib": 278.00321779457823
+      }
+    },
+    "raw JSON": {
+      "input_sha256": "2d09fc803b49114ad52d4d651460cc731e6af263890ee7ab91b26a1c14eb49ad",
+      "compressed_bytes": 244051,
+      "output_bytes": 3294890,
+      "samples_ns": {
+        "Step 16 direct": [
+          2210800,
+          2075435,
+          2346648,
+          2038844,
+          2967788,
+          2103574,
+          1996727,
+          2559334,
+          2532063,
+          2623320,
+          3171723,
+          2366201,
+          2345289,
+          2417270,
+          2657191,
+          2161032,
+          5036089,
+          2246851,
+          2841761,
+          4172396,
+          2468964,
+          3421925,
+          2620747,
+          2228511,
+          2072487,
+          1978009,
+          2241485,
+          2550083,
+          2282256,
+          2163599,
+          2416456
+        ],
+        "Step 16 owned/retry": [
+          4331180,
+          3900273,
+          2914068,
+          8385908,
+          4194989,
+          4786535,
+          5131728,
+          4137638,
+          5334947,
+          3036377,
+          4469294,
+          2584823,
+          4540597,
+          4355217,
+          2930049,
+          4240399,
+          5138307,
+          4801575,
+          3138076,
+          3226487,
+          4176066,
+          3406755,
+          3761958,
+          3846678,
+          4205071,
+          4813438,
+          4556731,
+          3842427,
+          2966223,
+          4287216,
+          6127209
+        ],
+        "v2.3 direct": [
+          2166570,
+          2565193,
+          2181065,
+          2407222,
+          2129207,
+          2495502,
+          2206793,
+          2228822,
+          2299568,
+          2288015,
+          2282311,
+          1934285,
+          1920262,
+          2216354,
+          2380250,
+          2271860,
+          2423273,
+          2118123,
+          2067463,
+          2292759,
+          2103134,
+          5708752,
+          1851010,
+          1978802,
+          2038886,
+          2087218,
+          2402642,
+          1946148,
+          1969423,
+          2104150,
+          2122825
+        ],
+        "v2.3 retry": [
+          5864272,
+          4301911,
+          3824318,
+          5884381,
+          5134322,
+          4779130,
+          4460973,
+          4756536,
+          3841184,
+          3887323,
+          4453349,
+          4458534,
+          4284429,
+          4239434,
+          4688282,
+          4940679,
+          3719672,
+          4190637,
+          4517847,
+          4488172,
+          4281567,
+          7086326,
+          4070770,
+          4507465,
+          5789784,
+          3521219,
+          3660041,
+          4342928,
+          3620103,
+          4410400,
+          3628625
+        ],
+        "C zlib": [
+          2328992,
+          2360437,
+          2538305,
+          2377336,
+          2670608,
+          2904347,
+          3192227,
+          2376821,
+          2908936,
+          3184763,
+          2793100,
+          2579327,
+          2924612,
+          2393387,
+          2309625,
+          2807167,
+          2904413,
+          2739908,
+          2449617,
+          2829950,
+          2688193,
+          6513797,
+          2379085,
+          2939781,
+          2689332,
+          2448354,
+          2864974,
+          2378645,
+          2987602,
+          4395581,
+          3023578
+        ],
+        "Python zlib": [
+          5367027,
+          7805699,
+          4384928,
+          4892359,
+          5657047,
+          5235638,
+          4639244,
+          8092670,
+          5532053,
+          4255013,
+          5882288,
+          4749264,
+          5477893,
+          5460493,
+          7506723,
+          4604495,
+          5008101,
+          4739495,
+          6395543,
+          7548220,
+          4056927,
+          5759956,
+          5668257,
+          5412195,
+          7363595,
+          5146550,
+          6802063,
+          4966101,
+          6243165,
+          4460913,
+          4116345
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 2.366201,
+        "Step 16 owned/retry": 4.205071,
+        "v2.3 direct": 2.181065,
+        "v2.3 retry": 4.4104,
+        "C zlib": 2.739908,
+        "Python zlib": 5.412195
+      },
+      "output_sha256": {
+        "Step 16 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Step 16 owned/retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "C zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Python zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.7771402344940264,
+          "paired_95": [
+            1.5403538537548236,
+            1.939214763886376
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 0.9217581262115938,
+          "paired_95": [
+            0.8496076402219065,
+            0.9919758809106611
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.0488289020565884,
+          "paired_95": [
+            0.9586366437294123,
+            1.157712966876874
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.1579354416636622,
+          "paired_95": [
+            1.0280850591584163,
+            1.2596603741242471
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 2.2872930068071136,
+          "paired_95": [
+            2.054425446888432,
+            2.436105082121897
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          2.241485,
+          2.550083
+        ],
+        "Step 16 owned/retry": [
+          3.846678,
+          4.469294
+        ],
+        "v2.3 direct": [
+          2.10415,
+          2.282311
+        ],
+        "v2.3 retry": [
+          4.239434,
+          4.507465
+        ],
+        "C zlib": [
+          2.538305,
+          2.904347
+        ],
+        "Python zlib": [
+          4.966101,
+          5.668257
+        ]
+      },
+      "mib_per_second": {
+        "Step 16 direct": 1327.9733921098793,
+        "Step 16 owned/retry": 747.2530115148564,
+        "v2.3 direct": 1440.6961591625143,
+        "v2.3 retry": 712.4641684164224,
+        "C zlib": 1146.8457949623817,
+        "Python zlib": 580.5873528917175
+      }
+    },
+    "gzip JSON": {
+      "input_sha256": "4f3c3b0531d3e483e98f4ff51e592c8b951c67a9725bd27e3f23645776bcf1fb",
+      "compressed_bytes": 244069,
+      "output_bytes": 3294890,
+      "samples_ns": {
+        "Step 16 direct": [
+          2263920,
+          2472977,
+          2596967,
+          2317403,
+          2825339,
+          2371104,
+          2073881,
+          2837345,
+          2345298,
+          3381067,
+          2245041,
+          2593129,
+          2196160,
+          2333293,
+          2504331,
+          2319074,
+          2490804,
+          2459701,
+          2428522,
+          2632077,
+          2870593,
+          2509647,
+          2207553,
+          2395367,
+          2422703,
+          2305933,
+          2413892,
+          2674754,
+          2328261,
+          2538545,
+          2502468
+        ],
+        "Step 16 owned/retry": [
+          4534283,
+          4416489,
+          3808359,
+          4548069,
+          4224601,
+          4306316,
+          4147214,
+          3863938,
+          4050932,
+          3096347,
+          4389259,
+          2836288,
+          4304591,
+          3941782,
+          2572658,
+          4452087,
+          4348552,
+          4485006,
+          3040703,
+          3345309,
+          6469400,
+          3079270,
+          4158018,
+          3359499,
+          3623913,
+          4659323,
+          4242634,
+          4526975,
+          2669758,
+          6637419,
+          4614157
+        ],
+        "v2.3 direct": [
+          3207854,
+          3851845,
+          3363715,
+          3856814,
+          3025522,
+          3515437,
+          3262444,
+          3509511,
+          3990187,
+          3670171,
+          3416226,
+          4047140,
+          4323706,
+          3738319,
+          3931977,
+          3810189,
+          5037319,
+          3356741,
+          3195148,
+          3204054,
+          3495826,
+          3499589,
+          3123867,
+          3928089,
+          3369681,
+          3962047,
+          3480831,
+          3101203,
+          3313307,
+          4031692,
+          5451852
+        ],
+        "v2.3 retry": [
+          5224480,
+          5206026,
+          5104462,
+          5014848,
+          5100381,
+          5830803,
+          5634062,
+          5792314,
+          5023982,
+          4861928,
+          5103590,
+          4896693,
+          4976693,
+          5744495,
+          6458105,
+          5593202,
+          4649113,
+          5009904,
+          5124175,
+          5327230,
+          5015987,
+          5136077,
+          5865742,
+          4918852,
+          4687019,
+          5551334,
+          5056323,
+          4837602,
+          4958852,
+          5144918,
+          4919321
+        ],
+        "C zlib": [
+          3983933,
+          3143345,
+          3819039,
+          3104688,
+          3153304,
+          3541887,
+          4070417,
+          3078631,
+          3065843,
+          3134583,
+          3294272,
+          3700266,
+          3254894,
+          3245225,
+          3611697,
+          2925969,
+          3858122,
+          2952444,
+          3579591,
+          3172027,
+          3651928,
+          3653540,
+          3547485,
+          4384263,
+          3217697,
+          3366369,
+          4017207,
+          3304257,
+          3107346,
+          3365953,
+          3894477
+        ],
+        "Python zlib": [
+          5905013,
+          6216308,
+          7336551,
+          5515443,
+          5238525,
+          5524904,
+          5767023,
+          7462738,
+          5039210,
+          5376463,
+          7135839,
+          5063936,
+          6266080,
+          6109212,
+          5185542,
+          5466190,
+          5032482,
+          5520897,
+          6920583,
+          7108313,
+          5462494,
+          6326422,
+          6303296,
+          5523375,
+          7094050,
+          6026273,
+          17910711,
+          6309168,
+          5134474,
+          5198854,
+          5871441
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 2.428522,
+        "Step 16 owned/retry": 4.224601,
+        "v2.3 direct": 3.509511,
+        "v2.3 retry": 5.10359,
+        "C zlib": 3.365953,
+        "Python zlib": 5.871441
+      },
+      "output_sha256": {
+        "Step 16 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Step 16 owned/retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 direct": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "v2.3 retry": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "C zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20",
+        "Python zlib": "eff9d934d0690af5b52c2910c7b44eefd34cdf057bf554c063486682792b0d20"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.7395769937435197,
+          "paired_95": [
+            1.551281433625448,
+            1.8339777588836255
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.4451221771925475,
+          "paired_95": [
+            1.3699555352459507,
+            1.5939633257692625
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.2080643828849162,
+          "paired_95": [
+            1.1534844242405289,
+            1.326153525237724
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.3860088564155482,
+          "paired_95": [
+            1.300673575046714,
+            1.4937712559212923
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 2.417701383804635,
+          "paired_95": [
+            2.2061396836121103,
+            2.595527650150997
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          2.345298,
+          2.504331
+        ],
+        "Step 16 owned/retry": [
+          3.863938,
+          4.389259
+        ],
+        "v2.3 direct": [
+          3.369681,
+          3.851845
+        ],
+        "v2.3 retry": [
+          5.014848,
+          5.206026
+        ],
+        "C zlib": [
+          3.217697,
+          3.611697
+        ],
+        "Python zlib": [
+          5.515443,
+          6.26608
+        ]
+      },
+      "mib_per_second": {
+        "Step 16 direct": 1293.8947921343884,
+        "Step 16 owned/retry": 743.7985192882805,
+        "v2.3 direct": 895.3532182642508,
+        "v2.3 retry": 615.694436344571,
+        "C zlib": 933.540060833823,
+        "Python zlib": 535.1756014211484
+      }
+    },
+    "raw Step13": {
+      "input_sha256": "c90def38718dbda6de40edfdd4efc8cd9bf8edb805e63dfdfc42447a48ab8b09",
+      "compressed_bytes": 187653,
+      "output_bytes": 1048576,
+      "samples_ns": {
+        "Step 16 direct": [
+          4030424,
+          1685323,
+          2830128,
+          1767962,
+          2229147,
+          1898628,
+          1691535,
+          1803813,
+          1825624,
+          1740776,
+          1926748,
+          1782785,
+          1687773,
+          15191614,
+          1617421,
+          1664808,
+          1609654,
+          2125906,
+          1724354,
+          6795226,
+          1753542,
+          5985854,
+          1694881,
+          1782234,
+          1833703,
+          2010668,
+          1764945,
+          2055485,
+          1969079,
+          1790507,
+          1860920
+        ],
+        "Step 16 owned/retry": [
+          2154563,
+          2287306,
+          2070784,
+          2907187,
+          1966208,
+          2002066,
+          2011889,
+          1979795,
+          1926378,
+          1884557,
+          3295295,
+          2593574,
+          2081220,
+          7913228,
+          1843443,
+          1888534,
+          1833132,
+          2257834,
+          5839676,
+          1963127,
+          3297622,
+          2949815,
+          1962099,
+          2018644,
+          2041992,
+          1846539,
+          2154355,
+          2164939,
+          1959813,
+          2057568,
+          2107787
+        ],
+        "v2.3 direct": [
+          2272715,
+          1707566,
+          2579101,
+          1774234,
+          1623595,
+          1668499,
+          1677889,
+          1787082,
+          2043431,
+          1613548,
+          1635927,
+          1791626,
+          1638042,
+          7215830,
+          1648915,
+          2095401,
+          1826272,
+          1664010,
+          1762091,
+          1735434,
+          2019256,
+          1799241,
+          1581404,
+          2028140,
+          1768227,
+          1830012,
+          1755553,
+          1662066,
+          1959098,
+          1678014,
+          2983199
+        ],
+        "v2.3 retry": [
+          3289572,
+          3353902,
+          4502237,
+          3598784,
+          5293412,
+          3320867,
+          3674899,
+          3586304,
+          3485477,
+          3299406,
+          3610857,
+          3248427,
+          3219688,
+          12533058,
+          3245428,
+          3431120,
+          3623323,
+          3218686,
+          3455892,
+          5556004,
+          3528363,
+          45023138,
+          3304290,
+          3302238,
+          3245522,
+          3294234,
+          3331972,
+          4090112,
+          3346698,
+          3317533,
+          4059368
+        ],
+        "C zlib": [
+          3439650,
+          2309821,
+          6974012,
+          2047379,
+          2144858,
+          2374217,
+          2369224,
+          2129974,
+          2081021,
+          2037087,
+          3856472,
+          2404855,
+          2172272,
+          5335035,
+          2203862,
+          2036630,
+          2122564,
+          2056856,
+          2523621,
+          2041357,
+          2793900,
+          2406753,
+          2520482,
+          2252134,
+          2255497,
+          2026074,
+          2348429,
+          2937834,
+          3200441,
+          2393024,
+          2364628
+        ],
+        "Python zlib": [
+          2318797,
+          2543146,
+          2096751,
+          2638159,
+          2180645,
+          2323593,
+          2444824,
+          2498125,
+          2154892,
+          2259106,
+          2550058,
+          3009993,
+          2343829,
+          10881778,
+          2197286,
+          2182747,
+          2169043,
+          2488512,
+          2379199,
+          2963303,
+          4294651,
+          6452933,
+          2481120,
+          2706506,
+          2358535,
+          2290323,
+          2301050,
+          2160462,
+          2161490,
+          2674721,
+          2385129
+        ]
+      },
+      "order": [
+        [
+          "Step 16 owned/retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Python zlib",
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 direct",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "C zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "C zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib",
+          "v2.3 retry",
+          "C zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "v2.3 retry"
+        ],
+        [
+          "v2.3 direct",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Python zlib",
+          "C zlib",
+          "Step 16 direct"
+        ],
+        [
+          "v2.3 retry",
+          "C zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "C zlib",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Step 16 owned/retry",
+          "Python zlib",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "v2.3 retry",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ],
+        [
+          "C zlib",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Python zlib",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "v2.3 retry",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct"
+        ],
+        [
+          "v2.3 retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib",
+          "Step 16 direct",
+          "Step 16 owned/retry"
+        ],
+        [
+          "v2.3 retry",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "v2.3 direct",
+          "C zlib",
+          "Python zlib"
+        ],
+        [
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 direct",
+          "Step 16 owned/retry",
+          "Python zlib"
+        ],
+        [
+          "Python zlib",
+          "C zlib",
+          "v2.3 retry",
+          "v2.3 direct",
+          "Step 16 owned/retry",
+          "Step 16 direct"
+        ]
+      ],
+      "median_ms": {
+        "Step 16 direct": 1.803813,
+        "Step 16 owned/retry": 2.057568,
+        "v2.3 direct": 1.768227,
+        "v2.3 retry": 3.43112,
+        "C zlib": 2.348429,
+        "Python zlib": 2.379199
+      },
+      "output_sha256": {
+        "Step 16 direct": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "Step 16 owned/retry": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "v2.3 direct": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "v2.3 retry": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "C zlib": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e",
+        "Python zlib": "2a465d0707f9171f33a38ea64233ef6f207a7aaef76d168427a8b47b3dbead4e"
+      },
+      "ratios": {
+        "Step 16 owned/retry": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.140676999223312,
+          "paired_95": [
+            1.0544803932102549,
+            1.2087946925039024
+          ]
+        },
+        "v2.3 direct": {
+          "reference": "Step 16 direct",
+          "time_ratio": 0.980271790922895,
+          "paired_95": [
+            0.9007062677630909,
+            1.0133849030691837
+          ]
+        },
+        "v2.3 retry": {
+          "reference": "Step 16 owned/retry",
+          "time_ratio": 1.6675609262974542,
+          "paired_95": [
+            1.5534570671964463,
+            1.7765906222196683
+          ]
+        },
+        "C zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.3019248669346544,
+          "paired_95": [
+            1.1708930009219236,
+            1.3431139895012976
+          ]
+        },
+        "Python zlib": {
+          "reference": "Step 16 direct",
+          "time_ratio": 1.3189831761939845,
+          "paired_95": [
+            1.2063042365329069,
+            1.401681821803422
+          ]
+        }
+      },
+      "median_95_ms": {
+        "Step 16 direct": [
+          1.764945,
+          1.926748
+        ],
+        "Step 16 owned/retry": [
+          1.979795,
+          2.154563
+        ],
+        "v2.3 direct": [
+          1.678014,
+          1.826272
+        ],
+        "v2.3 retry": [
+          3.317533,
+          3.598784
+        ],
+        "C zlib": [
+          2.172272,
+          2.404855
+        ],
+        "Python zlib": [
+          2.30105,
+          2.498125
+        ]
+      },
+      "mib_per_second": {
+        "Step 16 direct": 554.3811913984432,
+        "Step 16 owned/retry": 486.0106689062039,
+        "v2.3 direct": 565.5382482000332,
+        "v2.3 retry": 291.4500221502017,
+        "C zlib": 425.81657780584385,
+        "Python zlib": 420.30952433991445
+      }
+    }
+  },
+  "lsp": {
+    "files": {
+      "contracts.sd": "089f7296a132b295a3fdb14a4b312e27df76f711aa1837297bb68d259f66b7aa",
+      "step13.sd": "5f98b6ee755512aa0446d9b4c2dcd9a6287eb220b658b8ca53074dfc9fed6bd9",
+      "step15.sd": "a0fd0a0cff466b2e063f7ab674c8e03eba20e540d8cb3670cdc76425dff43d7e",
+      "traits.sd": "d1d8f6cf4b7fee19997e2420d67d9ef7894ff927b9bc61114f02911a5c04770b"
+    },
+    "lines": 209,
+    "reused_functions": [
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25
+    ],
+    "diagnostics": {
+      "valid": [],
+      "invalid": [
+        {
+          "code": "bounds",
+          "message": "Unproven bounds in at: 0 <= i < len(s)\nCounterexample: {\"len(s)\": 0, \"i\": 0}\nSuggestion: Check the lower and upper bounds against the current length after mutation.",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 6
+            },
+            "start": {
+              "character": 13,
+              "line": 6
+            }
+          },
+          "severity": 1,
+          "source": "sdeep"
+        }
+      ]
+    },
+    "samples_ns": {
+      "valid": [
+        3202225,
+        3027647,
+        3579220,
+        3118326,
+        2946910,
+        4033212,
+        4357065,
+        3505441,
+        4333032,
+        5600968,
+        3133535,
+        4221323,
+        3077562,
+        3584784,
+        5814431,
+        3507698,
+        4021761,
+        3455788,
+        3131808,
+        3030706,
+        5513599,
+        3502086,
+        3186765,
+        3215228,
+        3417686,
+        4097455,
+        3951664,
+        3275785,
+        3709613,
+        3361903,
+        3369509
+      ],
+      "invalid": [
+        3157428,
+        3030828,
+        3247189,
+        3051626,
+        3441459,
+        3670745,
+        4302942,
+        5216855,
+        3038999,
+        4502777,
+        6418368,
+        3761865,
+        4723973,
+        3694486,
+        5947094,
+        3783666,
+        3147141,
+        3587316,
+        3149801,
+        3573736,
+        3513015,
+        3427744,
+        3273076,
+        3278873,
+        3703885,
+        4942041,
+        3861135,
+        3225548,
+        3685930,
+        3418186,
+        4400754
+      ]
+    },
+    "order": [
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "valid",
+        "invalid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ],
+      [
+        "invalid",
+        "valid"
+      ]
+    ],
+    "median_ms": {
+      "valid": 3.502086,
+      "invalid": 3.587316
+    },
+    "output_sha256": {
+      "valid": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "invalid": "58667443b93c8c60d0a585aeef822a0956e4f02241c1eb766447a41ccff9df02"
+    },
+    "ratios": {
+      "invalid": {
+        "reference": "valid",
+        "time_ratio": 1.0243369237648647,
+        "paired_95": [
+          0.9488061767677879,
+          1.095101174222362
+        ]
+      }
+    },
+    "median_95_ms": {
+      "valid": [
+        3.275785,
+        3.951664
+      ],
+      "invalid": [
+        3.418186,
+        3.761865
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+// One writer, one available item. Transport faults are local fixture modes.
+import orders
+import cases
+import std.http
+import std.service
+import std.net
+import std.contract
+import std.dbtest
+
+fn open_store(mode: str) -> orders.Orders {
+    if mode == "crash" or mode == "early" { return orders.create("case.wal", "") }
+    let db = dbtest.reopen("case.wal")
+    return orders.Orders(move(db), mode)
+}
+fn receipt(inout app: orders.Orders) -> http.Response {
+    let count = dbtest.run(inout app.store, "SELECT COUNT(*) FROM reservations")
+    let key = dbtest.run(inout app.store, "SELECT id FROM reservations")
+    if count != "1\n" or key != "7\n" { return http.status(409, "invalid reservation count") }
+    let html = "<!doctype html><title>Orders</title><main><div role='status' aria-label='Order status' id='receipt'>Order 7 confirmed</div><div id='indicator' style='width:32px;height:16px;background:#008040'></div></main>"
+    var fields = Vec[http.Header]()
+    push(inout fields, http.Header("Content-Type", "text/html; charset=utf-8"))
+    push(inout fields, http.Header("Cache-Control", "no-store"))
+    return http.Response(200, move(fields), html)
+}
+fn dispatch(inout app: orders.Orders, req: http.Request) -> http.Response {
+    if req.method == "GET" and req.path == "/" { return receipt(inout app) }
+    if req.method != "POST" or req.path != "/orders" { return http.status(404, "") }
+    let schema = "{\"type\":\"object\",\"required\":[\"id\",\"units\"],\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"units\":{\"type\":\"integer\",\"minimum\":1}}}"
+    if contract.problem(schema, req.body) != "" { return as_Ok(http.json_response(400, "{\"error\":\"invalid order\"}")) }
+    let parsed = as_Ok(Order.from_json(req.body))
+    let count = dbtest.run(inout app.store, "SELECT COUNT(*) FROM reservations")
+    if app.fault != "stale" and count != "0\n" and orders.lookup(inout app, parsed.id) == "" {
+        return as_Ok(http.json_response(409, "{\"error\":\"conflict\"}"))
+    }
+    return app.handle(req)
+}
+@derive(Json)
+struct Order { id: int, units: int }
+
+async fn main() {
+    let mode = arg(0)
+    var app = open_store(mode)
+    let listener = service.loopback()
+    if mode == "crash" or mode == "early" {
+        let first = await service.receive(listener, 10000)
+        let a = as_Ok(move(first))
+        assert(orders.lookup(inout app, 7) == "")
+        let other = await service.receive(listener, 10000)
+        let b = as_Ok(move(other))
+        assert(orders.lookup(inout app, 8) == "")
+        assert(a.request.body != b.request.body)
+        if mode == "crash" {
+            let r = dispatch(inout app, a.request)
+            contract.expect(cases.order("won", 201), r)
+        }
+        println("barrier " + mode)
+        flush()
+        let hold = await net.async_read(a.fd, 1, 15000)
+        fail("expected process termination")
+    }
+    for i in 0..32 {
+        let incoming = await service.receive(listener, 30000)
+        if is_Err(incoming) { break }
+        let client = as_Ok(move(incoming))
+        let r = dispatch(inout app, client.request)
+        let sent = await service.respond(client.fd, move(r), 5000)
+        if mode != "ui" and i == 3 { break }
+    }
+    as_Ok(net.close(listener))
+}

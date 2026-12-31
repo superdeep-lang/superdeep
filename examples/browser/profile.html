@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Shipping profile</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 24px; color: #172542; font: 18px sans-serif }
+  label, input, button, output { display: block; margin-bottom: 12px }
+  input, button { padding: 8px 12px; font-size: 16px }
+  button { background: #172542; border: 0; color: white }
+  #panel { width: 640px; height: 120px; padding: 16px; background: #172542; overflow: hidden }
+  #indicator { height: 100%; width: 100%; background: #63718a; border-left: 32px solid #f0af42 }
+  #panel.saved #indicator { background: #23bea3 }
+  @media (max-width: 600px) { #panel { width: 320px; height: 96px } }
+</style>
+<h1>Shipping profile</h1>
+<label for="name">Recipient</label>
+<input id="name" autocomplete="off">
+<button id="save" type="button">Save profile</button>
+<output id="status">Ready</output>
+<div id="panel" aria-hidden="true"><div id="indicator"></div></div>
+<script>
+const recipient = document.querySelector('#name')
+const save = document.querySelector('#save')
+const statusBox = document.querySelector('#status')
+recipient.value = localStorage.getItem('recipient') || ''
+if (recipient.value) document.querySelector('#panel').classList.add('saved')
+save.addEventListener('click', () => {
+  setTimeout(() => {
+    localStorage.setItem('recipient', recipient.value)
+    document.querySelector('#panel').classList.add('saved')
+    statusBox.textContent = 'Saved ' + recipient.value
+  }, 90)
+})
+</script>
+</html>

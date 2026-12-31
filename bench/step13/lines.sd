@@ -1,0 +1,8 @@
+pure total fn lines(data: bytes) -> int {
+    return data.filter(|b| b == '\n').count()
+}
+
+fn main() {
+    let path = arg(0)
+    println(lines(read_file(path)), path)
+}

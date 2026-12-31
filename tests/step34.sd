@@ -1,0 +1,27 @@
+struct Parcel { amount: int }
+
+enum Reading { Empty, Value(int) }
+
+verified fn lookup(s: str, i: int) -> int requires(i >= 0 and i < len(s)) {
+    return s[i]
+}
+
+fn total(n: int) -> int {
+    if n <= 0 { return 0 }
+    return n + total(n - 1)
+}
+
+fn test_native() {
+    let item = Box.new(Parcel(total(6)))
+    var readings = Vec[int]()
+    push(inout readings, item.value.amount)
+    let value = Reading.Value(readings[0])
+    let n = match value { Empty => 0, Value(x) => x }
+    assert(n == 21)
+    assert(lookup("native", 1) == 97)
+}
+
+fn main() {
+    test_native()
+    println("step34 OK")
+}

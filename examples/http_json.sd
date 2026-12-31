@@ -1,0 +1,114 @@
+// A bounded loopback demo. One POST / per connection, then Connection: close.
+// The only argument is the number of connections to serve (default one).
+import std.net
+import std.json
+import std.time
+
+fn header_is(name: str, lower: str) -> bool {
+    if len(name) != len(lower) { return false }
+    for i in 0..len(name) {
+        var c = name[i]
+        if c >= 'A' and c <= 'Z' { c += 32 }
+        if c != lower[i] { return false }
+    }
+    return true
+}
+
+fn body_size(header: str) -> int {
+    if not starts_with(header, "POST / HTTP/1.1\r\n") { return -1 }
+    var pos = len("POST / HTTP/1.1\r\n")
+    var size = -1
+    var host = false
+    while pos < len(header) {
+        let end = find_from(header, "\r\n", pos)
+        if end <= pos { return -1 }
+        let line = header[pos..end]
+        let colon = find_byte(line, ':', 0)
+        if colon <= 0 { return -1 }
+        let name = line[0..colon]
+        for c in name {
+            if not is_digit(c) and (c < 'A' or c > 'Z') and (c < 'a' or c > 'z') and c != '-' {
+                return -1
+            }
+        }
+        var a = colon + 1
+        var b = len(line)
+        while a < b and (line[a] == 32 or line[a] == 9) { a += 1 }
+        while b > a and (line[b-1] == 32 or line[b-1] == 9) { b -= 1 }
+        if header_is(name, "transfer-encoding") { return -1 }
+        if header_is(name, "host") {
+            if a == b or host { return -1 }
+            host = true
+        }
+        if header_is(name, "content-length") {
+            if size >= 0 or a == b { return -1 }
+            size = 0
+            for i in a..b {
+                if not is_digit(line[i]) { return -1 }
+                size = size * 10 + line[i] - '0'
+                if size > 65536 { return -1 }
+            }
+        }
+        pos = end + 2
+    }
+    if not host { return -1 }
+    return size
+}
+
+fn request(fd: int) -> Result[str, str] {
+    var data = ""
+    var end = -1
+    while end < 0 {
+        if len(data) >= 8192 { return Result.Err("headers too large") }
+        let block = net.read(fd, 4096)?
+        if len(block) == 0 { return Result.Err("missing headers") }
+        data += block
+        end = find(data, "\r\n\r\n")
+    }
+    if end + 4 > 8192 { return Result.Err("headers too large") }
+    let size = body_size(data[0..end+2])
+    if size < 0 { return Result.Err("bad request") }
+    let limit = end + 4 + size
+    while len(data) < limit {
+        let block = net.read(fd, limit - len(data))?
+        if len(block) == 0 { return Result.Err("short body") }
+        data += block
+    }
+    let doc = json.parse(data[end+4..limit])?
+    let field = json.get(doc, 0, "value")
+    if is_None(field) { return Result.Err("missing value") }
+    let value = json.integer(doc, as_Some(field))
+    if is_None(value) { return Result.Err("expected integer") }
+    let n = as_Some(value)
+    if n < 0 or n > 4611686018427387903 { return Result.Err("out of range") }
+    return Result.Ok("{\"double\":" + to_str(2 * n) + "}")
+}
+
+fn serve(fd: int) {
+    let start = time.monotonic_ns()
+    let result = request(fd)
+    let elapsed = time.monotonic_ns() - start
+    var status = "400 Bad Request"
+    var body = "{\"error\":\"bad request\"}"
+    if is_Ok(result) {
+        status = "200 OK"
+        body = as_Ok(result)
+    }
+    let header = "HTTP/1.1 " + status + "\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
+    let response = header + to_str(len(body)) + "\r\nX-Elapsed-Ns: " + to_str(elapsed) + "\r\n\r\n" + body
+    net.write(fd, response)
+}
+
+fn main() {
+    var limit = 1
+    if arg_count() > 0 { limit = parse_int(arg(0)) }
+    let listener = as_Ok(net.listen("127.0.0.1", 0))
+    println(as_Ok(net.port(listener)))
+    flush()
+    for i in 0..limit {
+        let fd = as_Ok(net.accept(listener))
+        serve(fd)
+        net.close(fd)
+    }
+    net.close(listener)
+}

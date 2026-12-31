@@ -1,0 +1,20 @@
+import std.adapter
+import std.env
+
+fn main() {
+    let q = adapter.request()
+    if q.capability != "test" { fail("unsupported capability") }
+    assert(is_None(env.get("PATH")) and stdin() == "")
+    var items = Vec[adapter.Item]()
+    if q.phase == "run" {
+        for id in q.ids {
+            if id == "sum" {
+                let status = if 2 + 3 == 5 { "passed" } else { "failed" }
+                push(inout items, adapter.Item(id, status, "2 + 3"))
+            } else {
+                push(inout items, adapter.Item(id, "failed", "unknown check"))
+            }
+        }
+    }
+    adapter.reply(q, "arithmetic/1", move(items))
+}
