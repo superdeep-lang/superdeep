@@ -15,6 +15,7 @@ import release
 
 SD = ROOT/"target/release/deep"
 PARTS = ("build", "debug", "release", "proofs", "sanitize")
+ALPHA_ROOT = "c4a7d48cf3c1c873820f90e1eee7fd81d18e0d6e"
 
 
 def git(*args):
@@ -23,14 +24,15 @@ def git(*args):
 
 def clean(head):
     if not re.fullmatch(r"[0-9a-f]{40}", head):
-        raise SystemExit("Supply the independently reviewed full root SHA")
+        raise SystemExit("Supply the independently reviewed full candidate SHA")
     if git("rev-parse", "HEAD") != head or git("status", "--porcelain", "--untracked-files=normal"):
         raise SystemExit("Expected a clean checkout of "+head)
 
-    # Inspect the actual commit, even in a shallow clone.
-    header = git("cat-file", "commit", head).split("\n\n", 1)[0]
-    if any(line.startswith("parent ") for line in header.splitlines()):
-        raise SystemExit("The first alpha must be a root commit")
+    # Review commits must retain the original import as their only root.
+    if git("rev-parse", "--is-shallow-repository") != "false":
+        raise SystemExit("The alpha history check requires a full clone")
+    if git("rev-list", "--max-parents=0", head) != ALPHA_ROOT or git("rev-list", "--merges", head):
+        raise SystemExit("Expected a linear history from the reviewed alpha import")
     tags = git("tag", "--list").splitlines()
     if tags and (tags != [release.TAG] or git("cat-file", "-t", "refs/tags/"+release.TAG) != "tag"
                  or git("rev-parse", "refs/tags/"+release.TAG+"^{}") != head):

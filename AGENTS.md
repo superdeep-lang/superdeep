@@ -39,7 +39,7 @@ verified fn main() {
    For direct emission use `--backend=native --strict-native` and compare
    output with `--backend=llvm`. Fast mode can fall back to LLVM.
 4. Add focused tests, including a failure case. For agent tools use
-   `deep guide tools`, `deep tools --check` and the [tool guide](docs/step91.md).
+   `deep guide tools`, `deep tools --check` and the [tool guide](docs/agent-tools.md).
    Keep original failures, replay evidence and full suite results.
    Keep reviewer-owned policies, digests and goldens independent.
 

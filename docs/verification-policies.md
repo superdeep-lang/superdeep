@@ -1,4 +1,4 @@
-# Verification controls
+# Fairness and repair policies
 
 `explore.strong` searches a finite pending-state graph for a cycle
 compatible with strong fairness on one selected action. The search

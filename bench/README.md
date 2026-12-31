@@ -40,14 +40,14 @@ formatters, checks Cargo dependencies and rejects unexpected `.github`
 content. The last program checks six additional client, repair and
 generated-tool fixtures. Counts across fixtures can overlap.
 
-Use the [browser guide](../docs/step27.md) for live browser checks,
-the [repair guide](../docs/step28.md) for the extended campaign and the
-[protocol guide](../docs/step91.md#reproduction) for optional SDK tests.
+Use the [browser guide](../docs/browser-testing.md) for live browser checks,
+the [repair guide](../docs/repair.md) for the extended campaign and the
+[protocol guide](../docs/agent-tools.md#reproduction) for optional SDK tests.
 Record platform and tool versions, incomplete runs and all failures.
 
 ## Committed candidate
 
-For the first alpha only, use a clean full clone. Supply the reviewed root
+For the first alpha only, use a clean full clone. Supply the reviewed candidate
 commit ID independently and a new output directory. Keep OpenSSL and TLS
 tracing overrides unset.
 
@@ -55,13 +55,14 @@ tracing overrides unset.
 python3 -B scripts/check-candidate.py "$REVIEWED_SHA" build/candidate
 ```
 
-The runner checks the actual commit for parents, rejects unexpected tags
-and workflows, and verifies the revision in both binaries. If a tag is
-present it must be the annotated alpha tag on the reviewed root. An unpacked
+The runner requires a linear history from the original Superdeep import,
+rejects unexpected tags and workflows, and verifies the revision in both
+binaries. If a tag is present it must be the annotated alpha tag on the
+reviewed candidate. An unpacked
 archive cannot attest to Git history. On Apple Silicon the platform owner
 runs `bash scripts/check-apple-silicon.sh "$REVIEWED_SHA"`, which includes the
 portable checks. On Linux x86-64 also exercise the
-[provider controls](../docs/step64.md) and direct linker checks with
+[provider controls](../docs/aws-lc.md) and direct linker checks with
 `python3 -B bench/check_step58.py target/release/deep build/link-report.json`.
 
 ## Historical evidence

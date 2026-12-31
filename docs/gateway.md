@@ -1,7 +1,6 @@
-# Local agent services
+# Local gateway and agent services
 
-The [generated executable](step91.md) still works by
-itself. For background work, generate the [Python companion](../src/tools/gateway.py)
+The [generated executable](agent-tools.md) runs on its own. For background work, generate the [Python companion](../src/tools/gateway.py)
 from the same project. It obtains the schemas from the native executable
 and calls the compiled handlers through stdio. The compiler has no new
 crate dependencies. Python 3.11+ with SQLite and TLS runs the companion.

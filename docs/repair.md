@@ -96,7 +96,7 @@ it from an agent's candidate defeats that protection. The reviewed policy
 pins a failing baseline, one editable module, the suite, all other imported
 user sources and any listed additional files. Use project-relative paths
 from the common working directory. A protected PNG is checked for equality
-with the approved bytes. Run the [live browser gate](step27.md) separately
+with the approved bytes. Run the [live browser gate](browser-testing.md) separately
 to verify rendered behavior.
 
 ### What must pass

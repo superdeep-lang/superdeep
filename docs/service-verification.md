@@ -189,4 +189,4 @@ and permits zero errors. It provides no production latency estimate.
 
 Keep reviewed examples, expected events, workload limits and adapter pins
 independent of candidate changes. See [the QA gate](qa.md) and
-[the replay guide](step25.md) for test digests and full audits.
+[the replay guide](replay.md) for test digests and full audits.

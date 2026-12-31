@@ -4,7 +4,7 @@ Save source files with the `.sd` extension. `deep` is the primary command and `s
 
 ## Math, fixed-width vectors and C imports
 
-[Step 30](step30.md) covers `std.math`, `std.simd`, primitive vector types,
+[Native math, SIMD and C imports](simd-and-c.md) covers `std.math`, `std.simd`, primitive vector types,
 lane masks and reductions, and `extern "C"` declarations. Vectors use
 width-masked shift counts and saturating float-to-integer vector conversion.
 The scalar shift and conversion rules below still apply to scalar values.
@@ -48,7 +48,7 @@ fn main() {
   single-key object. For example, `{"Known":{"x":1,"y":2}}`, `{"None":null}`
   and `{"Some":{"Ok":3}}` preserve the tags unambiguously. Unit variants
   require `null`. Nested records must support the requested operation.
-  Generic derives specialize at use. See [recursive generic examples](step29.md#represent-a-tree).
+  Generic derives specialize at use. See [recursive generic examples](collections-and-callbacks.md#represent-a-tree).
 - Interpolate a string, scalar or debug-capable value with `f"hello {name}"`.
   Each expression runs once from left to right. Use `{{` and `}}` for literal
   braces and the ordinary backslash escapes for text. A literal stays on one
@@ -208,7 +208,7 @@ fn main() {
 }
 ```
 
-- See [collection edits](step29.md#edit-collections) for `pop`, `insert`, `remove`, `truncate`, `clear`, map key iteration and `std.set`.
+- See [collection edits](collections-and-callbacks.md#edit-collections) for `pop`, `insert`, `remove`, `truncate`, `clear`, map key iteration and `std.set`.
 - `Vec[T]()` starts empty. Use `push(inout v, value)`, `v[i]`, `v[i] = value`, `len(v)` or `for x in v`. `replace_at(inout v, i, value)` returns the previous value. The compiler rejects mutations of the iterated vector. No element address can escape.
 - A vector, a map or any value containing one has a single owner. Use `move(local)` to transfer a whole owned binding, including a `let` binding. Further use of the old name is an error. An explicit move also ends use of a copyable local, so a generic body can use the same syntax for both kinds of value. Ordinary parameters borrow. A `move` parameter takes ownership of unique arguments. Copyable arguments keep ordinary value semantics, so generic code may use `move(parameter)` for both. An `inout` parameter permits mutation but cannot be moved out.
 - Moves of outer bindings inside a loop are conservatively rejected. A possible move on either continuing branch prevents subsequent use. Drop runs on normal scope exit, loop exits, return and error propagation. Scoped buffers cannot contain unique elements. Vectors and maps own heap storage even inside `arena`.
@@ -327,7 +327,7 @@ The closure captures scalar and string values at definition. Each argument
 is evaluated once, in order. Multiple parameters are allowed, as in
 `let plus = |a, b| a + b`. Types are inferred at each direct use. Give a closure
 a function type such as `fn(int) -> int` to pass, store or return it.
-[First-class callbacks](step29.md#store-a-callback) also support block bodies,
+[First-class callbacks](collections-and-callbacks.md#store-a-callback) also support block bodies,
 explicit move capture and typed parameters.
 
 Use `filter` and `map` with single-parameter expressions or local closures on
@@ -461,7 +461,7 @@ reports missing work, shows assertion locations and supports independent
 source pins. The [example suite](../tests/step24.sd) includes typed fixtures,
 a retry check, property trials and an async timer.
 
-`deep test file.sd` builds and runs all `fn test_*()` functions in the file and its imports. Tests require zero parameters and a void result. Each runs under an isolated recovery boundary. The runner reports all failures. Use `--filter SUBSTRING` and `--json` for [selection and machine-readable results](step20.md#test-isolation-and-properties). The normal program entry point is skipped. A test-only file may omit `main`.
+`deep test file.sd` builds and runs all `fn test_*()` functions in the file and its imports. Tests require zero parameters and a void result. Each runs under an isolated recovery boundary. The runner reports all failures. Use `--filter SUBSTRING` and `--json` for [selection and machine-readable results](webassembly.md#test-isolation-and-properties). The normal program entry point is skipped. A test-only file may omit `main`.
 
 `deep check` runs the front end without generating code. `deep sdir` prints the typed Superdeep intermediate representation (SDIR). `deep explain` shows decisions made by the Superdeep compiler. `deep ir` writes pre-optimization LLVM IR. `deep asm` writes optimized host assembly. `deep run` and `deep build` use `-O0` by default and `-O3` with `--release`.
 
@@ -702,7 +702,7 @@ The declaration pass checks signatures, receiver modes, known bounds and
 direct method names and arities on bounded parameters. Full body, type and
 ownership checks run on concrete instantiations. Generic calls resolve statically and share the ordinary
 method lowering. For heterogeneous collections, use
-[owned and borrowed trait objects](step29.md#mix-implementations).
+[owned and borrowed trait objects](collections-and-callbacks.md#mix-implementations).
 Blanket implementations remain unsupported. For generic methods
 and ownership examples see [the fixture](../tests/traits.sd).
 

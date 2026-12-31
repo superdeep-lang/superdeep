@@ -72,7 +72,7 @@ matching nothing selects zero tests. This exits 2 unless explicitly allowed. Any
 `int_range` (inclusive), `bool`, `ascii_str`, `bytes` and `vec_int`.
 Implement `prop.Property[T].holds` as a deterministic predicate. Use
 `check_int`, `check_str` or `check_vec` with a seed, trial count and bounds.
-In the [Step 24 review](qa.md), trial counts must be positive. Lengths
+In [QA suites](qa.md), trial counts must be positive. Lengths
 must be nonnegative and ranges ordered, even for empty vectors.
 Failures include the seed, zero-based trial and reduced input. Checked
 generators shrink integers and retained vector elements toward the nearest

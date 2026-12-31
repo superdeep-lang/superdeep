@@ -38,7 +38,7 @@ target/release/superdeep test examples/frequency.sd --release
 
 A release build optimizes the compiler. For a program, `deep run FILE.sd --fast`
 selects the development path and `deep build FILE.sd --release` selects LLVM
-optimization. See [backend selection](docs/step34.md#choose-a-backend).
+optimization. See [backend selection](docs/backends.md#choose-a-backend).
 
 ## Optional components
 
@@ -46,10 +46,10 @@ optimization. See [backend selection](docs/step34.md#choose-a-backend).
   fixtures also invoke the OpenSSL 3 command. Check `openssl version`.
   On a Mac with Homebrew OpenSSL 3 already installed, use
   `export PATH="$(brew --prefix openssl@3)/bin:$PATH"` in the test shell.
-- The [gateway](docs/step92.md) uses Python 3.11+ with SQLite and TLS.
+- The [gateway](docs/gateway.md) uses Python 3.11+ with SQLite and TLS.
   The standalone generated tool runs without Python.
-- See [WebAssembly](docs/step20.md) for linker and host choices,
-  [compute](docs/step33.md) for GPU requirements and
+- See [WebAssembly](docs/webassembly.md) for linker and host choices,
+  [compute](docs/gpu.md) for GPU requirements and
   [validation](bench/README.md) for contributor tools.
 
 Return to the [quick start](README.md) or try `deep guide tools`.

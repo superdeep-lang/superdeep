@@ -58,6 +58,12 @@ class ReleaseTests(unittest.TestCase):
                 release.package(self.root)
             path.write_text(data)
 
+    def test_license(self):
+        path = self.root / "Cargo.toml"
+        path.write_text(path.read_text().replace("Apache-2.0", "UNLICENSED"))
+        with self.assertRaisesRegex(SystemExit, "Cargo.toml license"):
+            release.package(self.root)
+
     def test_workflows(self):
         (self.root / ".github").mkdir()
         with self.assertRaisesRegex(SystemExit, "unexpected .github"):

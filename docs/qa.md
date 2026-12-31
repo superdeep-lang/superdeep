@@ -6,7 +6,7 @@ Superdeep code bundled in the compiler. The existing native toolchain is
 sufficient. No account, service or additional test runner is needed.
 
 For saved failures, change audits, virtual time, required rows and
-pinned native adapters, see [the Step 25 guide](step25.md).
+pinned native adapters, see [the replay guide](replay.md).
 
 From the repository root, try the [order example](../tests/step24.sd).
 

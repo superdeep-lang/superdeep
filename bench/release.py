@@ -23,6 +23,7 @@ def package(root=ROOT, tag=TAG):
     lock = tomllib.loads((root / "Cargo.lock").read_text())
     require(package["name"] == "superdeep" and package["publish"] is False, "package")
     require(package["version"] == VERSION, "Cargo.toml version")
+    require(package.get("license") == "Apache-2.0", "Cargo.toml license")
     require(lock["version"] == 4, "lock format")
     require(lock["package"] == [{"name": "superdeep", "version": VERSION}], "locked package")
     require(tag == TAG == "v" + VERSION, "release tag")

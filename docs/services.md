@@ -1,4 +1,4 @@
-# Application controls
+# Service tracing, HTTP/2 and PostgreSQL
 
 `deep explain FILE --json` reports reachable direct calls from main and
 the set of primitive names, including constructors. Dynamic dispatch and

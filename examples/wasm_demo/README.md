@@ -37,4 +37,4 @@ into a caller-owned `Uint8Array` and returns the CRC-32. Substitute `compute.sd`
 in the build and bind commands. Run `cargo test --offline step20_wasm`
 from the repository root with Node and Bun installed to exercise both
 modules, error recovery, binary strings, regexes, maps and generic methods.
-See the [ABI notes](../../docs/step20.md).
+See the [ABI notes](../../docs/webassembly.md).

@@ -49,7 +49,7 @@ Import modules by name, for example `import std.fs`, then call `fs.exists("data.
 | `std.path` | `join(base, child)`, `dirname(path)`, `basename(path)`, `extension(path)`, `is_absolute(path)` | Lexical POSIX operations. An absolute child replaces the base. A bare name has dirname `.`. Extensions omit the final dot separator. A leading dot alone yields no extension. |
 | `std.env` | `get(name)`, `cwd()` | `Option[str]` for a copied value, including the empty string, and `Result[str, str]` for the working directory. Missing or invalid names give `None`. |
 | `std.time` | `monotonic_ns()`, `unix_ms()`, `sleep_ms(ms)` | Integer elapsed-time clock, wall clock since the Unix epoch and blocking sleep. A negative sleep duration fails. |
-| `std.process` | [`run` and `run_timeout`](step20.md#native-tools) | Capture both streams and the child status with optional timeout. |
+| `std.process` | [`run` and `run_timeout`](webassembly.md#native-tools) | Capture both streams and the child status with optional timeout. |
 | `std.process` | `exit(code)` | In an executable, flushes stdout on the calling thread, then exits. In a shared library it triggers a recoverable trap. |
 
 Use `read_file(path)` or [descriptor I/O](language.md#file-lifetimes) to read. A truncating write snapshots a mapped input before opening the destination. Other live views still require the original file to stay stable. The [OS test](../tests/os.sd) covers these calls.

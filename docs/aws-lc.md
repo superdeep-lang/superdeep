@@ -35,11 +35,11 @@ python3 -B tests/step64.py target/release/deep "$PWD/build/adapter.so"
 SDEEP_AWS_LC_LIB="$PWD/build/adapter.so" build/server
 ```
 
-The Step 23 fixture counts descriptors through os_entries and needs
+The TLS fixture counts descriptors through os_entries and needs
 LLVM. Its full client and server checks cover TLS 1.2 and 1.3, SNI,
 untrusted certificates, wrong hostnames and ticket policies. The same
-script also runs the Step 52 bounded HTTPS client with both backends
-and the strict direct Step 55 service. To exercise the adapter's BIO
+script also runs the bounded HTTPS client with both backends
+and the strict native service. To exercise the adapter's BIO
 callbacks directly with the static test libraries, run the following.
 
 ```sh

@@ -1,6 +1,6 @@
 # Calling Superdeep from C, Python and TypeScript
 
-To call native C from Superdeep, see [C imports](step30.md#importing-c).
+To call native C from Superdeep, see [C imports](simd-and-c.md#importing-c).
 A shared library exports the entry file's top-level `pub fn` definitions.
 A `pub extern "C"` declaration makes an import visible to Superdeep callers
 and adds no export wrapper. Private helpers and functions from imports stay internal. No `main` is required. These commands use the [energy kernel](../bench/energy.sd) and place the library and generated C and Python interfaces together.

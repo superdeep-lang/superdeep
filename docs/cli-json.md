@@ -1,4 +1,4 @@
-# Machine commands
+# Machine-readable CLI output
 
 Use `deep describe --json` for command discovery. The revision identifies the
 checkout HEAD at build time (unknown for archives). The compiler ID fingerprints

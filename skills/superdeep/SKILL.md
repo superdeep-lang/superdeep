@@ -5,19 +5,19 @@ description: Write, check, verify and accelerate native Superdeep .sd programs.
 
 ## Checking applications
 
-See [Step 38](../../docs/step38.md) for wide imports, the Web MCP example
+See [Project checks and services](../../docs/project-checks.md) for wide imports, the Web MCP example
 and bounded HTTP/1.1 over TLS. Run `python3 -B tests/step38.py target/release/deep`
 after building. Keep default and matched TLS policies separate, and describe
 the request count and connection lifetime with any throughput result.
 
-Read `docs/step35.md` for exact finite search, weak fairness, history
+Read `docs/model-checking.md` for exact finite search, weak fairness, history
 checks and valid fault schedule replay. Run `deep run tests/step37.sd`
 to see the witness, finite verdict and sampled run. A search cut short
 by a resource limit is inconclusive. A full model closure only applies
 to the named model and its stated bounds and action domain.
 
 For the MCP tools server profile, packed directory inventory, real
-order recovery and WebDriver receipt see `docs/step36.md`. The reviewed
+order recovery and WebDriver receipt see `docs/application-testing.md`. The reviewed
 fault policy and provider hashes are part of the evidence. See the
 [validation guide](../../bench/README.md) for cumulative checks.
 
@@ -31,7 +31,7 @@ fallback. To require direct native emission, add `--backend=native` and
 exit status and output on the same input. Keep `--release` for optimized
 binaries. A successful edit build does not replace `deep verify` or QA.
 
-Check [backend limits](../../docs/step34.md) and test long-running services with `--release`.
+Check [backend limits](../../docs/backends.md) and test long-running services with `--release`.
 
 ## Start with the interface
 
@@ -206,14 +206,14 @@ Use `sgrep -E '(WARN|ERROR)'` for line selection. The regex engine can scan
 a union of required literals or start bytes before checking candidates.
 Use `find` or `find_all` for ordered byte spans.
 
-## Step 13 contracts and closures
+## Contracts and closures
 
 - Use `old(len(v))` in `ensures` to relate a collection to its entry length. Rebuild a constrained struct as a whole after changing its values.
 - Start with `verified`. Add `checked` where signed arithmetic must fit, `pure` for external effect restrictions, `no_panic` for stricter calls and assertions, and `total` for termination. See the [proof scope](../../docs/language.md#optional-function-guarantees).
 - Inspect `counterexample` in the JSON report before strengthening a precondition. A null example leaves the obligation unresolved. For editor integration, `verify FILE.sd --json --session` takes one newline per fresh project snapshot.
 - Use `let twice = |x| x * 2` for a local expression and `values.filter(|x| x > 0).map(twice).sum()` for a fused integer reduction. Run `deep explain` before assuming SIMD.
 
-## Step 15 collection proofs and direct decoding
+## Collection proofs and direct decoding
 
 Use `forall i in lo..hi => test` for a half-open range and `exists` for a
 witness. Put these in `requires`, `ensures`, loop `invariant` or `assert`.
@@ -251,7 +251,7 @@ can lend its current length as a fixed buffer for one call. For a retry
 use `codec.decode`. A length hint skips data CRCs. For byte expansion
 `copy_match(inout dst, first, end, d)` needs `0 < d <= first <= end <= len(dst)`.
 
-## Step 16 editor and checksum support
+## Editor and checksum support
 
 Configure the editor to start `deep lsp` on stdio for `.sd` files. Send full
 document changes. Follow the counterexample and suggestion in each proof
@@ -303,7 +303,7 @@ Run `deep sdir FILE.sd` to see call modes. Verify the same source with
 `deep verify FILE.sd --json`. The [async HTTP example](../../examples/http_async.sd)
 uses an absolute deadline across multiple reads and writes.
 
-## Step 19 storage and tooling
+## Storage and tooling
 
 Use the [embedded database](../../apps/sdeepdb/) with a single live
 writer. Call `db.flush_log(inout store)` before acknowledging a batch.
@@ -360,7 +360,7 @@ For a freestanding module, export a concrete function with scalar, byte
 string or numeric buffer arguments. Compile the
 [swarm](../../examples/wasm_demo/) with `deep build sim.sd --target wasm32
 --release` and generate its ES module with `deep bind sim.sd --wasm`.
-See [Step 20](../../docs/step20.md) for value conversions and limits.
+See [WebAssembly](../../docs/webassembly.md) for value conversions and limits.
 
 ## Derive and measure
 

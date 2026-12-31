@@ -10,7 +10,7 @@ Apple Silicon macOS. Keep the compiler dependency-free.
    Format Rust with `cargo fmt` and Superdeep with `deep fmt FILE.sd`.
 3. Run the [source checks](bench/README.md#source-archive-or-checkout),
    including both test profiles. For agent tools include the relevant
-   [protocol](docs/step91.md) and [repair](docs/step93.md) checks.
+   [protocol](docs/agent-tools.md) and [repair](docs/verified-edits.md) checks.
 4. Describe the platforms, tool versions, commands, outcomes and outstanding
    checks in your pull request. Include inputs and equivalent output for
    performance claims. Preserve original failures and historical records.
@@ -20,5 +20,5 @@ Keep generated files, credentials, local logs and benchmark runs out of
 the change. Never replace an approved test snapshot during a QA run.
 
 Follow the [code of conduct](CODE_OF_CONDUCT.md). Report security issues
-[privately](SECURITY.md). Contributions are licensed under the project's
-[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) terms at the user's option.
+[privately](SECURITY.md). Contributions to Superdeep are licensed
+under the [Apache License, Version 2.0](LICENSE).

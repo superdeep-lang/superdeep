@@ -47,7 +47,7 @@ queries against a Python oracle that walks from each candidate back
 toward the root. It covers direct and descendant matches, repeated
 tags, classes, Unicode and text following a child.
 
-Use [the Step 36 examples](step36.md) for the `std.mcp` lifecycle and
+Use [the application examples](application-testing.md) for the `std.mcp` lifecycle and
 provider checks. Timing the nine-request Web MCP batch measures process
 startup, parsing, selection and wire output. It cannot establish the latency
 of an agent, a browser or a remote tools transport.

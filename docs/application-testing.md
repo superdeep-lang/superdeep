@@ -1,4 +1,4 @@
-# Application and provider controls
+# Test MCP servers, recovery and filesystem scans
 
 ## Streaming tools
 
@@ -41,13 +41,13 @@ test container without browser sandbox support. The adapter verifies
 one accessible confirmation on load and reload and compares every pixel
 of a 32 by 16 status indicator with an independently specified RGBA value.
 The host records binary hashes. Use externally reviewed binaries and
-policy digests for release authorization. Step 27 retains its separate
+policy digests for release authorization. The [browser suite](browser-testing.md) has its own
 protected desktop and mobile-viewport goldens and negative controls.
 
 ## Scanning
 
 `fs.usage(root, shard, workers)` partitions a stable directory by top-level
-name. On Step 37, use `fs.inventory(root)` once and pass that same value to
+name. Use `fs.inventory(root)` once and pass that same value to
 every `fs.usage_shard(entries, shard, workers)` call. The convenience
 function `fs.usage` enumerates on each call, and enumeration order may vary.
 Run each shard exactly once with the same worker count. Four workers

@@ -1,7 +1,7 @@
 # Generated agent tools
 
-This page describes the standalone executable. [Local agent services](step92.md) adds
-an optional companion for extended protocol support and a native Ollama adapter.
+This guide covers the standalone executable. The [gateway guide](gateway.md)
+covers the optional Python companion and the native Ollama adapter.
 
 Start with a single Superdeep module. The compiler reads
 its public function signatures and generates an executable entry point.
@@ -117,7 +117,7 @@ Use `events/list` then `events/poll` with the name `task.changed`. Save
 the returned cursor and check `truncated`. Event history is a bounded
 secondary view and can miss a write on disk failure. Query the task to
 reconcile. Use `std.mcpkit.send` for classified JSON responses or
-[the bounded stream decoder](step51.md) for finite SSE. A missing or
+[the bounded stream decoder](mcp-events.md) for finite SSE. A missing or
 ambiguous response is an unknown outcome. An error response alone does
 not prove that no effects occurred.
 

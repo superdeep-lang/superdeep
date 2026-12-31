@@ -1,4 +1,4 @@
-# Evidence for a repair
+# Model checking and reproducible failures
 
 Run `deep run tests/step35.sd` for the model controls and
 `python3 -B tests/step35.py target/release/deep` for independent process
@@ -16,7 +16,7 @@ reviewer-held examples or measure an agent's repair cost.
   proof. `model.schedule` accepts a named, versioned plan of up to 256
   action IDs, inputs and injected faults. Reset and step must be deterministic
   and side-effect free outside the machine. The saved input keeps the full plan.
-  Step 37 captures the first failure, including failures before the
+  The runner captures the first failure, including failures before the
   final action. Shrinking starts with the observed prefix and accepts
   only fully enabled candidates ending at that rule. A corrected
   implementation must finish the full plan and its reduced witness.

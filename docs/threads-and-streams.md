@@ -177,7 +177,7 @@ Keep the underlying file stable and never truncate a live mapping.
 `flate.deflate(data)` returns raw RFC 1951 bytes. `flate.gzip(data)` wraps
 the same stream with a deterministic header, CRC32 and original size.
 Both return `Result[Vec[u8], str]`. The encoder buffers the complete output.
-Incompressible input can expand. See [compression and compute](step33.md#other-changes).
+Incompressible input can expand. See [compression and compute](gpu.md#other-changes).
 
 ~~~sh
 cargo fmt --check
