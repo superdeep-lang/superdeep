@@ -446,7 +446,9 @@ static int setup(Socket *s, CTX *ctx, char *name) {
     if (!out) return 0;
     // SSL_set_bio takes one reference for identical pointers on a new SSL.
     // Older and explicitly selected adapters keep their own input BIO.
-    int duplex = buffered_method && set_bio_read && (lib.SSL_CTX_ctrl(ctx, 33, 0, NULL) & 4);
+    // SSL_get_mode on this connection. SSL_CTX_get_mode can write to the
+    // shared context while another worker is inside SSL_new.
+    int duplex = buffered_method && set_bio_read && (lib.SSL_ctrl(s->ssl, 33, 0, NULL) & 4);
     BIO *in = duplex ? out : lib.BIO_new_socket(s->fd, 0); // BIO_NOCLOSE
     if (!in) {
         lib.BIO_free(out);

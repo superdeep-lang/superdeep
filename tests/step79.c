@@ -9,12 +9,23 @@ extern int BIO_write(BIO *, const void *, int);
 extern int BIO_test_flags(const BIO *, int);
 extern long BIO_ctrl(BIO *, int, long, void *);
 
-static void exercise(int shared) {
+// After publication, even a mode query must not control the shared context.
+static long unexpected_control(CTX *ctx, int op, long value, void *arg) {
+    (void)ctx; (void)op; (void)value; (void)arg;
+    abort();
+}
+
+static void exercise(int shared, int clear_retry) {
     int pair[2];
     assert(!socketpair(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK, 0, pair));
     CTX *ctx = lib.SSL_CTX_new(lib.TLS_server_method());
     Socket peer = {.fd = pair[0]};
-    assert(ctx && setup(&peer, ctx, NULL));
+    assert(ctx);
+    if (clear_retry) lib.SSL_CTX_ctrl(ctx, 78, 4, NULL); // Clear SSL_MODE_AUTO_RETRY.
+    long (*control)(CTX *, int, long, void *) = lib.SSL_CTX_ctrl;
+    lib.SSL_CTX_ctrl = unexpected_control;
+    assert(setup(&peer, ctx, NULL));
+    lib.SSL_CTX_ctrl = control;
     lib.SSL_CTX_free(ctx);
     BIO *in = SSL_get_rbio(peer.ssl), *out = SSL_get_wbio(peer.ssl);
     assert(in && out && ((in == out) == shared));
@@ -50,9 +61,10 @@ static void exercise(int shared) {
 
 int main(void) {
     assert(!pthread_once(&once, load) && loaded && set_bio_read);
-    exercise(1);
+    exercise(1, 0);
+    exercise(0, 1);
     // Force the two-object setup path on the same test process.
     set_bio_read = NULL;
-    exercise(0);
+    exercise(0, 0);
     puts("Duplex and separate BIO ownership, retry direction and half-close passed");
 }

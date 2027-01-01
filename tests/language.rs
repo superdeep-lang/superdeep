@@ -4229,6 +4229,21 @@ fn step22_wasm_compute_parity() {
     }
 }
 
+#[cfg(target_os = "linux")]
+#[test]
+fn tls_bio_setup_preserves_shared_context() {
+    let tmp = Project::new("");
+    let exe = tmp.0.join("bio");
+    ok(Command::new("clang")
+        .args(["-std=c11", "-Wall", "-Wextra", "-Werror", "tests/step79.c"])
+        .args(["-l:libssl.so.3", "-l:libcrypto.so.3"])
+        .args(["-ldl", "-pthread", "-o"])
+        .arg(&exe)
+        .output()
+        .unwrap());
+    ok(Command::new(exe).output().unwrap());
+}
+
 #[test]
 fn step23_crypto_tls_http() {
     let tmp = Project::new("");
