@@ -32,8 +32,8 @@
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=FMCvf5yif0A">
-    <img src="https://i.ytimg.com/vi/FMCvf5yif0A/hqdefault.jpg" width="480" alt="Watch the Superdeep launch film on YouTube"><br>
-    <strong>Introducing Superdeep | Compiling Fast and Deep</strong>
+    <img src="https://i.ytimg.com/vi/FMCvf5yif0A/maxresdefault.jpg" width="100%" alt="Introducing Superdeep | Compiling Fast and Deep. Watch the launch film on YouTube."><br>
+    <strong>▶ Watch on YouTube · 1:40</strong>
   </a>
 </p>
 
