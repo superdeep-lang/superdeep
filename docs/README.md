@@ -15,7 +15,7 @@ offline with the source tree and the [required tools](../INSTALL.md).
 | --- | --- | --- |
 | 1 | [Install the compiler](../README.md#1-install-the-compiler) | Run the greeting and check your installation. |
 | 2 | [Generate a tool](../README.md#2-generate-a-tool) | Call a typed function and inspect its JSON result. |
-| 3 | [Verify the contract and run the tests](../README.md#3-verify-the-contract-and-run-the-tests) | See how a proof and a test check different properties. |
+| 3 | [Verify the contract and run the tests](../README.md#3-verify-the-contract-and-run-the-tests) | See [why returning zero passes the proof but fails the test](proof-vs-test.md). |
 
 ## Build software for agents
 

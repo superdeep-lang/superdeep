@@ -28,6 +28,19 @@
 > Do not use in production or with sensitive data. Treat Superdeep’s TLS
 > integration and cryptographic code as unaudited. [Security guidance](SECURITY.md)
 
+## Official launch film
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=FMCvf5yif0A">
+    <img src="https://i.ytimg.com/vi/FMCvf5yif0A/hqdefault.jpg" width="480" alt="Watch the Superdeep launch film on YouTube"><br>
+    <strong>Introducing Superdeep | Compiling Fast and Deep</strong>
+  </a>
+</p>
+
+How can `quota(30)` return zero and still pass verification?
+[Watch the repair at 0:36](https://www.youtube.com/watch?v=FMCvf5yif0A&t=36s),
+then run the example in [Proof versus testing](docs/proof-vs-test.md).
+
 ## One function, three interfaces
 
 Write a typed function in Superdeep. The compiler turns it into a **CLI command**,
