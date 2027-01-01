@@ -9,7 +9,7 @@ import tempfile
 
 sd = Path(sys.argv[1]).resolve()
 commands = json.loads(sp.check_output([sd, "describe", "--json"]))["machine_commands"]
-assert len(commands) == len(set(commands)) == 8
+assert len(commands) == len(set(commands)) == 9 and "doctor" in commands
 
 
 def blocked(root, command, sig):
@@ -26,7 +26,8 @@ def blocked(root, command, sig):
                 break
         assert size >= 4096
         os.set_blocking(writer, True)
-        with sp.Popen([sd, command, "main.sd", "--json"], cwd=root, start_new_session=True,
+        args = [] if command == "doctor" else ["main.sd"]
+        with sp.Popen([sd, command, *args, "--json"], cwd=root, start_new_session=True,
                       stdout=writer, stderr=sp.PIPE) as process:
             try:
                 try:

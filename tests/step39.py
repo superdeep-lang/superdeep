@@ -25,8 +25,11 @@ with tempfile.TemporaryDirectory() as folder:
     assert meta["version"] == "0.1.0-alpha.1"
     assert len(meta["compiler_id"]) == 64
     commands = set(meta["machine_commands"])
-    assert commands == {"check", "verify", "build", "test", "bench", "describe", "explain", "qa"}
+    assert commands == {"check", "verify", "build", "test", "bench", "describe", "explain", "qa", "doctor"}
     assert commands <= set(meta["commands"])
+    assert "game" in meta["commands"]
+    probe = run("doctor")
+    assert probe["ok"] and probe["compiler_id"] == meta["compiler_id"]
     for name in sorted(commands):
         run(name, "missing.sd", code=2 if name == "qa" else 1)
     path = root / "main.sd"

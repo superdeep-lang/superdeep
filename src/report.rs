@@ -213,7 +213,7 @@ impl Loader {
             }
         }
         println!(
-            r#"{{{},"language":"Superdeep","extension":".sd","commands":["check","verify","run","test","qa","bench","build","sdir","ir","asm","explain","describe","bind","fmt","init","tools","guide","lsp","fetch","lock"],"machine_commands":["build","check","verify","test","bench","qa","explain","describe"],"workers":{{"default":10,"min":1,"max":32}},"declarations":[{}]}}"#,
+            r#"{{{},"language":"Superdeep","extension":".sd","commands":["check","verify","run","test","qa","bench","build","sdir","ir","asm","explain","describe","bind","fmt","doctor","init","game","tools","guide","lsp","fetch","lock"],"machine_commands":["build","check","verify","test","bench","qa","explain","describe","doctor"],"workers":{{"default":10,"min":1,"max":32}},"declarations":[{}]}}"#,
             header("describe"),
             declarations.join(",")
         );
