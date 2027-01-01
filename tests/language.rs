@@ -4979,3 +4979,72 @@ fn step45_https_batch_budget_and_reuse() {
         .output()
         .unwrap());
 }
+
+#[test]
+fn onboarding_checks_real_compilation_and_reports_missing_tools() {
+    let p = Project::new("fn main() {}");
+    for binary in [COMPILER, env!("CARGO_BIN_EXE_superdeep")] {
+        let run = |args: &[&str]| {
+            Command::new(binary)
+                .current_dir(&p.0)
+                .args(args)
+                .output()
+                .unwrap()
+        };
+        let report = ok(run(&["doctor", "--game", "--json"]));
+        assert!(
+            report.contains("\"kind\":\"doctor\"")
+                && report.contains("\"name\":\"native\",\"ok\":true")
+                && report.contains("\"name\":\"wasm32\",\"ok\":true")
+        );
+        let bad = Command::new(binary)
+            .args(["doctor", "--json"])
+            .env("PATH", &p.0)
+            .current_dir(&p.0)
+            .output()
+            .unwrap();
+        assert!(!bad.status.success());
+        let diagnostic = String::from_utf8(bad.stdout).unwrap();
+        assert!(diagnostic.contains("\"ok\":false") && diagnostic.contains("Clang"));
+        assert!(!run(&["doctor", "--game", "--game"]).status.success());
+        let skill = ok(run(&["guide", "skill"]));
+        assert!(skill.contains(env!("CARGO_PKG_VERSION")) && !skill.contains("@VERSION@"));
+    }
+}
+
+#[test]
+fn game_starter_rebuilds_and_preserves_edits_and_failures() {
+    let p = Project::new("fn main() {}");
+    let run = |args: &[&str]| {
+        Command::new(COMPILER)
+            .current_dir(&p.0)
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    assert!(!run(&["init", "--game", "--agent"]).status.success());
+    ok(run(&["init", "--game"]));
+    assert!(!run(&["init", "--game"]).status.success());
+    assert_eq!(
+        fs::read_to_string(p.0.join("AGENTS.md")).unwrap(),
+        ok(run(&["guide", "skill"]))
+    );
+    ok(run(&["game"]));
+    let page = p.0.join("play.html");
+    let source = p.0.join("orbit.sd");
+    let html = fs::read_to_string(&page).unwrap();
+    assert!(
+        html.contains("WebAssembly")
+            && !html.contains("@@WASM@@")
+            && !html.contains("@@BINDINGS@@")
+    );
+    let original = fs::read_to_string(&source).unwrap();
+    fs::write(&source, original.replace("score >= 6", "score >= 7")).unwrap();
+    assert!(!run(&["game"]).status.success());
+    assert_eq!(fs::read_to_string(&page).unwrap(), html);
+    fs::write(&source, original).unwrap();
+    ok(run(&["game"]));
+    fs::write(&page, "edited").unwrap();
+    assert!(!run(&["game"]).status.success());
+    assert_eq!(fs::read_to_string(&page).unwrap(), "edited");
+}

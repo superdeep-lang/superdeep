@@ -1,0 +1,78 @@
+// Orbit Shift. Lane 0 is high. A replay records the lane at each crossing.
+pub verified fn lane(star: int) -> int ensures(result == 0 or result == 1) {
+    if star == 1 or star == 2 or star == 4 or star == 7 { return 1 }
+    return 0
+}
+
+pub verified fn change(current: int) -> int
+ensures(result == 0 or result == 1) {
+    if current == 0 { return 1 }
+    return 0
+}
+
+// Count at most one point per crossing, with a hard ceiling of eight.
+pub verified fn collect(score: int, caught: bool) -> int
+ensures(result >= 0 and result <= 8) {
+    if score < 0 { return 0 }
+    if score >= 8 { return 8 }
+    if caught { return score + 1 }
+    return score
+}
+
+pub fn valid_level(level: str) -> bool {
+    if len(level) != 8 { return false }
+    for i in 0..8 {
+        if level[i] != 48 and level[i] != 49 { return false }
+    }
+    return true
+}
+pub fn target_lane(level: str, star: int) -> int {
+    if star < 0 or star >= len(level) or not valid_level(level) { return -1 }
+    return level[star] - 48
+}
+pub fn score_run(level: str, trace: str) -> int {
+    if not valid_level(level) { return -1 }
+    if len(trace) > 8 { return -1 }
+    var score = 0
+    for i in 0..len(trace) {
+        let choice = trace[i] - 48
+        if choice != 0 and choice != 1 { return -1 }
+        score = collect(score, choice == target_lane(level, i))
+    }
+    return score
+}
+
+pub fn replay(trace: str) -> int { return score_run("01101001", trace) }
+
+pub fn won(score: int) -> bool { return score >= 6 and score <= 8 }
+
+fn test_level() {
+    assert(score_run("00110011", "00110011") == 8)
+    assert(score_run("00110011", "11001100") == 0)
+    assert(score_run("0011001x", "00000000") == -1)
+    assert(score_run("0011001", "") == -1)
+    assert(target_lane("00110011", 8) == -1)
+    for i in 0..8 { assert(target_lane("01101001", i) == lane(i)) }
+}
+fn test_route() {
+    assert(replay("01101001") == 8)
+    assert(replay("10010110") == 0)
+    assert(replay("00000000") == 4)
+    assert(replay("01101000") == 7)
+    assert(replay("01100000") == 6)
+    assert(won(6) and not won(5))
+}
+fn test_bad_trace() {
+    assert(replay("011x") == -1)
+    assert(replay("011000010") == -1)
+}
+fn test_switch() {
+    assert(change(0) == 1 and change(1) == 0)
+    assert(collect(8, true) == 8 and collect(0, false) == 0)
+}
+fn main() {
+    test_level()
+    test_route()
+    test_bad_trace()
+    test_switch()
+}

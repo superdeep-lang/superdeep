@@ -3,6 +3,10 @@ name: superdeep
 description: Write, check, verify and accelerate native Superdeep .sd programs.
 ---
 
+For a standalone app, run `deep guide skill` for the matching short guide.
+Use `deep doctor --json` to check native builds or `deep doctor --game --json`
+to check native and WebAssembly builds together.
+
 ## Checking applications
 
 See [Project checks and services](../../docs/project-checks.md) for wide imports, the Web MCP example

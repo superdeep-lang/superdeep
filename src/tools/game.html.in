@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit Shift | Superdeep</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;background:#090910;font:15px -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}
+#field{overflow:hidden;position:relative;width:min(100vw,155dvh);aspect-ratio:1.55;isolation:isolate;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+header{display:flex;justify-content:space-between;align-items:center;position:absolute;left:5%;right:5%;top:7%;font:650 clamp(10px,1.8vw,20px) ui-monospace,monospace;letter-spacing:.11em;text-shadow:0 1px 5px #060219}
+#score{color:#ffdf84}#actions{position:absolute;bottom:7%;width:100%;display:flex;align-items:center;flex-direction:column;gap:1.6vw}
+#tip{font-weight:550;font-size:clamp(11px,2vw,20px);text-shadow:0 1px 7px black;letter-spacing:.01em}
+button{font:650 clamp(13px,2.4vw,24px) -apple-system,system-ui;color:#170e25;background:#fff8eb;border:0;border-radius:32px;padding:1.7vw 4.5vw;cursor:pointer;box-shadow:0 3px 30px #ffc5a43d}button:focus-visible{outline:3px solid #fd6;outline-offset:3px}button:hover{background:white}
+</style>
+<div id="field"><canvas width="1395" height="900" aria-label="A little spaceship flies along two lanes above a sunset."></canvas>
+<header>ORBIT SHIFT <span id="score" aria-live="polite">✦ 0 / 8</span></header>
+<div id="actions"><button id="start" disabled>Loading…</button><span id="tip">Collect 6 stars. Tap or press Space to switch lanes.</span></div></div>
+<script type="module">
+@@BINDINGS@@
+const api=await instantiate(new Uint8Array([@@WASM@@]));
+const $=q=>document.querySelector(q), root=$('#field'), score=$('#score'), btn=$('#start'), tip=$('#tip');
+const cvs=$('canvas'), c=cvs.getContext('2d'), W=1395,H=900;
+const background=document.createElement('canvas');background.width=W;background.height=H;
+const ctx=background.getContext('2d');
+let seed=4121;
+const rnd=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2;
+function glow(g,x,y,r,color){let v=g.createRadialGradient(x,y,0,x,y,r);v.addColorStop(0,color);v.addColorStop(1,'transparent');g.fillStyle=v;g.fillRect(x-r,y-r,r*2,r*2)}
+function grad(g,stops,a=0,b=H){let gr=g.createLinearGradient(0,a,0,b);for(let [p,s] of stops)gr.addColorStop(p,s);return gr}
+function path(g,pts,col){g.beginPath();for(let [x,y] of pts)g.lineTo(x,y);g.closePath();g.fillStyle=col;g.fill()}
+function line(g,x,y,xx,yy,col,w){g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+function spark(g,x,y,r,fill){const a=[];for(let i=0;i<8;i++){const f=i%2?.34:1;a.push([x+r*.82*f*Math.sin(i*tau/8),y+r*f*Math.cos(i*tau/8)])}path(g,a,fill)}
+function scenery(g){
+g.fillStyle=grad(g,[[0,'#090921'],[.23,'#231451'],[.48,'#6f3ea4'],[.69,'#ff986b'],[.748,'#ffcb7a'],[1,'#140a2b']]);g.fillRect(0,0,W,H);
+glow(g,910,470,540,'#f5369f96');glow(g,150,185,310,'#6334ce8c');
+for(let i=0;i<1400;i++){let x=W*rnd(),y=630*rnd(),r=rnd()**4*2.5+.45;g.fillStyle='rgba(249,233,255,'+(.18+rnd()*.72)+')';g.fillRect(x,y,r,r);if(r>2.83){spark(g,x,y,6,'#fffffacc');glow(g,x,y,24,'#dfd5ff77')}}
+g.save();g.translate(963,302);g.rotate(-.38);
+function rings(front){
+g.save();g.scale(1,.138);
+for(let i=0;i<230;i++){let r=274+178*rnd();g.beginPath();g.arc(0,0,r,front?0:Math.PI,front?Math.PI:tau);g.strokeStyle=(r>360&&r<371||r>405)?'#fd9b9d16':r>382?'#ffd29e49':'#ff8baf33';g.lineWidth=rnd()*2.7+.4;g.stroke()}g.restore()}
+rings(false);g.beginPath();g.arc(0,0,224,0,tau);g.save();g.clip();
+let planet=g.createRadialGradient(-55,-75,22,-45,-70,307);['#211745','#582573','#b7428f','#ff8268','#ffdc7f'].forEach((h,i)=>planet.addColorStop([0,.52,.82,.97,1][i],h));g.fillStyle=planet;g.fillRect(-225,-225,450,450);
+for(let i=0;i<260;i++){const y=250-rnd()*500;g.strokeStyle=rnd()>.5?'#ff959220':'#2a115820';g.lineWidth=.1+rnd()**4*9;g.beginPath();g.moveTo(-240,y);g.quadraticCurveTo(0,y+60,240,y);g.stroke()}
+g.restore();g.strokeStyle='#ffcbba7a';g.lineWidth=2;g.stroke();rings(true);g.restore();
+glow(g,1100,482,220,'#ffb56070');
+for(let i=0;i<3;i++){let x=[110,595,1270][i],y=[110,170,85][i];let s=g.createLinearGradient(x,y,x-120,y+58);s.addColorStop(0,'#fff6da00');s.addColorStop(1,'#fff6da');line(g,x,y,x-120,y+58,s,2)}
+for(let i=0;i<46;i++){let x=rnd()*W,y=rnd()*176+460;path(g,[[x-100,y],[x+200,y-rnd()*9],[x+48,y+2]],'#ffb89d2c')}
+for(let k=0;k<5;k++){let a=[[0,H]],e=rnd()*7;
+for(let x=-10;x<W+25;x+=9){let t=630+49*k+Math.cos(x/85+e)*33+Math.cos(x/36+e*2)*11-70*Math.cos(x/200+e)-rnd()*13;
+a.push([x,t])}a.push([W,H]);path(g,a,['#a63e70a6','#642763dc','#36194e','#211339','#0f0c22'][k])}
+g.fillStyle=grad(g,[[0,'#07071b00'],[1,'#090919db']],650,900);g.fillRect(0,650,W,250)
+}
+scenery(ctx);
+let level='01101001';
+let flying=false,lane=0,trace='',time=0,shipY=347,slot=0,burst=[],last=0,raf=0;
+const Y=i=>i?516:347,rate=1.32,first=1.72,shipX=263,speed=318;
+const value=()=>Number(api.score_run(level,trace));
+function ship(y,t){
+ c.save();c.translate(shipX,y);c.rotate(Math.max(-.23,Math.min(.23,(Y(lane)-shipY)*.004)));glow(c,-42,0,105,'#51e8ffad');
+ path(c,[[-44,-11],[-148-Math.cos(t*82)*12,0],[-44,11]],'#5ce9ff');path(c,[[-40,-6],[-112,0],[-40,6]],'white');
+ path(c,[[-55,-47],[63,0],[-55,47],[-33,0]],'#f3f7ff');path(c,[[-33,0],[63,0],[-55,47]],'#a794f4');path(c,[[-44,0],[-72,21],[13,0],[-72,-21]],'#ff5e50');path(c,[[-26,-9],[30,0],[-26,9]],'#3c1f6e');c.restore();
+}
+function draw(t){
+ c.drawImage(background,0,0);
+ for(const y of [347,516]){
+   line(c,0,y,W,y,'#2e123b33',54);line(c,0,y,W,y,'#f9e6ff35',3);
+   for(let x=-((t*speed)%76);x<W;x+=76)line(c,x,y,x+19,y,'#ffedfe88',3)
+ }
+ let now=flying?time:(trace.length===8?time:.56);
+ for(let i=slot;i<8;i++){let x=shipX+(first+i*rate-now)*speed;if(x>W+90)break;let y=Y(Number(api.target_lane(level,i)));
+ glow(c,x,y,93,'#ffae14b0');glow(c,x,y,61,'#ffcb3299');spark(c,x,y,47,'#ffae26');spark(c,x,y,39,'#ffef9d');spark(c,x,y,24,'white')}
+ for(let b of burst){let dt=t-b.t;if(dt<0||dt>.68)continue;c.globalAlpha=1-dt/.68;for(let i=0;i<16;i++){let r=dt*160+15,a=i*2.4;spark(c,shipX+r*Math.cos(a),b.y+r*Math.sin(a),6+2*Math.cos(i),'#fff2af')}c.globalAlpha=1}
+ ship(shipY,t);
+}
+function frame(stamp){
+ let dt=Math.min(.08,Math.max(0,(stamp-last)/1000));last=stamp;
+ if(!document.hidden)time+=dt;
+ shipY+=(Y(lane)-shipY)*(1-Math.exp(-dt*30));
+ if(time>=first+slot*rate && slot<8){
+   const before=value();trace+=String(lane);slot++;
+   if(value()>before)burst.push({t:time,y:Y(lane)});
+   score.textContent='✦ '+value()+' / 8';
+ }
+ draw(time);
+ if(slot===8){
+   flying=false;btn.hidden=false;btn.textContent='Play again';
+   tip.textContent=(api.won(value())?'You did it! ':'Try for six. ')+value()+' stars collected.';
+   if(parent!==window)parent.postMessage({type:'orbit-run',trace,level},'*');
+ }else raf=requestAnimationFrame(frame);
+}
+function act(){
+ if(flying){lane=Number(api.change(lane));return}
+ flying=true;trace='';time=0;slot=0;lane=0;shipY=Y(0);burst=[];btn.hidden=true;score.textContent='✦ 0 / 8';
+ tip.textContent='Tap or press Space to switch lanes';last=performance.now();raf=requestAnimationFrame(frame)
+}
+window.addEventListener('message',e=>{
+ if(parent===window||e.source!==parent||e.data?.type!=='load-level'||typeof e.data.level!=='string'||e.data.level.length!==8||!api.valid_level(e.data.level))return;
+ level=e.data.level;cancelAnimationFrame(raf);flying=false;lane=0;trace='';time=0;slot=0;burst=[];shipY=Y(0);
+ btn.hidden=false;btn.textContent='▶  Play';score.textContent='✦ 0 / 8';tip.textContent='New level ready. Tap or press Space to switch lanes.';draw(0);
+});
+root.addEventListener('click',act);window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)act()}});btn.textContent='▶  Play';btn.disabled=false;draw(0);
+</script></html>

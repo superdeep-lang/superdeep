@@ -12,6 +12,7 @@ mod lsp;
 mod modules;
 mod native;
 mod numeric;
+mod onboarding;
 mod package;
 mod pipeline;
 mod project;
@@ -629,9 +630,11 @@ const HELP: &str = concat!(
   deep (alias: superdeep)
 
   deep lsp
-  deep init [DIR] [--agent]
+  deep doctor [--game] [--json]
+  deep init [DIR] [--agent|--game]
+  deep game
   deep tools [tools.sd] [--gateway] [--check]
-  deep guide [list|agent|tools|mcp|a2a|loop|gateway|repair]
+  deep guide [list|skill|agent|tools|mcp|a2a|loop|gateway|repair]
   deep fetch
   deep lock
   deep fmt FILE.sd [--check]
@@ -688,13 +691,18 @@ fn driver_inner(
             println!("deep {}", env!("CARGO_PKG_VERSION"));
             return Ok(0);
         }
+        "doctor" => return onboarding::doctor(args.collect()),
+        "game" if args.next().is_none() => return onboarding::game(),
         "qa" => return qa::run(args),
         "lsp" if args.next().is_none() => return lsp::serve().map_err(|e| e.to_string()),
         "fetch" | "lock" if args.next().is_none() => return package::command(&action),
         "tools" => return tools::generate(args.collect()),
         "guide" => return tools::guide(args.collect()),
         "init" => {
-            if env::args().skip(2).any(|s| s == "--agent") {
+            if env::args()
+                .skip(2)
+                .any(|s| matches!(s.as_str(), "--agent" | "--game"))
+            {
                 return tools::init(args.collect());
             }
             let path = args.next().unwrap_or_else(|| ".".into());
@@ -1262,7 +1270,17 @@ pub fn run_cli() {
     }
     let json = matches!(
         env::args().nth(1).as_deref(),
-        Some("build" | "qa" | "bench" | "test" | "describe" | "explain" | "check" | "verify")
+        Some(
+            "doctor"
+                | "build"
+                | "qa"
+                | "bench"
+                | "test"
+                | "describe"
+                | "explain"
+                | "check"
+                | "verify"
+        )
     ) && env::args().skip(2).any(|s| s == "--json");
     let mut loader = Loader::default();
     if json

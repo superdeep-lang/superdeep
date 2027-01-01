@@ -11,12 +11,22 @@
 </p>
 
 <p align="center">
+  <a href="https://superdeep-lang.org/">Website</a> &nbsp;·&nbsp;
   <a href="#quick-start"><strong>Get started</strong></a> &nbsp;·&nbsp;
   <a href="docs/README.md">Documentation</a> &nbsp;·&nbsp;
   <a href="examples/">Examples</a> &nbsp;·&nbsp;
   <a href="docs/agent-tools.md">Agent tools</a> &nbsp;·&nbsp;
-  <a href="docs/qa.md">Verification &amp; QA</a>
+  <a href="docs/qa.md">Verification &amp; QA</a> &nbsp;·&nbsp;
+  <a href="https://superdeep-lang.org/benchmarks/">Benchmarks</a>
 </p>
+
+> **Experimental alpha · 0.1.0-alpha.1 · Apple Silicon macOS**
+>
+> Linux x86-64 is available for source experiments only. Validation is
+> incomplete and there is no supported Linux kit for this alpha.
+>
+> Do not use in production or with sensitive data. Treat Superdeep’s TLS
+> integration and cryptographic code as unaudited. [Security guidance](SECURITY.md)
 
 ## One function, three interfaces
 
@@ -38,16 +48,27 @@ The `ensures` clause gives the compiler a precise claim to check. For every
 integer input, the result must be between 0 and 100. An agent can read the
 proof report as JSON and see which obligations remain open.
 
+[Try three proposed fixes](https://superdeep-lang.org/#repair-lab) · [Call the tool in your browser](https://superdeep-lang.org/tools/#quota)
+
 ## Quick start
 
-**Alpha 0.1.0-alpha.1** · Apple Silicon macOS and Linux x86-64 · [Installation guide](INSTALL.md)
+**[Build with your agent](https://superdeep-lang.org/build/)** · Play Orbit
+Shift, change a rule or turn a function into a tool. Take the prompt to
+your coding agent. For an offline start, use a [local kit](INSTALL.md#local-kits)
+or follow the source setup below.
 
 ### 1. Install the compiler
 
-Start in the repository root with Rust 1.89 or newer, Cargo and Clang.
-The installer builds both `deep` and `superdeep` offline.
+[Follow the installation guide](https://superdeep-lang.org/start/) or build
+from source on Apple Silicon macOS. You’ll need Rust 1.89
+or newer, Cargo, Clang and the [platform prerequisites](INSTALL.md).
+
+From a fresh terminal, clone the source. If you already have a checkout,
+start in its root and skip the first two commands.
 
 ```sh
+git clone --branch v0.1.0-alpha.1 https://github.com/superdeep-lang/superdeep.git
+cd superdeep
 scripts/install.sh --prefix "$PWD/build/tools"
 export PATH="$PWD/build/tools/bin:$PATH"
 deep run examples/hello.sd -- Superdeep
@@ -96,6 +117,19 @@ deep qa tests/step24.sd --exact test_retry --require-event lost-response --json
 | [Replay a failure](docs/replay.md) | Shrink a failing order to 50 items, repair it and catch a second bug in the full suite. |
 | [Evaluate a repair](docs/repair.md) | Protect the original tests, introduce mutations and measure how often an agent succeeds across trials. |
 | [Review an agent edit](docs/verified-edits.md) | Run a local verifier before applying a proposed change. |
+
+## Check the benchmarks
+
+[Explore 41 workloads](https://superdeep-lang.org/benchmarks/) comparing
+Superdeep and Blood 0.0.29 on one Apple M4 Max. Inspect both runs, download
+the paired samples or [recalculate the results](https://superdeep-lang.org/reproduce/)
+locally. The measured Superdeep [revision](https://github.com/superdeep-lang/superdeep/commit/5c3885c252290e1486ee57bdf52df207e15fab76)
+predates the new project starters. There are no Linux timings.
+
+Superdeep led on **19** workloads. **Blood led on 5** including inference,
+nested directory traversal, fresh and persistent HTTPS with eight clients,
+and the Bun particle workload. **15** were inconclusive and **2** were noisy.
+Results depend on the workload, hardware and exact build.
 
 ## Explore Superdeep
 

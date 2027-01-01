@@ -24,16 +24,20 @@ pub fn guide(args: Vec<String>) -> Result<i32, String> {
     if args.is_empty() || args == ["agent"] {
         print!("{GUIDE}");
     } else if args == ["list"] {
-        println!("agent tools mcp a2a loop gateway repair");
+        println!("agent tools mcp a2a loop gateway repair skill");
+    } else if args == ["skill"] {
+        print!("{}", crate::onboarding::skill());
     } else if let [name] = &args[..] {
         let section = GUIDE
             .split("\n## ")
             .skip(1)
             .find(|s| s.starts_with(&format!("{name}\n")))
-            .ok_or("expected agent, tools, mcp, a2a, loop, gateway or repair")?;
+            .ok_or("expected skill, agent, tools, mcp, a2a, loop, gateway or repair")?;
         println!("{section}");
     } else {
-        return Err("usage: deep guide [list|agent|tools|mcp|a2a|loop|gateway|repair]".into());
+        return Err(
+            "usage: deep guide [list|skill|agent|tools|mcp|a2a|loop|gateway|repair]".into(),
+        );
     }
     Ok(0)
 }
@@ -259,29 +263,60 @@ fn create(path: &Path, data: &str) -> Result<(), String> {
 }
 
 pub fn init(args: Vec<String>) -> Result<i32, String> {
-    let paths: Vec<_> = args.iter().filter(|v| *v != "--agent").collect();
+    let game = args.iter().any(|arg| arg == "--game");
+    let mode = if game { "--game" } else { "--agent" };
+    let paths: Vec<_> = args.iter().filter(|v| *v != mode).collect();
     if paths.len() > 1
         || args.len() != paths.len() + 1
         || paths.first().is_some_and(|v| v.starts_with('-'))
     {
-        return Err("usage: deep init DIR --agent".into());
+        return Err("usage: deep init [DIR] --agent|--game".into());
     }
     let root = Path::new(paths.first().map(|v| v.as_str()).unwrap_or("."));
+    if game {
+        let skill = crate::onboarding::skill();
+        write_starter(
+            root,
+            &[
+                ("orbit.sd", include_str!("tools/orbit.in")),
+                ("game.html", include_str!("tools/game.html.in")),
+                ("AGENTS.md", &skill),
+                (".gitignore", "/play.html\n"),
+            ],
+        )?;
+        println!(
+            "Created {}. Run deep game in that folder, then open play.html.",
+            root.display()
+        );
+        return Ok(0);
+    }
     let main = render(START)?;
     let service = gateway();
+    write_starter(
+        root,
+        &[
+            (
+                "superdeep.toml",
+                "[project]\nname = \"agent\"\nentry = \"main.sd\"\nworkers = 10\nlib = false\n",
+            ),
+            ("tools.sd", START),
+            ("main.sd", &main),
+            ("gateway.py", &service),
+            ("AGENTS.md", GUIDE),
+            (".gitignore", "/.superdeep-jobs/\n/tool\n"),
+        ],
+    )?;
+    println!(
+        "Created {}. Run deep guide agent for the offline walkthrough.",
+        root.display()
+    );
+    Ok(0)
+}
+
+fn write_starter(root: &Path, files: &[(&str, &str)]) -> Result<(), String> {
     fs::create_dir_all(root).map_err(|e| e.to_string())?;
     let mut made = Vec::new();
-    for (name, content) in [
-        (
-            "superdeep.toml",
-            "[project]\nname = \"agent\"\nentry = \"main.sd\"\nworkers = 10\nlib = false\n",
-        ),
-        ("tools.sd", START),
-        ("main.sd", &main),
-        ("gateway.py", &service),
-        ("AGENTS.md", GUIDE),
-        (".gitignore", "/.superdeep-jobs/\n/tool\n"),
-    ] {
+    for &(name, content) in files {
         let path = root.join(name);
         if name == ".gitignore" && path.exists() {
             continue;
@@ -294,11 +329,7 @@ pub fn init(args: Vec<String>) -> Result<i32, String> {
         }
         made.push(path);
     }
-    println!(
-        "Created {}. Run deep guide agent for the offline walkthrough.",
-        root.display()
-    );
-    Ok(0)
+    Ok(())
 }
 
 pub fn generate(args: Vec<String>) -> Result<i32, String> {
