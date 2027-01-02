@@ -5048,3 +5048,614 @@ fn game_starter_rebuilds_and_preserves_edits_and_failures() {
     assert!(!run(&["game"]).status.success());
     assert_eq!(fs::read_to_string(&page).unwrap(), "edited");
 }
+
+fn run_with_cache(dir: &Path, cache: &Path, trace: bool, args: &[&str]) -> Output {
+    let mut cmd = Command::new(COMPILER);
+    cmd.current_dir(dir)
+        .args(args)
+        .env("TMPDIR", cache)
+        .env_remove("SDEEP_PHASE_TRACE");
+    if trace {
+        cmd.env("SDEEP_INCREMENTAL_TRACE", "1");
+    } else {
+        cmd.env_remove("SDEEP_INCREMENTAL_TRACE");
+    }
+    cmd.output().unwrap()
+}
+
+fn normalize_differential_json(args: &[&str], bytes: &[u8]) -> Vec<u8> {
+    if !args.contains(&"--json") {
+        return bytes.to_vec();
+    }
+    let key = match args.first().copied() {
+        Some("verify") => "\"reused_functions\":",
+        Some("test") => "\"duration_ns\":",
+        _ => return bytes.to_vec(),
+    };
+    let mut text = String::from_utf8_lossy(bytes).into_owned();
+    let mut search_from = 0;
+    while let Some(rel) = text[search_from..].find(key) {
+        let start = search_from + rel + key.len();
+        let end = text[start..]
+            .find(|c: char| !c.is_ascii_digit())
+            .map_or(text.len(), |n| start + n);
+        text.replace_range(start..end, "*");
+        search_from = start + 1;
+    }
+    text.into_bytes()
+}
+
+fn assert_cold_warm_match(dir: &Path, warm_cache: &Path, args: &[&str], expect_ok: bool) -> Output {
+    let cold_cache = env::temp_dir().join(format!(
+        "sdeep-cold-{}-{}",
+        std::process::id(),
+        ID.fetch_add(1, Ordering::SeqCst)
+    ));
+    fs::create_dir(&cold_cache).unwrap();
+    let warm = run_with_cache(dir, warm_cache, false, args);
+    let cold = run_with_cache(dir, &cold_cache, false, args);
+    let _ = fs::remove_dir_all(&cold_cache);
+    assert_eq!(
+        warm.status.success(),
+        expect_ok,
+        "warm status mismatch for {:?}\nstdout: {}\nstderr: {}",
+        args,
+        String::from_utf8_lossy(&warm.stdout),
+        stderr(&warm)
+    );
+    assert_eq!(
+        warm.status.code(),
+        cold.status.code(),
+        "warm vs cold exit code mismatch for {:?}",
+        args
+    );
+    assert_eq!(
+        normalize_differential_json(args, &warm.stdout),
+        normalize_differential_json(args, &cold.stdout),
+        "warm vs cold stdout mismatch for {:?}",
+        args
+    );
+    assert_eq!(
+        warm.stderr, cold.stderr,
+        "warm vs cold stderr mismatch for {:?}",
+        args
+    );
+    warm
+}
+
+#[test]
+fn phase1_single_file_stdlib_checked_cache_and_differential_invalidation() {
+    let p = Project::new(
+        r#"
+import std.flate
+import std.bytes
+
+verified fn clamp_byte(x: int) -> int
+    requires(x >= 0)
+    ensures(result >= 0 and result <= 255) {
+    if x > 255 { return 255 }
+    return x
+}
+
+fn main() {
+    var b = bytes.new(16)
+    b.push_str("alpha")
+    match flate.gunzip("bad") {
+        Err(msg) => { println(clamp_byte(len(msg)), b.as_str()) }
+        Ok(_) => { fail("unexpected gzip") }
+    }
+}
+"#,
+    );
+    let warm = p.0.join("warm-cache");
+    fs::create_dir(&warm).unwrap();
+
+    // Cold check misses checked cache for std.flate; warm check hits it.
+    let first = run_with_cache(&p.0, &warm, true, &["check", "main.sd"]);
+    assert!(first.status.success(), "{}", stderr(&first));
+    assert!(stderr(&first).contains("incremental checked miss std.flate"));
+    let second = run_with_cache(&p.0, &warm, true, &["check", "main.sd"]);
+    assert!(second.status.success(), "{}", stderr(&second));
+    assert!(stderr(&second).contains("incremental checked hit std.flate"));
+
+    // Leaf edit in main.sd still reuses cached std.flate and matches cold runs.
+    let edited = fs::read_to_string(p.0.join("main.sd"))
+        .unwrap()
+        .replace("\"alpha\"", "\"beta\"");
+    fs::write(p.0.join("main.sd"), &edited).unwrap();
+    let edit_trace = run_with_cache(&p.0, &warm, true, &["check", "main.sd"]);
+    assert!(edit_trace.status.success(), "{}", stderr(&edit_trace));
+    assert!(stderr(&edit_trace).contains("incremental checked hit std.flate"));
+    assert!(stderr(&edit_trace).contains("incremental checked miss "));
+    let verified = assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    let verified_text = String::from_utf8(verified.stdout).unwrap();
+    assert!(
+        !verified_text.contains("\"reused_functions\":0"),
+        "expected warm verify to reuse cached stdlib functions: {verified_text}"
+    );
+    assert_cold_warm_match(&p.0, &warm, &["explain", "main.sd", "--json"], true);
+    assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+
+    // Pull in a previously unused @on-demand std.flate function (flate.gzip),
+    // changing the embedded stdlib unit's live function set.
+    let on_demand = r#"
+import std.flate
+fn main() {
+    let gz = as_Ok(flate.gzip("hello-superdeep"))
+    match flate.gunzip(byte_string(gz)) {
+        Ok(raw) => { println(len(raw)) }
+        Err(msg) => { fail(msg) }
+    }
+}
+"#;
+    fs::write(p.0.join("main.sd"), on_demand).unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    // Second warm verify after priming the expanded @on-demand scope must reuse
+    // all embedded std.flate functions (including array-bearing ones) identically.
+    let expanded = assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    let expanded_text = String::from_utf8(expanded.stdout).unwrap();
+    assert!(
+        !expanded_text.contains("\"reused_functions\":0"),
+        "expected expanded @on-demand warm verify to reuse std.flate proofs: {expanded_text}"
+    );
+    assert_cold_warm_match(&p.0, &warm, &["explain", "main.sd", "--json"], true);
+    let out = assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+    assert_eq!(String::from_utf8(out.stdout).unwrap(), "15\n");
+
+    // Invalid programs (type error, ownership error, unproven contract with witness)
+    // must match cold diagnostics identically.
+    for (bad, action, flags) in [
+        (
+            "import std.flate\nfn main() { let n: int = \"bad\" }\n",
+            "check",
+            &["--json"][..],
+        ),
+        (
+            "import std.flate\nfn main() { var v = Vec[int]() let w = move(v) println(len(v)) }\n",
+            "check",
+            &["--json"][..],
+        ),
+        (
+            "import std.flate\nverified fn bad(x: int) -> int ensures(result >= 0) { return x }\nfn main() { println(bad(1)) }\n",
+            "verify",
+            &["--json"][..],
+        ),
+    ] {
+        fs::write(p.0.join("main.sd"), bad).unwrap();
+        let mut args = vec![action, "main.sd"];
+        args.extend_from_slice(flags);
+        let out = assert_cold_warm_match(&p.0, &warm, &args, false);
+        if action == "verify" {
+            let text = String::from_utf8(out.stdout).unwrap();
+            assert!(
+                text.contains("\"discharged\":false") && text.contains("\"counterexample\":{"),
+                "{text}"
+            );
+        }
+    }
+}
+
+#[test]
+fn phase1_native_fallback_reuses_frontend_and_handles_compact_restart() {
+    // Part A: single-file app with std.bytes + control flow/SSA + f32 print fallback
+    // must reuse the frontend in place, preserve --strict-native rejection, and match LLVM.
+    let p = Project::new(
+        r#"
+import std.bytes
+fn compute(n: int, inout acc: int) -> str {
+    var b = bytes.new(16)
+    b.push_str("sum:")
+    var i = 0
+    while i < n {
+        if i % 2 == 0 {
+            acc += i
+            b.push_str("e")
+        } else {
+            acc += 1
+            b.push_str("o")
+        }
+        i += 1
+    }
+    return b.as_str()
+}
+fn test_fallback_case() {
+    var total = 0
+    assert(compute(6, inout total) == "sum:eoeoeo" and total == 9)
+}
+fn main() {
+    var total = 0
+    let label = compute(6, inout total)
+    println(label, total, len(label), f32(1.5))
+}
+"#,
+    );
+    let warm = p.0.join("warm-cache");
+    fs::create_dir(&warm).unwrap();
+
+    // Strict native must still reject the fallback construct.
+    let strict = run_with_cache(
+        &p.0,
+        &warm,
+        false,
+        &[
+            "build",
+            "main.sd",
+            "--fast",
+            "--strict-native",
+            "-o",
+            "strict_out",
+        ],
+    );
+    assert!(!strict.status.success());
+    assert!(stderr(&strict).contains("strict native"));
+
+    // Fast build falls back to LLVM while reusing the frontend in place.
+    let first = run_with_cache(
+        &p.0,
+        &warm,
+        true,
+        &["build", "main.sd", "--fast", "--json", "-o", "app_fast"],
+    );
+    assert!(first.status.success(), "{}", stderr(&first));
+    let log1 = stderr(&first);
+    assert!(log1.contains("native fallback to LLVM:"), "{log1}");
+    assert!(log1.contains("native fallback reused frontend"), "{log1}");
+    let parse_lines = log1
+        .lines()
+        .filter(|l| l.starts_with("incremental parse "))
+        .count();
+    let warm_build = run_with_cache(
+        &p.0,
+        &warm,
+        true,
+        &["build", "main.sd", "--fast", "--json", "-o", "app_fast"],
+    );
+    assert!(warm_build.status.success(), "{}", stderr(&warm_build));
+    let log2 = stderr(&warm_build);
+    assert!(log2.contains("native fallback reused frontend"), "{log2}");
+    let parse_lines_warm = log2
+        .lines()
+        .filter(|l| l.starts_with("incremental parse "))
+        .count();
+    assert_eq!(parse_lines, parse_lines_warm, "{log1}\n---\n{log2}");
+    let report = String::from_utf8(warm_build.stdout).unwrap();
+    assert!(
+        report.contains("\"backend\":\"llvm\"")
+            && report.contains("\"profile\":\"fast\"")
+            && !report.contains("\"fallback\":null"),
+        "{report}"
+    );
+    let fast_out = ok(Command::new(p.0.join("app_fast")).output().unwrap());
+    let llvm_out = ok(run_with_cache(
+        &p.0,
+        &warm,
+        false,
+        &["run", "main.sd", "--backend=llvm"],
+    ));
+    let rel_out = ok(run_with_cache(
+        &p.0,
+        &warm,
+        false,
+        &["run", "main.sd", "--release"],
+    ));
+    assert_eq!(fast_out, "sum:eoeoeo 9 10 1.5\n");
+    assert_eq!(fast_out, llvm_out);
+    assert_eq!(fast_out, rel_out);
+    assert_cold_warm_match(
+        &p.0,
+        &warm,
+        &[
+            "test", "main.sd", "--fast", "--filter", "fallback", "--json",
+        ],
+        true,
+    );
+
+    // Part B: multi-file plain-int graph with populated compact/native object caches
+    // MUST restart the frontend when an edited leaf triggers native fallback so LLVM
+    // receives full bodies for unchanged compact modules.
+    let q = Project::new("import mid\nfn main() { println(mid.call_leaf(10)) }\n");
+    fs::write(
+        q.0.join("mid.sd"),
+        "import leaf\npub fn call_leaf(x: int) -> int { return leaf.bump(x) + 100 }\n",
+    )
+    .unwrap();
+    fs::write(
+        q.0.join("leaf.sd"),
+        "pub fn bump(x: int) -> int { return x + 5 }\n",
+    )
+    .unwrap();
+    let qcache = q.0.join("cache");
+    fs::create_dir(&qcache).unwrap();
+    // Populate surface + native object cache across all 3 modules.
+    let prime = run_with_cache(
+        &q.0,
+        &qcache,
+        false,
+        &[
+            "build",
+            "main.sd",
+            "--fast",
+            "--strict-native",
+            "-o",
+            "native_ok",
+        ],
+    );
+    assert!(prime.status.success(), "{}", stderr(&prime));
+    assert_eq!(
+        ok(Command::new(q.0.join("native_ok")).output().unwrap()),
+        "115\n"
+    );
+
+    // Edit leaf.sd to trigger LLVM fallback while main.sd and mid.sd stay compact + cached.
+    fs::write(
+        q.0.join("leaf.sd"),
+        "pub fn bump(x: int) -> int { println(f32(2.5)) return x + 7 }\n",
+    )
+    .unwrap();
+    let fb = run_with_cache(
+        &q.0,
+        &qcache,
+        true,
+        &["build", "main.sd", "--fast", "--json", "-o", "compact_fb"],
+    );
+    assert!(fb.status.success(), "{}", stderr(&fb));
+    let fb_log = stderr(&fb);
+    assert!(fb_log.contains("native fallback to LLVM:"), "{fb_log}");
+    assert!(
+        fb_log.contains("native fallback restarted frontend"),
+        "{fb_log}"
+    );
+    assert_eq!(
+        ok(Command::new(q.0.join("compact_fb")).output().unwrap()),
+        "2.5\n117\n"
+    );
+    assert_eq!(
+        ok(run_with_cache(
+            &q.0,
+            &qcache,
+            false,
+            &["run", "main.sd", "--release"]
+        )),
+        "2.5\n117\n"
+    );
+}
+
+#[test]
+fn phase1_differential_dependency_edits_and_changed_contracts() {
+    let p = Project::new(
+        r#"
+import mid
+import std.bytes
+verified fn main() {
+    var b = bytes.new(8)
+    b.push_str("ok")
+    println(mid.score(4), b.as_str())
+}
+"#,
+    );
+    let mid = p.0.join("mid.sd");
+    let leaf = p.0.join("leaf.sd");
+    fs::write(
+        &mid,
+        r#"
+import leaf
+pub verified fn score(n: int) -> int
+    requires(n >= 1 and n <= 1000)
+    ensures(result >= 2) {
+    let p = leaf.Positive(n)
+    if p.value == -999999 { return 2 }
+    return leaf.double(n)
+}
+"#,
+    )
+    .unwrap();
+    fs::write(
+        &leaf,
+        r#"
+pub struct Positive { value: int invariant(value >= 1) }
+pub verified fn double(x: int) -> int
+    requires(x >= 1 and x <= 1000)
+    ensures(result >= 2 and result <= 1002) {
+    return x + 1
+}
+"#,
+    )
+    .unwrap();
+    let warm = p.0.join("warm-cache");
+    fs::create_dir(&warm).unwrap();
+
+    // Prime warm cache and verify cold == warm.
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    let out1 = assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+    assert_eq!(String::from_utf8(out1.stdout).unwrap(), "5 ok\n");
+
+    // 1. Dependency body edit (interface unchanged, runtime output changes).
+    fs::write(
+        &leaf,
+        r#"
+pub struct Positive { value: int invariant(value >= 1) }
+pub verified fn double(x: int) -> int
+    requires(x >= 1 and x <= 1000)
+    ensures(result >= 2 and result <= 1002) {
+    return x + 2
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    let out2 = assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+    assert_eq!(String::from_utf8(out2.stdout).unwrap(), "6 ok\n");
+
+    // 2. Strengthened callee requires invalidates caller proof in mid.sd.
+    fs::write(
+        &leaf,
+        r#"
+pub struct Positive { value: int invariant(value >= 1) }
+pub verified fn double(x: int) -> int
+    requires(x >= 5 and x <= 1000)
+    ensures(result >= 2 and result <= 1002) {
+    return x + 2
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["check", "main.sd", "--json"], false);
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], false);
+
+    // 3. Weakened callee ensures invalidates caller ensures in mid.sd.
+    fs::write(
+        &leaf,
+        r#"
+pub struct Positive { value: int invariant(value >= 1) }
+pub verified fn double(x: int) -> int
+    requires(x >= 1 and x <= 1000)
+    ensures(result >= 0 and result <= 1002) {
+    return x
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], false);
+
+    // 4. Strengthened struct invariant invalidates construction in mid.sd.
+    fs::write(
+        &leaf,
+        r#"
+pub struct Positive { value: int invariant(value >= 10) }
+pub verified fn double(x: int) -> int
+    requires(x >= 1 and x <= 1000)
+    ensures(result >= 2 and result <= 1002) {
+    return x + 2
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], false);
+
+    // 5. Restore valid leaf, then introduce ownership error in mid.sd.
+    fs::write(
+        &leaf,
+        r#"
+pub struct Positive { value: int invariant(value >= 1) }
+pub verified fn double(x: int) -> int
+    requires(x >= 1 and x <= 1000)
+    ensures(result >= 2 and result <= 1002) {
+    return x + 2
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    let good_mid = fs::read_to_string(&mid).unwrap();
+    fs::write(
+        &mid,
+        r#"
+import leaf
+fn touch(inout a: int, b: int) -> int { a += b return a }
+pub verified fn score(n: int) -> int
+    requires(n >= 1 and n <= 1000)
+    ensures(result >= 2) {
+    var x = n
+    return leaf.double(touch(inout x, x))
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["check", "main.sd", "--json"], false);
+
+    // Restore mid.sd and confirm recovery matches cold.
+    fs::write(&mid, good_mid).unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+    assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+}
+
+#[test]
+fn phase1_differential_generic_instantiation_order_and_proof_invalidation() {
+    let p = Project::new(
+        r#"
+import helper
+import std.map
+
+verified fn use_pick(xs: [int]) -> int requires(len(xs) >= 1) {
+    let i = helper.pick_index(xs)
+    return xs[i]
+}
+
+fn main() {
+    let a = Option[int].Some(11)
+    let b = Option[str].Some("hi")
+    var m: Map[str, int] = Map()
+    map.put(inout m, as_Some(b), as_Some(a))
+    let xs = [10, 20, 30]
+    println(as_Some(map.get(m, "hi")), as_Some(helper.wrap(7)), use_pick(xs))
+}
+"#,
+    );
+    let helper = p.0.join("helper.sd");
+    fs::write(
+        &helper,
+        r#"
+pub fn wrap(x: int) -> Option[int] {
+    return Option[int].Some(x + 1)
+}
+pub verified fn pick_index(xs: [int]) -> int requires(len(xs) >= 1) {
+    return 0
+}
+"#,
+    )
+    .unwrap();
+    let warm = p.0.join("warm-cache");
+    fs::create_dir(&warm).unwrap();
+
+    // Order A: Option[int] instantiated before Option[str].
+    let a_out = assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+    assert_eq!(String::from_utf8(a_out.stdout).unwrap(), "11 8 10\n");
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+
+    // Order B: Reorder generic instantiations in main.sd (Result[str, int], Option[str]
+    // before Option[int]) while helper.sd stays untouched.
+    fs::write(
+        p.0.join("main.sd"),
+        r#"
+import helper
+import std.map
+
+verified fn use_pick(xs: [int]) -> int requires(len(xs) >= 1) {
+    let i = helper.pick_index(xs)
+    return xs[i]
+}
+
+fn main() {
+    let r: Result[str, int] = Result.Ok("ok")
+    let b = Option[str].Some(as_Ok(r))
+    let a = Option[int].Some(22)
+    var m: Map[str, int] = Map()
+    map.put(inout m, as_Some(b), as_Some(a))
+    let xs = [10, 20, 30]
+    println(as_Some(map.get(m, "ok")), as_Some(helper.wrap(9)), use_pick(xs))
+}
+"#,
+    )
+    .unwrap();
+    let b_out = assert_cold_warm_match(&p.0, &warm, &["run", "main.sd", "--fast"], true);
+    assert_eq!(String::from_utf8(b_out.stdout).unwrap(), "22 10 10\n");
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], true);
+
+    // Proof invalidation: edit helper.pick_index body (signature unchanged!) so its
+    // inferred return-index summary no longer guarantees 0 <= result < len(xs).
+    // main.sd is untouched and must fail verification on warm cache just like cold.
+    fs::write(
+        &helper,
+        r#"
+pub fn wrap(x: int) -> Option[int] {
+    return Option[int].Some(x + 1)
+}
+pub verified fn pick_index(xs: [int]) -> int requires(len(xs) >= 1) {
+    return 1
+}
+"#,
+    )
+    .unwrap();
+    assert_cold_warm_match(&p.0, &warm, &["check", "main.sd", "--json"], false);
+    assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], false);
+}

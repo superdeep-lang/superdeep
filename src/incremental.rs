@@ -255,10 +255,17 @@ pub fn parse(
 pub type Proofs = HashMap<usize, (Vec<Proof>, Vec<usize>)>;
 struct Unit {
     compact: bool,
+    embedded: bool,
+    reachable: Vec<usize>,
     offset: usize,
     key: String,
+    scope: String,
     saved: HashMap<String, Vec<u8>>,
     dirty: bool,
+    pub_array_int: bool,
+    total: usize,
+    restored: usize,
+    array_proofs: Vec<(usize, Vec<Proof>, Vec<usize>)>,
 }
 #[derive(Default)]
 pub struct Plan {
@@ -271,9 +278,17 @@ type Checked = (Vec<sdir::Value>, sdir::Block, Vec<String>);
 impl Plan {
     pub fn new(l: &Loader) -> Self {
         let mut plan = Self::default();
-        if !l.incremental || l.sources.iter().filter(|s| s.path.is_absolute()).count() < 2 {
+        // Activate checked caching whenever at least one non-prelude module
+        // (user file, package or std.*) is imported, keeping zero-import
+        // single-file checks free of cache I/O.
+        if !l.incremental || l.sources.len() < 3 {
             return plan;
         }
+        let prelude = l
+            .sources
+            .len()
+            .checked_sub(1)
+            .filter(|&i| !l.sources[i].path.is_absolute());
         for (i, (src, k)) in l
             .sources
             .iter()
@@ -284,6 +299,31 @@ impl Plan {
             })
             .enumerate()
         {
+            let mut reachable = vec![];
+            let mut embedded = !src.path.is_absolute();
+            if embedded {
+                let mut seen = vec![false; l.sources.len()];
+                let mut stack = vec![i];
+                if let Some(p) = prelude {
+                    stack.push(p);
+                }
+                while let Some(j) = stack.pop() {
+                    if std::mem::replace(&mut seen[j], true) {
+                        continue;
+                    }
+                    if l.sources[j].path.is_absolute() {
+                        embedded = false;
+                        break;
+                    }
+                    reachable.push(j);
+                    stack.extend(l.modules[j].imports.values().copied());
+                }
+                if embedded {
+                    reachable.sort_unstable();
+                } else {
+                    reachable.clear();
+                }
+            }
             let compact = l.compact.get(&i);
             let saved = compact.map(|s| s.contracts.clone()).or_else(|| {
                 read(&k).and_then(|b| {
@@ -299,10 +339,17 @@ impl Plan {
             trace("checked", saved.is_some(), &src.path);
             plan.units.push(Unit {
                 compact: compact.is_some(),
+                embedded,
+                reachable,
                 offset: src.offset,
                 key: k,
+                scope: String::new(),
                 dirty: saved.is_none(),
                 saved: saved.unwrap_or_default(),
+                pub_array_int: false,
+                total: 0,
+                restored: 0,
+                array_proofs: vec![],
             });
         }
         plan
@@ -327,11 +374,22 @@ impl Plan {
                 r.put(&mut w)
             }
         }
+        let mut live: Vec<Vec<&str>> = vec![vec![]; self.units.len()];
         for f in &p.functions {
             if !f.generics.is_empty() || f.name.starts_with('$') {
                 f.name.put(&mut w);
                 f.params.put(&mut w);
                 f.ret.put(&mut w);
+            }
+            let i = self.units.partition_point(|u| u.offset <= f.at) - 1;
+            live[i].push(f.name.as_str());
+            if f.public
+                && f.ret == syntax::Ty::Int
+                && f.params
+                    .iter()
+                    .any(|p| matches!(p.ty, syntax::Ty::Array(_)))
+            {
+                self.units[i].pub_array_int = true;
             }
         }
         if !p.dispatch.is_empty() {
@@ -340,20 +398,36 @@ impl Plan {
         if !w.buf.is_empty() {
             self.context = sha256(&w.buf);
         }
+        for u in &mut self.units {
+            if !u.embedded {
+                continue;
+            }
+            let mut sw = Encoder::new(0);
+            for &j in &u.reachable {
+                j.put(&mut sw);
+                live[j].len().put(&mut sw);
+                for name in &live[j] {
+                    name.len().put(&mut sw);
+                    sw.buf.extend_from_slice(name.as_bytes());
+                }
+            }
+            u.scope = sha256(&sw.buf);
+        }
     }
     // Resolve names and schedule template/closure instances before consulting
     // the cache. Their concrete names may change with instantiation order.
     pub fn restore(&mut self, f: &syntax::Function, first: usize, owner: usize) -> Option<Checked> {
-        if self.units.is_empty()
-            || !f.generics.is_empty()
-            || f.implements.is_some()
-            || f.name.starts_with('$')
-        {
+        if self.units.is_empty() {
             return None;
         }
         let i = self.units.partition_point(|u| u.offset <= f.at) - 1;
         let u = &mut self.units[i];
+        u.total += 1;
+        if !f.generics.is_empty() || f.implements.is_some() || f.name.starts_with('$') {
+            return None;
+        }
         if u.compact && f.requires.is_empty() && f.ensures.is_empty() {
+            u.restored += 1;
             self.proofs.insert(owner, (vec![], vec![]));
             return Some((
                 vec![],
@@ -364,6 +438,9 @@ impl Plan {
         let mut w = Encoder::new(u.offset);
         w.interface = true;
         self.context.put(&mut w);
+        if u.embedded {
+            u.scope.put(&mut w);
+        }
         f.put(&mut w);
         let name = if u.compact {
             f.name.clone()
@@ -409,17 +486,38 @@ impl Plan {
             }
             *id += first;
         }
+        u.restored += 1;
         // Array lengths can be inferred by intersecting all callers or all
-        // return sites. Recompute such proofs against the live whole graph.
-        if !f
+        // return sites. User modules always recompute array proofs against the
+        // live whole graph; closed embedded stdlib modules may reuse their
+        // proofs only when every live function in the unit hits the same scope.
+        let has_array = f
             .params
             .iter()
             .any(|p| matches!(p.ty, syntax::Ty::Array(_)))
-            && !values.iter().any(|v| matches!(v.ty, syntax::Ty::Array(_)))
-        {
+            || values.iter().any(|v| matches!(v.ty, syntax::Ty::Array(_)));
+        if !has_array {
             self.proofs.insert(owner, (proofs, marks));
+        } else if u.embedded && !u.pub_array_int {
+            u.array_proofs.push((owner, proofs, marks));
         }
         Some((values, block, names))
+    }
+    pub fn finish_restore(&mut self) {
+        let no_outputs: Vec<bool> = self.units.iter().map(|u| !u.pub_array_int).collect();
+        for u in &mut self.units {
+            if u.embedded
+                && !u.dirty
+                && u.restored == u.total
+                && u.reachable.iter().all(|&j| no_outputs[j])
+            {
+                for (owner, proofs, marks) in std::mem::take(&mut u.array_proofs) {
+                    self.proofs.insert(owner, (proofs, marks));
+                }
+            } else {
+                u.array_proofs.clear();
+            }
+        }
     }
     pub fn save(&self, m: &sdir::Module) {
         if !self.units.iter().any(|u| u.dirty) {
@@ -862,8 +960,14 @@ pub fn validate(l: &mut Loader) -> Result<(), String> {
     Ok(())
 }
 impl Plan {
+    pub fn has_compact(&self) -> bool {
+        self.units.iter().any(|u| u.compact)
+    }
     pub fn commit(&self, l: &Loader, m: &sdir::Module) {
-        if self.units.is_empty() || !local_layouts(m) {
+        if self.units.is_empty()
+            || l.sources.iter().filter(|s| s.path.is_absolute()).count() < 2
+            || !local_layouts(m)
+        {
             return;
         }
         for (i, u) in self.units.iter().enumerate() {

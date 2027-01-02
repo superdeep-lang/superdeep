@@ -911,8 +911,9 @@ fn driver_inner(
     if (strict || backend == Some(true)) && (wasm || library) {
         return Err("native backend requires a host executable".into());
     }
-    let direct =
+    let mut direct =
         fast && fallback.is_none() && !library && !wasm && !bench && backend != Some(false);
+    let mut fallback = fallback;
     if direct && loader.incremental {
         loader.native_workers = Some(workers)
     }
@@ -931,6 +932,7 @@ fn driver_inner(
         incremental::trim_callers(loader);
     }
     let objects = std::mem::take(&mut loader.native_objects);
+    let had_native_objects = !objects.is_empty();
     let exports = library
         .then(|| abi::entry_points(&loader.modules[0].program, wasm))
         .transpose()
@@ -979,7 +981,7 @@ fn driver_inner(
             return Err(format!("no {prefix} functions found"));
         }
     }
-    let module = sdir::lower_for(
+    let mut module = sdir::lower_for(
         &p,
         checked,
         pipeline && !loader.quick,
@@ -1127,11 +1129,27 @@ fn driver_inner(
             Err(reason) if strict => return Err(format!("strict native: {reason}")),
             Err(reason) => {
                 native::trace(format_args!("fallback to LLVM: {reason}"));
-                drop(module);
-                drop(p);
-                drop(plan);
-                *loader = Loader::default();
-                return driver_inner(json, loader, None, Some(reason.to_string()));
+                if loader.compact.is_empty()
+                    && !plan.has_compact()
+                    && !had_native_objects
+                    && !pipeline
+                {
+                    // Every module holds full checked bodies and --fast already
+                    // disabled pipeline passes; promote SDIR to SSA in place.
+                    native::trace("fallback reused frontend");
+                    loader.native_workers = None;
+                    ssa::promote(&mut module);
+                    direct = false;
+                    fallback = Some(reason);
+                    None
+                } else {
+                    native::trace("fallback restarted frontend");
+                    drop(module);
+                    drop(p);
+                    drop(plan);
+                    *loader = Loader::default();
+                    return driver_inner(json, loader, None, Some(reason));
+                }
             }
         }
     } else {

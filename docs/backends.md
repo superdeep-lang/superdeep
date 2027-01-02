@@ -22,10 +22,12 @@ and fail on unsupported inputs. Strict mode also rejects `--release`,
 
 The ordinary debug path and `--release` use LLVM. The reference path
 continues to handle QA execution, benchmarking through `deep bench`,
-exports, Wasm and the sanitizer suite. When an operation is unsupported
-in permissive development mode, the compiler restarts the whole program
-on LLVM with a fresh loader. This avoids mixing incompatible value
-representations. A failed linker reports an error.
+exports, Wasm and the sanitizer suite. If direct selection encounters an
+unsupported operation in permissive mode, LLVM compiles the whole program.
+The compiler reuses the checked bodies when all are available and the
+pipeline is disabled. If it used compact summaries or cached native
+objects, or the pipeline is enabled, it reloads the program first.
+A failed linker reports an error.
 
 Trace messages on stderr identify interface and object hits by source,
 the selected object format and any fallback reason. Phase tracing reports
@@ -40,6 +42,9 @@ CLI startup, test execution and some teardown are outside the timers.
   A surface contains declarations, qualified arity checks and a compact
   projection of the typed predicates, including old-value bindings. The
   projection renumbers SDIR operands and excludes executable bodies.
+- A single source file that imports a standard module can reuse checked
+  functions and their proofs. Changes to the reachable declarations can
+  invalidate that work. A file with no imports skips this cache.
 - Validated hits skip body decoding, instantiation, checking, proof
   reconstruction and lowering. The compiler still resolves declarations,
   checks the changed graph, selects tests and emits a fresh entry point.

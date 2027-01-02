@@ -425,6 +425,7 @@ pub fn check_with(
         instances.finish(f, names);
         f.body = vec![];
     }
+    plan.finish_restore();
     Ok(instances.checked())
 }
 
