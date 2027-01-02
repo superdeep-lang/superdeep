@@ -4579,6 +4579,8 @@ pub extern "C" fn bzero(inout bytes: Vec[u8]);
     }
     ok(p.compile("ir", &[]));
     let ir = fs::read_to_string(p.0.join("main.ll")).unwrap();
+    // Linux CPU detection and math.popcnt64 share a single LLVM declaration.
+    assert_eq!(ir.matches("declare i64 @llvm.ctpop.i64(").count(), 1);
     for instr in [
         "@llvm.fma.v4f64",
         "@llvm.fshr.v8i32",
@@ -5658,4 +5660,612 @@ pub verified fn pick_index(xs: [int]) -> int requires(len(xs) >= 1) {
     .unwrap();
     assert_cold_warm_match(&p.0, &warm, &["check", "main.sd", "--json"], false);
     assert_cold_warm_match(&p.0, &warm, &["verify", "main.sd", "--json"], false);
+}
+
+#[cfg(target_os = "linux")]
+fn check_pinned(exe: &Path, args: &[&Path], expected: &str) {
+    // Containers often have a restricted CPU set that excludes CPU zero.
+    let status = fs::read_to_string("/proc/self/status").unwrap();
+    let cpus = status
+        .lines()
+        .find_map(|s| s.strip_prefix("Cpus_allowed_list:"))
+        .unwrap();
+    let first = cpus.trim().split([',', '-']).next().unwrap();
+    let mut child = match Command::new("taskset")
+        .args(["-c", first])
+        .arg(exe)
+        .args(args)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+    {
+        Ok(child) => child,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            eprintln!("skipped pinned run because taskset is unavailable");
+            return;
+        }
+        Err(e) => panic!("cannot start taskset: {e}"),
+    };
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+    while child.try_wait().unwrap().is_none() {
+        if std::time::Instant::now() >= deadline {
+            let _ = child.kill();
+            let _ = child.wait();
+            panic!("pinned run timed out on CPU {first}: {exe:?}");
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert_eq!(ok(child.wait_with_output().unwrap()), expected);
+}
+
+#[test]
+fn phase2_cpu_affinity_awareness_llvm_and_native() {
+    // 1. Verify LLVM IR emits runtime CPU-limit helper and classifies CPU-bound vs
+    // blocking-I/O par_for workers accurately.
+    let p = Project::new(
+        r#"
+import std.time
+
+fn compute(i: int, scale: int, inout slot: int) {
+    slot = (i + 1) * scale
+}
+
+fn wait_io(i: int, ms: int, inout slot: int) {
+    time.sleep_ms(ms)
+    slot = i + 10
+}
+
+fn main() {
+    var xs = [0, 0, 0, 0]
+    par_for(compute, 3, inout xs)
+    var ys = [0, 0]
+    par_for(wait_io, 1, inout ys)
+    println(worker_count(), xs[0], xs[3], ys[0], ys[1])
+}
+"#,
+    );
+    ok(p.compile("ir", &["--workers", "32"]));
+    let ir = fs::read_to_string(p.0.join("main.ll")).unwrap();
+    assert!(ir.contains("@rt.worker_limit("), "missing @rt.worker_limit");
+    assert!(ir.contains("@rt.detect_cpus("), "missing @rt.detect_cpus");
+    #[cfg(target_os = "linux")]
+    assert!(
+        ir.contains("@sched_getaffinity("),
+        "Linux runtime must query sched_getaffinity"
+    );
+    assert!(
+        ir.lines()
+            .any(|l| l.contains("@par.compute,") && l.ends_with(", i1 true)")),
+        "compute par_for must be marked cpu_bound=true"
+    );
+    assert!(
+        ir.lines()
+            .any(|l| l.contains("@par.wait_io,") && l.ends_with(", i1 false)")),
+        "blocking-I/O par_for must be marked cpu_bound=false"
+    );
+
+    // Verify runtime parity across LLVM (--release, --backend=llvm) and Direct Native
+    // (--backend=native --strict-native) for --workers 1, 10, and 32.
+    for workers in ["1", "10", "32"] {
+        let want = format!("{workers} 3 12 10 11\n");
+        for flags in [
+            vec!["--release", "--workers", workers],
+            vec!["--backend=llvm", "--workers", workers],
+            vec!["--backend=native", "--strict-native", "--workers", workers],
+        ] {
+            let mut args = vec!["run", "main.sd"];
+            args.extend(flags);
+            let out = ok(Command::new(COMPILER)
+                .current_dir(&p.0)
+                .args(&args)
+                .output()
+                .unwrap());
+            assert_eq!(out, want, "mismatch for {:?}", args);
+        }
+    }
+
+    // 2. Verify fused parallel scan (@rt.run) and byte histogram (@rt.hist) above
+    // the 8 MiB parallel threshold across both in-memory and file-backed inputs.
+    let scan = Project::new(
+        r#"
+fn main() {
+    var chunk = "alpha beta gamma\n0123456789abcdef\n"
+    while len(chunk) < 9000000 {
+        chunk = chunk + chunk
+    }
+    var lines = 0
+    var words = 0
+    var in_word = false
+    for c in chunk {
+        if c == 10 { lines += 1 }
+        let sp = c == 32 or c == 10
+        if not sp and not in_word { words += 1 }
+        in_word = not sp
+    }
+    var counts = buffer(256, 0)
+    for c in chunk {
+        counts[c] += 1
+    }
+    let f = read_file(arg(0))
+    var flines = 0
+    for c in f {
+        if c == 10 { flines += 1 }
+    }
+    println(lines, words, counts[10], flines)
+}
+"#,
+    );
+    let data_file = scan.0.join("big.txt");
+    let line = b"alpha beta gamma\n0123456789abcdef\n";
+    let mut payload = Vec::with_capacity(9_100_000);
+    while payload.len() < 9_000_000 {
+        payload.extend_from_slice(line);
+    }
+    fs::write(&data_file, &payload).unwrap();
+    let expected = ok(Command::new(COMPILER)
+        .current_dir(&scan.0)
+        .args([
+            "run",
+            "main.sd",
+            "--release",
+            "--workers",
+            "1",
+            "--",
+            data_file.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap());
+    for workers in ["10", "32"] {
+        let exe = scan.0.join(format!("scan_{workers}"));
+        ok(Command::new(COMPILER)
+            .current_dir(&scan.0)
+            .args([
+                "build",
+                "main.sd",
+                "--release",
+                "--workers",
+                workers,
+                "-o",
+                exe.to_str().unwrap(),
+            ])
+            .output()
+            .unwrap());
+        let got = ok(Command::new(&exe).arg(&data_file).output().unwrap());
+        assert_eq!(got, expected, "scan mismatch for workers={workers}");
+
+        #[cfg(target_os = "linux")]
+        check_pinned(&exe, &[&data_file], &expected);
+    }
+
+    // 3. Channel rendezvous inside par_for requires two concurrent workers even
+    // under single-CPU affinity (cpu_bound=false must prevent deadlock).
+    let rendezvous = Project::new(
+        r#"
+import std.sync
+
+fn handoff(i: int, ch: sync.Channel[int], inout out: int) {
+    if i == 0 {
+        out = as_Some(sync.recv(ch))
+    } else {
+        assert(sync.send(ch, 42))
+        out = 1
+    }
+}
+
+fn main() {
+    let ch = sync.channel[int](1)
+    var out = [0, 0]
+    par_for(handoff, ch, inout out)
+    sync.close(ch)
+    println(out[0], out[1])
+}
+"#,
+    );
+    let r_exe = rendezvous.0.join("rendezvous");
+    ok(Command::new(COMPILER)
+        .current_dir(&rendezvous.0)
+        .args([
+            "build",
+            "main.sd",
+            "--release",
+            "--workers",
+            "2",
+            "-o",
+            r_exe.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap());
+    assert_eq!(ok(Command::new(&r_exe).output().unwrap()), "42 1\n");
+    #[cfg(target_os = "linux")]
+    check_pinned(&r_exe, &[], "42 1\n");
+}
+
+#[cfg(unix)]
+#[test]
+fn phase2_darwin_dir_scan_metadata_and_usage_parity() {
+    let p = Project::new(
+        r#"
+import std.fs
+
+fn main() {
+    let root = arg(0)
+    let entries = as_Ok(fs.walk(root))
+    var files = 0
+    var dirs = 0
+    var links = 0
+    var total_bytes = 0
+    for e in entries {
+        let exact = as_Ok(fs.lstat(e.path))
+        assert(e.meta.size == exact.size)
+        assert(e.meta.mtime_ns == exact.mtime_ns)
+        assert(e.meta.mode == exact.mode)
+        assert(e.meta.is_file == exact.is_file)
+        assert(e.meta.is_dir == exact.is_dir)
+        assert(e.meta.is_symlink == exact.is_symlink)
+        if e.meta.is_file { files += 1 total_bytes += e.meta.size }
+        if e.meta.is_dir { dirs += 1 }
+        if e.meta.is_symlink { links += 1 }
+    }
+    let inv = as_Ok(fs.inventory(root))
+    var shard_files = 0
+    var shard_bytes = 0
+    for s in 0..4 {
+        let u = as_Ok(fs.usage_shard(inv, s, 4))
+        shard_files += u.files
+        shard_bytes += u.bytes_used
+    }
+    assert(shard_files == files and shard_bytes == total_bytes)
+    assert(is_Err(fs.walk(root + "/sub0/cycle")))
+    println(files, dirs, links, total_bytes)
+}
+"#,
+    );
+    let tree = p.0.join("tree");
+    fs::create_dir_all(&tree).unwrap();
+    let mut expected_bytes = 0usize;
+    for d in 0..8 {
+        let sub = tree.join(format!("sub{d}"));
+        fs::create_dir_all(sub.join("deep")).unwrap();
+        for f in 0..15 {
+            let file = sub.join(format!("f{f}.bin"));
+            let len = (d * 17 + f * 3) as usize;
+            fs::write(&file, vec![b'a'; len]).unwrap();
+            expected_bytes += len;
+        }
+        fs::write(sub.join("deep/empty"), b"").unwrap();
+        fs::write(sub.join("deep/leaf"), b"hello").unwrap();
+        expected_bytes += 5;
+    }
+    fs::hard_link(tree.join("sub0/deep/leaf"), tree.join("sub1/hardlink")).unwrap();
+    expected_bytes += 5;
+    std::os::unix::fs::symlink("..", tree.join("sub0/cycle")).unwrap();
+    std::os::unix::fs::symlink("sub0/deep/leaf", tree.join("link_leaf")).unwrap();
+    let expected = format!("137 16 2 {expected_bytes}\n");
+    for flags in [
+        vec!["--release"],
+        vec!["--backend=native", "--strict-native"],
+    ] {
+        let mut args = vec!["run", "main.sd"];
+        args.extend(flags);
+        args.push("--");
+        args.push(tree.to_str().unwrap());
+        let out = ok(Command::new(COMPILER)
+            .current_dir(&p.0)
+            .args(&args)
+            .output()
+            .unwrap());
+        assert_eq!(out, expected, "mismatch for {:?}", args);
+    }
+}
+
+#[test]
+fn phase2_reactor_accept_distribution_and_validation() {
+    let p = Project::new(
+        r#"
+import std.net
+
+async fn peer(fd: int) {
+    let req = await net.async_read(fd, 64, 5000)
+    if is_Ok(req) {
+        let _ = await net.async_write(fd, "ok", 5000)
+    }
+    net.close(fd)
+}
+
+async fn worker(listener: int, id: int) {
+    var active = 0
+    while true {
+        let accepted = await net.async_accept(listener, 10000)
+        if is_Err(accepted) { break }
+        spawn peer(as_Ok(accepted))
+        active += 1
+        if active == 64 { async_join() active = 0 }
+    }
+    async_join()
+}
+
+async fn main() {
+    // Multi-worker serve_on must reject a non-shared listener.
+    let plain = as_Ok(net.listen("127.0.0.1", 0))
+    assert(serve_on(worker, plain, 1, 2, 0) == -1)
+    net.close(plain)
+
+    let group = as_Ok(net.listen_shared("127.0.0.1", 0))
+    println(as_Ok(net.port(group)))
+    flush()
+    let n = serve_on(worker, group, 48, 4, 0)
+    net.close(group)
+    assert(n >= 48)
+}
+"#,
+    );
+    let exe = p.0.join("srv");
+    ok(Command::new(COMPILER)
+        .current_dir(&p.0)
+        .args(["build", "main.sd", "--release", "-o", exe.to_str().unwrap()])
+        .output()
+        .unwrap());
+    for trace in [false, true] {
+        let mut cmd = Command::new(&exe);
+        cmd.stdout(Stdio::piped()).stderr(Stdio::piped());
+        if trace {
+            cmd.env("SDEEP_REACTOR_TRACE", "1");
+        } else {
+            cmd.env_remove("SDEEP_REACTOR_TRACE");
+        }
+        let mut child = cmd.spawn().unwrap();
+        let mut stdout = child.stdout.take().unwrap();
+        let mut line = String::new();
+        {
+            use std::io::{BufRead, BufReader};
+            let mut reader = BufReader::new(&mut stdout);
+            reader.read_line(&mut line).unwrap();
+        }
+        let port: u16 = line.trim().parse().unwrap();
+        let mut handles = vec![];
+        for _ in 0..8 {
+            handles.push(std::thread::spawn(move || {
+                use std::io::{Read, Write};
+                for _ in 0..6 {
+                    let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+                    stream.write_all(b"hi").unwrap();
+                    let mut buf = [0u8; 8];
+                    let got = stream.read(&mut buf).unwrap();
+                    assert_eq!(&buf[..got], b"ok");
+                }
+            }));
+        }
+        for h in handles {
+            h.join().unwrap();
+        }
+        let out = child.wait_with_output().unwrap();
+        assert!(out.status.success(), "{}", stderr(&out));
+        let err = stderr(&out);
+        if !trace {
+            assert!(err.is_empty(), "unexpected trace output: {err}");
+        } else {
+            let mut per_worker = vec![0i64; 4];
+            let mut seen = 0usize;
+            for row in err.lines().filter(|l| l.starts_with("sdeep-reactor ")) {
+                let mut wid = None;
+                let mut acc = None;
+                for tok in row.split_whitespace().skip(1) {
+                    if let Some((k, v)) = tok.split_once('=') {
+                        if k == "worker" {
+                            wid = v.parse::<usize>().ok();
+                        } else if k == "accepted" {
+                            acc = v.parse::<i64>().ok();
+                        }
+                    }
+                }
+                per_worker[wid.unwrap()] = acc.unwrap();
+                seen += 1;
+            }
+            assert_eq!(seen, 4, "{err}");
+            assert!(per_worker.iter().sum::<i64>() >= 48, "{per_worker:?}");
+            let active = per_worker.iter().filter(|&&c| c > 0).count();
+            assert!(
+                active >= 2,
+                "expected multiple workers to accept connections, got {per_worker:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn phase2_infer_threshold_and_oracle_parity() {
+    let dir = Project::new("");
+    let exe = dir.0.join("infer_bin");
+    ok(Command::new(COMPILER)
+        .args([
+            "build",
+            "examples/flagship/infer.sd",
+            "--release",
+            "-o",
+            exe.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap());
+    // Exercise both the serial path (n=256 < 512) and the single-worker+caller path (n=512 >= 512)
+    // and confirm exact token parity and close probability parity against --gpu cpu.
+    let script = r#"
+import math, struct, subprocess as sp, sys
+from pathlib import Path
+sys.path.insert(0, str(Path("bench/step33").resolve()))
+from weights import model
+exe, work = Path(sys.argv[1]), Path(sys.argv[2])
+for width in (256, 512):
+    wf = work / f"w{width}.sdq"
+    wf.write_bytes(model(width))
+    cpu = sp.check_output([exe, wf]).decode().splitlines()
+    ref = sp.check_output([exe, wf, "--gpu", "cpu"]).decode().splitlines()
+    assert len(cpu) == 24 and len(ref) == 24
+    for a, b in zip(cpu, ref):
+        ta, ba = map(int, a.split())
+        tb, bb = map(int, b.split())
+        pa, = struct.unpack("<f", struct.pack("<I", ba))
+        pb, = struct.unpack("<f", struct.pack("<I", bb))
+        assert ta == tb and math.isclose(pa, pb, rel_tol=1e-5, abs_tol=1e-6), (width, a, b)
+    if width == 256:
+        assert [int(x.split()[0]) for x in cpu[:4]] == [167, 77, 218, 236]
+print("infer parity OK")
+"#;
+    let out = ok(Command::new("python3")
+        .args([
+            "-B",
+            "-c",
+            script,
+            exe.to_str().unwrap(),
+            dir.0.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap());
+    assert_eq!(out, "infer parity OK\n");
+}
+
+#[test]
+fn phase2_wasm_particles_symmetric_parity() {
+    let dir = Project::new("");
+    let wasm = dir.0.join("sim.wasm");
+    let mjs = dir.0.join("sim.mjs");
+    let ll = dir.0.join("sim.ll");
+    ok(Command::new(COMPILER)
+        .args([
+            "build",
+            "examples/wasm_demo/sim.sd",
+            "--target",
+            "wasm32",
+            "--release",
+            "-o",
+        ])
+        .arg(&wasm)
+        .output()
+        .unwrap());
+    ok(Command::new(COMPILER)
+        .args(["bind", "examples/wasm_demo/sim.sd", "--wasm", "-o"])
+        .arg(&mjs)
+        .output()
+        .unwrap());
+    ok(Command::new(COMPILER)
+        .args([
+            "ir",
+            "examples/wasm_demo/sim.sd",
+            "--target",
+            "wasm32",
+            "-o",
+        ])
+        .arg(&ll)
+        .output()
+        .unwrap());
+    let ir = fs::read_to_string(&ll).unwrap();
+    let advance_ir = ir
+        .split("define internal void @sd.advance(")
+        .nth(1)
+        .and_then(|s| s.split("\n}\n").next())
+        .unwrap_or("");
+    assert!(
+        !advance_ir.is_empty()
+            && !advance_ir.contains("@rt.vec.resize")
+            && !advance_ir.contains("@rt.vec.grow"),
+        "sim.sd should update inout columns in place without internal vector allocation"
+    );
+
+    let verified = ok(Command::new(COMPILER)
+        .args(["verify", "examples/wasm_demo/sim.sd", "--json"])
+        .output()
+        .unwrap());
+    assert!(
+        verified.contains("\"ok\":true") && !verified.contains("\"discharged\":false"),
+        "{verified}"
+    );
+    let sim_copy = dir.0.join("sim.sd");
+    fs::copy("examples/wasm_demo/sim.sd", &sim_copy).unwrap();
+    let wrapper = dir.0.join("explain_sim.sd");
+    fs::write(&wrapper, "import \"./sim.sd\"\nfn main() {}\n").unwrap();
+    let explained = ok(Command::new(COMPILER)
+        .args(["explain"])
+        .arg(&wrapper)
+        .arg("--json")
+        .output()
+        .unwrap());
+    assert!(
+        explained.contains("\"checked\":0") && explained.contains("\"proven\":4"),
+        "{explained}"
+    );
+
+    let check_js = dir.0.join("check_particles.mjs");
+    fs::write(
+        &check_js,
+        r#"
+import {readFileSync} from "node:fs";
+import {pathToFileURL} from "node:url";
+import assert from "node:assert/strict";
+
+const dir = process.argv[2];
+const {instantiate} = await import(pathToFileURL(dir + "/sim.mjs").href);
+const sim = await instantiate(readFileSync(dir + "/sim.wasm"));
+
+function reference(x, y, cx, cy, steps) {
+    for (let tick = 0; tick < steps; tick++) {
+        for (let i = 0; i < x.length; i++) {
+            const dx = x[i] - cx, dy = y[i] - cy;
+            const speed = 0.03125 / (1 + dx * dx + dy * dy);
+            const nx = dx - speed * dy;
+            x[i] = cx + nx;
+            y[i] = cy + dy + speed * nx;
+        }
+    }
+}
+
+function fill(x, y, seed) {
+    for (let i = 0; i < x.length; i++) {
+        x[i] = ((i + seed) % 1024) / 512 - 1;
+        y[i] = (((i + seed) * 73) % 1009) / 512 - 1;
+    }
+}
+
+// Failure cases and post-trap instance recovery.
+const a = new Float64Array([1, 2, 3]), b = new Float64Array([4, 5]);
+assert.throws(() => sim.advance(a, b, 0, 0, 1), /unequal columns/);
+assert.throws(() => sim.advance(a, a, 0, 0, 1), /overlapping/);
+
+for (const [n, steps, cx, cy, seed] of [
+    [0, 5, 0.125, -0.25, 0],
+    [1, 8, 0.125, -0.25, 1],
+    [2, 16, -0.5, 0.75, 2],
+    [3, 7, 0.25, 0.25, 3],
+    [17, 0, 0.125, -0.25, 4],
+    [17, -3, 0.125, -0.25, 5],
+    [1024, 4, 0.125, -0.25, 6],
+    [32768, 64, 0.125, -0.25, 7],
+    [100003, 1, 0.0, 0.0, 8],
+]) {
+    const x = new Float64Array(n), y = new Float64Array(n);
+    const rx = new Float64Array(n), ry = new Float64Array(n);
+    fill(x, y, seed);
+    fill(rx, ry, seed);
+    sim.advance(x, y, cx, cy, steps);
+    reference(rx, ry, cx, cy, steps);
+    assert.ok(Buffer.from(x.buffer).equals(Buffer.from(rx.buffer)), `x mismatch n=${n} steps=${steps}`);
+    assert.ok(Buffer.from(y.buffer).equals(Buffer.from(ry.buffer)), `y mismatch n=${n} steps=${steps}`);
+}
+console.log("particles parity OK");
+"#,
+    )
+    .unwrap();
+
+    for host in ["node", "bun"] {
+        if Command::new(host).arg("--version").output().is_err() {
+            eprintln!("{host} unavailable");
+            continue;
+        }
+        assert_eq!(
+            ok(Command::new(host)
+                .arg(&check_js)
+                .arg(&dir.0)
+                .output()
+                .unwrap()),
+            "particles parity OK\n"
+        );
+    }
 }

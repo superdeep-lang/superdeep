@@ -64,8 +64,9 @@ impl Emitter<'_> {
                 self.workers
             ),
         ));
+        let cpu_bound = self.module.cpu_bound_parallel(worker);
         self.emit(format!(
-            "call void @rt.parallel(ptr @par.{worker}, ptr {context}, ptr {base}, i64 {len})"
+            "call void @rt.parallel(ptr @par.{worker}, ptr {context}, ptr {base}, i64 {len}, i1 {cpu_bound})"
         ));
         for (input, val) in releases {
             self.adjust(input, &val, false);

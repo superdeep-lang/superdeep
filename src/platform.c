@@ -23,7 +23,9 @@
 #include <arpa/inet.h>
 #include <dirent.h>
 #ifdef __APPLE__
+#include <sys/attr.h>
 #include <sys/random.h>
+#include <sys/vnode.h>
 #endif
 
 typedef int64_t I;
@@ -248,26 +250,23 @@ static void metadata(Output *out, struct stat *s) {
     append(out,fields,sizeof fields);
 }
 typedef struct { I files, bytes; } Totals;
-static bool walk(Output *out, int parent, const char *name, const char *path, int depth, Totals *sum);
+static bool add_file(Totals *sum, off_t size) {
+    if (size<0 || (I)size>INT64_MAX-sum->bytes || sum->files==INT64_MAX) return false;
+    sum->files++;
+    sum->bytes+=(I)size;
+    return true;
+}
+static bool walk_at(Output *out, int parent, const char *name, const char *path, int depth, Totals *sum, void *buf);
 
-static bool count_entry(Output *out, int fd, const char *child, int depth, Totals *sum) {
+static bool count_entry(Output *out, int fd, const char *child, int depth, Totals *sum, void *buf) {
     struct stat s;
     if (fstatat(fd,child,&s,AT_SYMLINK_NOFOLLOW)) return false;
-    if (S_ISDIR(s.st_mode)) return walk(out,fd,child,NULL,depth+1,sum);
-    if (S_ISREG(s.st_mode)) {
-        if (s.st_size<0 || s.st_size>INT64_MAX-sum->bytes || sum->files==INT64_MAX) return false;
-        sum->files++;
-        sum->bytes+=s.st_size;
-    }
+    if (S_ISDIR(s.st_mode)) return walk_at(out,fd,child,NULL,depth+1,sum,buf);
+    if (S_ISREG(s.st_mode)) return add_file(sum,s.st_size);
     return true;
 }
 
-// Traverse relative to pinned directories. O_NOFOLLOW also covers replacement
-// between fstatat and openat. Report partial traversal as an error.
-static bool walk(Output *out, int parent, const char *name, const char *path, int depth, Totals *sum) {
-    if (depth > 512) return false;
-    int fd = openat(parent,name,O_DIRECTORY|O_NOFOLLOW|O_RDONLY|O_CLOEXEC);
-    if (fd < 0) return false;
+static bool walk_posix(Output *out, int fd, const char *path, int depth, Totals *sum, void *buf) {
     DIR *dir = fdopendir(fd);
     if (!dir) { close(fd); return false; }
     bool ok = true;
@@ -278,20 +277,215 @@ static bool walk(Output *out, int parent, const char *name, const char *path, in
         const char *child = entry->d_name;
         if (!strcmp(child,".") || !strcmp(child,"..")) continue;
         if (sum) {
-            ok=count_entry(out,fd,child,depth,sum);
+            ok=count_entry(out,fd,child,depth,sum,buf);
             continue;
         }
         struct stat s;
         if (fstatat(fd,child,&s,AT_SYMLINK_NOFOLLOW)) { ok=false; break; }
         char *full = NULL;
-        if (asprintf(&full,"%s%s%s",path,path[strlen(path)-1]=='/'?"":"/",child)<0) { ok=false; break; }
+        size_t plen = strlen(path);
+        if (asprintf(&full,"%s%s%s",path,(plen && path[plen-1]=='/')?"":"/",child)<0) { ok=false; break; }
         metadata(out,&s);
         append(out,full,strlen(full)+1);
-        if (S_ISDIR(s.st_mode)) ok=walk(out,fd,child,full,depth+1,NULL);
+        if (S_ISDIR(s.st_mode)) ok=walk_at(out,fd,child,full,depth+1,NULL,buf);
         free(full);
     }
     closedir(dir);
     return ok;
+}
+
+#ifdef __APPLE__
+enum { BULK_BYTES = 65536 };
+
+static void emit_path(Output *out, const char *path, size_t plen, const char *child, size_t clen) {
+    append(out, path, plen);
+    if (!plen || path[plen - 1] != '/') append(out, "/", 1);
+    append(out, child, clen + 1);
+}
+
+static bool walk_darwin(Output *out, int fd, const char *path, int depth, Totals *sum, void *buf) {
+    struct attrlist al;
+    memset(&al, 0, sizeof al);
+    al.bitmapcount = ATTR_BIT_MAP_COUNT;
+    al.commonattr = ATTR_CMN_RETURNED_ATTRS | ATTR_CMN_ERROR | ATTR_CMN_NAME | ATTR_CMN_OBJTYPE;
+    if (!sum) al.commonattr |= ATTR_CMN_MODTIME | ATTR_CMN_ACCESSMASK;
+    al.fileattr = ATTR_FILE_DATALENGTH;
+
+    Output subdirs = {0};
+    bool ok = true, seen_any = false;
+    size_t plen = path ? strlen(path) : 0;
+    for (;;) {
+        int count = getattrlistbulk(fd, &al, buf, BULK_BYTES, 0);
+        if (count < 0) {
+            if (errno == EINTR) continue;
+            if (!seen_any && (errno == ENOTSUP || errno == EOPNOTSUPP || errno == EINVAL)) {
+                free(subdirs.buf);
+                if (lseek(fd, 0, SEEK_SET) < 0 && errno != ESPIPE) { close(fd); return false; }
+                return walk_posix(out, fd, path, depth, sum, buf);
+            }
+            ok = false;
+            break;
+        }
+        if (count == 0) break;
+        seen_any = true;
+        char *p = buf;
+        char *limit = (char *)buf + BULK_BYTES;
+        for (int i = 0; i < count && ok; i++) {
+            if (p + sizeof(uint32_t) > limit) { ok = false; break; }
+            uint32_t entry_len = 0;
+            memcpy(&entry_len, p, sizeof entry_len);
+            if (entry_len < sizeof(uint32_t) + sizeof(attribute_set_t) || p + entry_len > limit) {
+                ok = false;
+                break;
+            }
+            char *entry_end = p + entry_len;
+            char *f = p + sizeof(uint32_t);
+            p = entry_end;
+
+            attribute_set_t ra;
+            memcpy(&ra, f, sizeof ra);
+            f += sizeof ra;
+
+            uint32_t entry_err = 0;
+            if (ra.commonattr & ATTR_CMN_ERROR) {
+                if (f + sizeof entry_err > entry_end) { ok = false; break; }
+                memcpy(&entry_err, f, sizeof entry_err);
+                f += sizeof entry_err;
+            }
+            if (entry_err) { ok = false; break; }
+
+            if (!(ra.commonattr & ATTR_CMN_NAME) || f + sizeof(attrreference_t) > entry_end) {
+                ok = false;
+                break;
+            }
+            attrreference_t nr;
+            memcpy(&nr, f, sizeof nr);
+            char *name_base = f;
+            f += sizeof nr;
+            if (nr.attr_dataoffset < 0 || nr.attr_length == 0 ||
+                name_base + nr.attr_dataoffset < f ||
+                name_base + nr.attr_dataoffset + nr.attr_length > entry_end) {
+                ok = false;
+                break;
+            }
+            const char *child = name_base + nr.attr_dataoffset;
+            if (child[nr.attr_length - 1] != '\0') { ok = false; break; }
+            size_t clen = strlen(child);
+            if (!strcmp(child, ".") || !strcmp(child, "..")) continue;
+
+            fsobj_type_t otype = 0;
+            bool has_type = (ra.commonattr & ATTR_CMN_OBJTYPE) != 0;
+            if (has_type) {
+                if (f + sizeof otype > entry_end) { ok = false; break; }
+                memcpy(&otype, f, sizeof otype);
+                f += sizeof otype;
+            }
+            struct timespec mt = {0, 0};
+            bool has_mt = (ra.commonattr & ATTR_CMN_MODTIME) != 0;
+            if (has_mt) {
+                if (f + sizeof mt > entry_end) { ok = false; break; }
+                memcpy(&mt, f, sizeof mt);
+                f += sizeof mt;
+            }
+            uint32_t amask = 0;
+            bool has_mode = (ra.commonattr & ATTR_CMN_ACCESSMASK) != 0;
+            if (has_mode) {
+                if (f + sizeof amask > entry_end) { ok = false; break; }
+                memcpy(&amask, f, sizeof amask);
+                f += sizeof amask;
+            }
+            off_t dlen = 0;
+            bool has_size = (ra.fileattr & ATTR_FILE_DATALENGTH) != 0;
+            if (has_size) {
+                if (f + sizeof dlen > entry_end) { ok = false; break; }
+                memcpy(&dlen, f, sizeof dlen);
+                f += sizeof dlen;
+            }
+
+            if (sum) {
+                if (has_type && otype == VREG && has_size) {
+                    ok = add_file(sum, dlen);
+                } else if (has_type && otype == VDIR) {
+                    append(&subdirs, child, clen + 1);
+                } else if (has_type && otype != VREG) {
+                    // Symlinks and special files do not contribute to usage.
+                } else {
+                    struct stat s;
+                    if (fstatat(fd, child, &s, AT_SYMLINK_NOFOLLOW)) { ok = false; break; }
+                    if (S_ISDIR(s.st_mode)) append(&subdirs, child, clen + 1);
+                    else if (S_ISREG(s.st_mode)) ok = add_file(sum, s.st_size);
+                }
+                continue;
+            }
+
+            if (has_type && otype == VDIR) {
+                append(&subdirs, child, clen + 1);
+            } else if (has_type && (otype == VREG || otype == VLNK) &&
+                       has_mt && has_mode && has_size) {
+                I fields[] = {(I)dlen, (I)((uint64_t)mt.tv_sec * 1000000000 + mt.tv_nsec), (I)amask};
+                append(out, fields, sizeof fields);
+                emit_path(out, path, plen, child, clen);
+            } else {
+                struct stat s;
+                if (fstatat(fd, child, &s, AT_SYMLINK_NOFOLLOW)) { ok = false; break; }
+                if (S_ISDIR(s.st_mode)) {
+                    append(&subdirs, child, clen + 1);
+                } else {
+                    metadata(out, &s);
+                    emit_path(out, path, plen, child, clen);
+                }
+            }
+        }
+    }
+
+    // The bulk buffer is no longer in use for this directory; reuse it while recursing.
+    for (size_t pos = 0; ok && pos < subdirs.n;) {
+        const char *child = subdirs.buf + pos;
+        size_t clen = strlen(child);
+        pos += clen + 1;
+        if (sum) {
+            ok = walk_at(out, fd, child, NULL, depth + 1, sum, buf);
+            continue;
+        }
+        struct stat s;
+        if (fstatat(fd, child, &s, AT_SYMLINK_NOFOLLOW)) { ok = false; break; }
+        char *full = NULL;
+        if (asprintf(&full, "%s%s%s", path, (plen && path[plen - 1] == '/') ? "" : "/", child) < 0) {
+            ok = false;
+            break;
+        }
+        metadata(out, &s);
+        append(out, full, strlen(full) + 1);
+        if (S_ISDIR(s.st_mode)) ok = walk_at(out, fd, child, full, depth + 1, NULL, buf);
+        free(full);
+    }
+    free(subdirs.buf);
+    close(fd);
+    return ok;
+}
+#endif
+
+// Traverse relative to pinned directories. O_NOFOLLOW also covers replacement
+// between fstatat and openat. Report partial traversal as an error.
+static bool walk_at(Output *out, int parent, const char *name, const char *path, int depth, Totals *sum, void *buf) {
+    if (depth > 512) return false;
+    int fd = openat(parent,name,O_DIRECTORY|O_NOFOLLOW|O_RDONLY|O_CLOEXEC);
+    if (fd < 0) return false;
+#ifdef __APPLE__
+    if (buf) return walk_darwin(out, fd, path, depth, sum, buf);
+#endif
+    return walk_posix(out, fd, path, depth, sum, buf);
+}
+
+static bool walk(Output *out, int parent, const char *name, const char *path, int depth, Totals *sum) {
+#ifdef __APPLE__
+    void *buf = malloc(BULK_BYTES);
+    bool ok = walk_at(out, parent, name, path, depth, sum, buf);
+    free(buf);
+    return ok;
+#else
+    return walk_at(out, parent, name, path, depth, sum, NULL);
+#endif
 }
 // A packed snapshot of the first level. Scan disjoint ranges of this
 // buffer to avoid repeating readdir in every worker on wide roots.
@@ -320,6 +514,11 @@ static bool scan(Output *out, const char *path, const char *data, I len, I shard
     if (fd<0) return false;
     Totals sum={0,0};
     bool ok=true;
+#ifdef __APPLE__
+    void *buf = malloc(BULK_BYTES);
+#else
+    void *buf = NULL;
+#endif
     I pos=len*shard/workers, end=len*(shard+1)/workers;
     while (pos && pos<len && data[pos-1]) pos++;
     while (pos<end) {
@@ -327,9 +526,12 @@ static bool scan(Output *out, const char *path, const char *data, I len, I shard
         const char *stop=memchr(child,0,len-pos);
         if (!stop || stop==child || memchr(child,'/',stop-child) ||
             !strcmp(child,".") || !strcmp(child,"..")) { ok=false; break; }
-        if (!count_entry(out,fd,child,0,&sum)) { ok=false; break; }
+        if (!count_entry(out,fd,child,0,&sum,buf)) { ok=false; break; }
         pos=stop-data+1;
     }
+#ifdef __APPLE__
+    free(buf);
+#endif
     close(fd);
     if (!ok) return false;
     append(out,&sum.files,sizeof(I));

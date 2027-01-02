@@ -1,9 +1,10 @@
 # Drift · a verified particle field
 
-[sim.sd](sim.sd) advances two position columns in a `SoA[Particle]`. A
-position-dependent angular speed creates spiral arms. All 14 index
-obligations are discharged. [index.html](index.html) handles input, renders
-on Canvas and shows the frame rate and mean Wasm call time.
+[sim.sd](sim.sd) updates the `x` and `y` position arrays in place. A
+position-dependent angular speed creates spiral arms. The verifier
+discharges all six obligations, including the four array accesses.
+[index.html](index.html) handles input, renders on Canvas and shows the
+frame rate and mean Wasm call time.
 
 With the compiler on PATH, run these commands in this directory.
 

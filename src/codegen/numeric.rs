@@ -2,7 +2,12 @@
 use super::*;
 impl Emitter<'_> {
     fn primitive(&mut self, name: &str, ret: &str, args: &[(&str, &str)]) -> String {
-        if !matches!(name, "llvm.sqrt.f32" | "llvm.sqrt.f64" | "llvm.cttz.i32") {
+        // The runtime already declares these, including the population count
+        // shared by the Linux affinity probe and math.popcnt64.
+        if !matches!(
+            name,
+            "llvm.sqrt.f32" | "llvm.sqrt.f64" | "llvm.cttz.i32" | "llvm.ctpop.i64"
+        ) {
             let sig = args.iter().map(|a| a.0).collect::<Vec<_>>().join(", ");
             self.declarations
                 .insert(format!("declare {ret} @{name}({sig})"));

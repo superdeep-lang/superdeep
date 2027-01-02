@@ -598,6 +598,30 @@ finish:
 %job = type {ptr, ptr, i64, i1, %totals, i64, i1, i32, i64, ptr}
 declare i32 @pthread_create(ptr, ptr, ptr, ptr)
 declare i32 @pthread_join(i64, ptr)
+declare i64 @sysconf(i32)
+@rt.cpus = internal global i64 0, align 8
+$CPU_PROBE
+
+define internal i64 @rt.worker_limit(i64 %max) {
+entry:
+  %one = icmp ule i64 %max, 1
+  br i1 %one, label %done_one, label %load
+done_one:
+  ret i64 1
+load:
+  %cached = load atomic i64, ptr @rt.cpus acquire, align 8
+  %ready = icmp sgt i64 %cached, 0
+  br i1 %ready, label %clamp, label %detect
+detect:
+  %detected = call i64 @rt.detect_cpus()
+  store atomic i64 %detected, ptr @rt.cpus release, align 8
+  br label %clamp
+clamp:
+  %cpus = phi i64 [%cached, %load], [%detected, %detect]
+  %less = icmp ult i64 %cpus, %max
+  %limit = select i1 %less, i64 %cpus, i64 %max
+  ret i64 %limit
+}
 
 define internal ptr @rt.worker(ptr %job) {
   %args = load {ptr,ptr,i64,i1}, ptr %job
@@ -628,14 +652,19 @@ entry:
   %p = extractvalue %slice %desc, 0
   %n = extractvalue %slice %desc, 1
   %small = icmp ult i64 %n, $STRIPE_MIN
-  br i1 %small, label %direct, label %setup
+  br i1 %small, label %direct, label %check_workers
+check_workers:
+  %workers = call i64 @rt.worker_limit(i64 $WORKERS)
+  %memory = icmp ne ptr %p, null
+  %single = icmp ule i64 %workers, 1
+  %serial_mem = and i1 %memory, %single
+  br i1 %serial_mem, label %direct, label %setup
 direct:
   %only = call %totals %kernel(ptr %p, i64 %n, i1 %initial)
   ret %totals %only
 setup:
   ; Workers cannot observe pending output, including on I/O failure.
   call void @rt.flush()
-  %memory = icmp ne ptr %p, null
   br i1 %memory, label %prepare, label %descriptor
 descriptor:
   %meta = extractvalue %slice %desc, 2
@@ -649,7 +678,8 @@ prepare:
   %failure = alloca %failure
   store i8 0, ptr %failure
   %jobs = alloca [$WORKERS x %job], align 64
-  %stride = udiv i64 %n, $WORKERS
+  %stride = udiv i64 %n, %workers
+  %last_idx = sub i64 %workers, 1
   %has_table = icmp ne ptr %table, null
   %stateful = and i1 %has_table, %memory
   br label %launch
@@ -658,7 +688,7 @@ launch:
   %offset = mul i64 %stride, %k
   %base = getelementptr i8, ptr %p, i64 %offset
   %rest = sub i64 %n, %offset
-  %last = icmp eq i64 %k, $LAST_WORKER
+  %last = icmp eq i64 %k, %last_idx
   %len = select i1 %last, i64 %rest, i64 %stride
   %later = icmp ne i64 %k, 0
   %boundary = and i1 %later, %stateful
@@ -719,7 +749,7 @@ combine:
   %partial = load <$COUNTERS x i64>, ptr %out, align 8
   %new = add <$COUNTERS x i64> %sum, %partial
   %inc = add i64 %i, 1
-  %done = icmp eq i64 %inc, $WORKERS
+  %done = icmp eq i64 %inc, %workers
   br i1 %done, label %finish, label %wait
 finish:
   call void @rt.joined(ptr %failure)
@@ -902,7 +932,8 @@ define internal void @rt.hist(ptr %p, i64 %n, ptr %dest) noinline {
 entry:
   %jobs = alloca [$WORKERS x %histjob], align 64
   %big = icmp uge i64 %n, $STRIPE_MIN
-  %workers = select i1 %big, i64 $WORKERS, i64 1
+  %cap = call i64 @rt.worker_limit(i64 $WORKERS)
+  %workers = select i1 %big, i64 %cap, i64 1
   %stride = udiv i64 %n, %workers
   call void @llvm.memset.p0.i64(ptr %dest, i8 0, i64 2048, i1 false)
   br label %launch
@@ -1079,17 +1110,24 @@ define internal ptr @rt.range(ptr %p) {
   ret ptr null
 }
 
-define internal void @rt.parallel(ptr %kernel, ptr %ctx, ptr %base, i64 %n) {
+define internal void @rt.parallel(ptr %kernel, ptr %ctx, ptr %base, i64 %n, i1 %cpu_bound) {
 entry:
   %empty = icmp eq i64 %n, 0
   br i1 %empty, label %done, label %choose
 choose:
   %nested = load i1, ptr @rt.in_worker
-  %few = icmp ult i64 %n, $WORKERS
-  %count = select i1 %few, i64 %n, i64 $WORKERS
-  %one = icmp eq i64 %count, 1
-  %serial = or i1 %one, %nested
-  br i1 %serial, label %direct, label %setup
+  br i1 %nested, label %direct, label %bound
+bound:
+  br i1 %cpu_bound, label %cpu, label %pick
+cpu:
+  %cap = call i64 @rt.worker_limit(i64 $WORKERS)
+  br label %pick
+pick:
+  %limit = phi i64 [$WORKERS, %bound], [%cap, %cpu]
+  %few = icmp ult i64 %n, %limit
+  %count = select i1 %few, i64 %n, i64 %limit
+  %one = icmp ule i64 %count, 1
+  br i1 %one, label %direct, label %setup
 direct:
   call void %kernel(ptr %ctx, ptr %base, i64 0, i64 %n)
   ret void

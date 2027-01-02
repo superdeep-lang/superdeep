@@ -5,6 +5,10 @@
 #define _POSIX_C_SOURCE 200809L
 #include <errno.h>
 #include <fcntl.h>
+#ifdef __linux__
+#include <sched.h>
+#endif
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -215,13 +219,45 @@ static void *run_range(void *arg) {
 
 // Each worker borrows the input and exactly one disjoint output range.
 // A failed thread creation falls back to the caller for just that range.
+// CPU-bound loops cap workers to the process's available CPU set; loops that
+// may perform blocking I/O or IPC retain the full configured worker count.
+static _Atomic size_t cached_cpus;
+static size_t available_cpus(void) {
+    size_t cached = atomic_load_explicit(&cached_cpus, memory_order_acquire);
+    if (cached) return cached;
+    size_t cpus = 0;
+#ifdef __linux__
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    if (!sched_getaffinity(0, sizeof set, &set)) {
+        int n = CPU_COUNT(&set);
+        if (n > 0) cpus = (size_t)n;
+    }
+#endif
+    if (!cpus) {
+        long online = sysconf(_SC_NPROCESSORS_ONLN);
+        cpus = online > 0 ? (size_t)online : 1;
+    }
+    atomic_store_explicit(&cached_cpus, cpus, memory_order_release);
+    return cpus;
+}
+
 extern void sd_parallel_enter(void), sd_workers_leave(void);
-void sd_parallel(Body body, uintptr_t input, Words **out, size_t workers) {
+void sd_parallel(Body body, uintptr_t input, Words **out, size_t workers, I cpu_bound) {
     size_t n = (*out)->len;
     if (!n) return;
     if (inside_range || !workers) workers = 1;
+    if (cpu_bound && workers > 1) {
+        size_t cpus = available_cpus();
+        if (workers > cpus) workers = cpus;
+    }
     if (workers > n) workers = n;
     if (workers > 64) workers = 64;
+    if (workers == 1) {
+        Range r = {body, input, (*out)->ptr, 0, n};
+        run_range(&r);
+        return;
+    }
     sd_parallel_enter();
     Range ranges[64];
     pthread_t threads[64];

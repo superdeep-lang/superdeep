@@ -133,8 +133,8 @@ runs four independent workers. Omitting the argument uses the original
 single loop. The [example](../examples/http_async.sd) keeps request and
 response buffers private to each session.
 
-Open a TCP listener with `net.listen_shared(host, port)`. The extra
-`SO_REUSEPORT` option allows multiple listeners at the same address.
+Open a TCP listener with `net.listen_shared(host, port)`. This sets
+`SO_REUSEPORT`, which the runtime requires for a pool of multiple workers.
 Call `serve_on(worker, listener, count, workers, context)` from an async
 entry. This synchronous supervisor occupies the calling loop until all
 threads join. Give it a dedicated entry with no other pending tasks.
@@ -144,9 +144,9 @@ The pool accepts 1 through 64 workers and a positive count through
 2,147,483,647. Nested pools are rejected.
 
 Each worker borrows a separate descriptor and runs its own epoll or kqueue
-loop. On Linux the descriptors share one accept queue. A busy worker
-cannot hold up connections assigned to it before accept. On macOS workers
-use separate listeners bound to the same address. Accept with `net.async_accept` and stop on the first accept error.
+loop. On both Linux and macOS the descriptors share one accept queue, so
+an idle worker can take the next pending connection. Accept with
+`net.async_accept` and stop on the first accept error.
 Join the sessions and close their connected sockets. The workers
 share an accept counter. Once the supervisor learns the count was reached
 or a worker exits, closing a second pipe wakes outstanding accepts.
@@ -154,7 +154,9 @@ Workers drain their descendants before the supervisor returns the actual
 number accepted. Concurrent accepts may exceed the threshold. Early
 timeouts can yield fewer connections. Setup failures return minus one.
 The caller closes the original listener after `serve_on` returns.
-Distribution across workers depends on the host kernel.
+Distribution across workers depends on the host kernel. Set
+`SDEEP_REACTOR_TRACE=1` to print each worker's accept count to stderr
+after the threads join.
 
 ## TLS, HTTP and SQL
 

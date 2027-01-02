@@ -168,7 +168,7 @@ found:
 none:
   ret ptr null
 }
-define internal void @rt.parallel(ptr %kernel, ptr %ctx, ptr %base, i64 %n) {
+define internal void @rt.parallel(ptr %kernel, ptr %ctx, ptr %base, i64 %n, i1 %cpu_bound) {
   %any = icmp sgt i64 %n, 0
   br i1 %any, label %run, label %done
 run:

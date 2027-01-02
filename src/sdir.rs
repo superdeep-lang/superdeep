@@ -244,6 +244,65 @@ pub fn lower_for<'a>(
     Ok(m)
 }
 impl Module<'_> {
+    /// True when a `par_for` worker cannot block waiting on network, IPC,
+    /// channels, subprocesses, timers, indirect callbacks or foreign calls.
+    /// Such workers can safely cap concurrency to the process's available CPUs.
+    pub fn cpu_bound_parallel(&self, worker: &str) -> bool {
+        let index: std::collections::HashMap<&str, usize> = self
+            .functions
+            .iter()
+            .enumerate()
+            .map(|(i, f)| (f.name, i))
+            .collect();
+        let Some(&start) = index.get(worker) else {
+            return false;
+        };
+        let mut seen = HashSet::new();
+        let mut stack = vec![start];
+        while let Some(i) = stack.pop() {
+            if !seen.insert(i) {
+                continue;
+            }
+            let f = &self.functions[i];
+            if f.effects.asynchronous {
+                return false;
+            }
+            for v in &self.values[f.first..f.end] {
+                if let Kind::Call(name, _) = &v.kind {
+                    if name.starts_with("$extern$")
+                        || name.starts_with("$indirect$")
+                        || name.starts_with("$serve$")
+                        || matches!(
+                            name.as_str(),
+                            "$start"
+                                | "os_socket"
+                                | "os_listen_shared"
+                                | "os_accept"
+                                | "os_send"
+                                | "os_transport"
+                                | "os_run"
+                                | "os_run_clean"
+                                | "os_run_service"
+                                | "os_sleep"
+                                | "os_platform"
+                                | "os_async_read"
+                                | "os_async_write"
+                                | "os_async_sleep"
+                                | "os_async_accept"
+                                | "os_async_connect"
+                        )
+                    {
+                        return false;
+                    }
+                    let target = name.strip_prefix("$par$").unwrap_or(name.as_str());
+                    if let Some(&j) = index.get(target) {
+                        stack.push(j);
+                    }
+                }
+            }
+        }
+        true
+    }
     pub fn dump(&self) -> String {
         let mut out = String::new();
         for f in &self.functions {

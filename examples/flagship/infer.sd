@@ -94,7 +94,15 @@ fn generate(inout logits: Vec[f32]) -> int {
     return winner
 }
 
-// Two persistent workers reuse their weights across the whole sequence.
+// Reuse weights across the whole sequence. Avoid worker and channel overhead
+// below the crossover width; for wider models, encode once and run the first
+// half on the caller alongside one persistent worker for the second half.
+fn clone_f32(src: Vec[f32]) -> Vec[f32] {
+    var out = Vec[f32]()
+    reserve(inout out, len(src))
+    for value in src { push(inout out, value) }
+    return move out
+}
 fn worker(data: bytes, n: int, lo: int, hi: int, tasks: sync.Channel[Vec[f32]], results: sync.Channel[Vec[f32]]) -> int {
     let matrix = weights(data, n, lo, hi)
     while true {
@@ -106,32 +114,35 @@ fn worker(data: bytes, n: int, lo: int, hi: int, tasks: sync.Channel[Vec[f32]], 
     return hi - lo
 }
 fn cpu(data: bytes, n: int) {
-    let left = sync.channel[Vec[f32]](1)
-    let right = sync.channel[Vec[f32]](1)
-    let first = sync.channel[Vec[f32]](1)
-    let last = sync.channel[Vec[f32]](1)
-    let a = left
-    let b = right
-    let p = first
-    let q = last
-    let u = data
+    if n < 512 {
+        let matrix = weights(data, n, 0, n)
+        var token = 3
+        for step in 0..24 {
+            var logits = project(matrix, encode(token, step, n), 0, n)
+            token = generate(inout logits)
+        }
+        return
+    }
+    let half = n / 2
+    let tasks = sync.channel[Vec[f32]](1)
+    let results = sync.channel[Vec[f32]](1)
+    let q = tasks
+    let r = results
     let v = data
-    let w = n
     let z = n
-    let x = thread.spawn(move || -> int { return worker(u, w, 0, w / 2, a, p) })
-    let y = thread.spawn(move || -> int { return worker(v, z, z / 2, z, b, q) })
+    let y = thread.spawn(move || -> int { return worker(v, z, z / 2, z, q, r) })
+    let matrix = weights(data, n, 0, half)
     var token = 3
     for step in 0..24 {
-        assert(sync.send(left, encode(token, step, n)))
-        assert(sync.send(right, encode(token, step, n)))
-        var logits = as_Some(sync.recv(first))
-        let tail = as_Some(sync.recv(last))
+        let encoded = encode(token, step, n)
+        assert(sync.send(tasks, clone_f32(encoded)))
+        var logits = project(matrix, encoded, 0, half)
+        let tail = as_Some(sync.recv(results))
         for value in tail { push(inout logits, value) }
         token = generate(inout logits)
     }
-    sync.close(left)
-    sync.close(right)
-    assert(thread.join(move x) + thread.join(move y) == n)
+    sync.close(tasks)
+    assert(thread.join(move y) == n - half)
 }
 fn accelerate(data: bytes, n: int, device: str) {
     let d = as_Ok(gpu.open(device))

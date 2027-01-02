@@ -478,7 +478,12 @@ impl Emitter<'_, '_> {
             self.o.save(self.tmp);
             self.o.number(self.p.workers as i64);
             self.o.save(self.tmp + 1);
-            return self.args("sd_parallel", &[self.tmp, a[0], a[1], self.tmp + 1]);
+            self.o.number(self.p.m.cpu_bound_parallel(worker) as i64);
+            self.o.save(self.tmp + 2);
+            return self.args(
+                "sd_parallel",
+                &[self.tmp, a[0], a[1], self.tmp + 1, self.tmp + 2],
+            );
         }
         if self.p.functions.contains(name) {
             return self.args(&symbol(name), &a);

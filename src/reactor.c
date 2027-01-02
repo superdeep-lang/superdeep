@@ -56,11 +56,11 @@ static _Thread_local Loop *loop;
 typedef void (*Entry)(void *, void *, int, int64_t, int64_t);
 typedef struct {
     Entry entry;
-    int fd, report, stop;
-    int64_t context, limit;
+    int id, fd, report, stop;
+    int64_t context, limit, local_accepted;
     _Atomic int64_t *accepted;
 } Worker;
-static _Thread_local const Worker *worker;
+static _Thread_local Worker *worker;
 static _Thread_local int stopping;
 
 static void notify(char byte) {
@@ -237,7 +237,6 @@ static void step(Task *t) {
                 break;
             if (stopping && worker && t->fd == worker->fd)
                 break;
-#ifdef __linux__
             // Let an idle worker take queued connections while this one
             // has work. Level-triggered registration also observes clients
             // already in the backlog. Never defer an armed accept again.
@@ -248,6 +247,7 @@ static void step(Task *t) {
                 timer(t);
                 return;
             }
+#ifdef __linux__
             n = accept4(t->fd, NULL, NULL, SOCK_NONBLOCK | SOCK_CLOEXEC);
 #else
             n = accept(t->fd, NULL, NULL);
@@ -256,9 +256,12 @@ static void step(Task *t) {
                 break;
             }
 #endif
-            if (n >= 0 && worker && t->fd == worker->fd &&
-                atomic_fetch_add_explicit(worker->accepted, 1, memory_order_relaxed) + 1 == worker->limit)
-                notify('a');
+            if (n >= 0 && worker && t->fd == worker->fd) {
+                ++worker->local_accepted;
+                if (atomic_fetch_add_explicit(worker->accepted, 1, memory_order_relaxed) + 1 ==
+                    worker->limit)
+                    notify('a');
+            }
         } else if (t->op == CONNECT) {
             int err = 0;
             socklen_t len = sizeof err;
@@ -669,17 +672,29 @@ int64_t sda_pool(Entry entry, int64_t listener, int64_t count, int64_t n, int64_
     if (getsockname((int)listener, (struct sockaddr *)&addr, &len) ||
         (addr.ss_family != AF_INET && addr.ss_family != AF_INET6))
         return -1;
-#ifdef __linux__
     // Duplicating a descriptor does not validate it as binding a second
     // listener did. Reject non-listeners and keep multi-worker opt-in.
-    int listening = 0, shared = 0;
+#ifdef __linux__
+    int listening = 0;
     len = sizeof listening;
     if (getsockopt((int)listener, SOL_SOCKET, SO_ACCEPTCONN, &listening, &len) || !listening)
         return -1;
+#else
+    int stype = 0;
+    len = sizeof stype;
+    struct sockaddr_storage peer;
+    socklen_t plen = sizeof peer;
+    uint16_t port = addr.ss_family == AF_INET
+                        ? ((struct sockaddr_in *)&addr)->sin_port
+                        : ((struct sockaddr_in6 *)&addr)->sin6_port;
+    if (getsockopt((int)listener, SOL_SOCKET, SO_TYPE, &stype, &len) || stype != SOCK_STREAM ||
+        !port || !getpeername((int)listener, (struct sockaddr *)&peer, &plen) || errno != ENOTCONN)
+        return -1;
+#endif
+    int shared = 0;
     len = sizeof shared;
     if (n > 1 && (getsockopt((int)listener, SOL_SOCKET, SO_REUSEPORT, &shared, &len) || !shared))
         return -1;
-#endif
     int report[2], stop[2];
     if (channel(report))
         return -1;
@@ -696,26 +711,13 @@ int64_t sda_pool(Entry entry, int64_t listener, int64_t count, int64_t n, int64_
     for (; bound < n; ++bound) {
         int fd = (int)listener;
         if (bound) {
-#ifdef __linux__
             // A single accept queue lets any available worker take the
             // next connection. Each loop borrows its own descriptor.
             fd = fcntl((int)listener, F_DUPFD_CLOEXEC, 0);
             if (fd < 0)
                 break;
-#else
-            fd = socket(addr.ss_family, SOCK_STREAM, 0);
-            if (fd < 0)
-                break;
-            int yes = 1;
-            if (prepare(fd) || setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof yes) ||
-                setsockopt(fd, SOL_SOCKET, SO_REUSEPORT, &yes, sizeof yes) ||
-                bind(fd, (struct sockaddr *)&addr, len) || listen(fd, 128)) {
-                close(fd);
-                break;
-            }
-#endif
         }
-        workers[bound] = (Worker){entry, fd, report[1], stop[0], context, count, &accepted};
+        workers[bound] = (Worker){entry, bound, fd, report[1], stop[0], context, count, 0, &accepted};
     }
     if (bound == n)
         while (started < n && !pthread_create(&threads[started], NULL, serve, &workers[started]))
@@ -748,5 +750,13 @@ int64_t sda_pool(Entry entry, int64_t listener, int64_t count, int64_t n, int64_
     if (stop[1] >= 0)
         close(stop[1]);
     // Joining accounts for concurrent accepts already in flight.
-    return started == n ? atomic_load_explicit(&accepted, memory_order_relaxed) : -1;
+    int64_t total = atomic_load_explicit(&accepted, memory_order_relaxed);
+    const char *trace = getenv("SDEEP_REACTOR_TRACE");
+    if (trace && *trace) {
+        for (int i = 0; i < started; ++i)
+            fprintf(stderr, "sdeep-reactor worker=%d accepted=%lld total=%lld\n", workers[i].id,
+                    (long long)workers[i].local_accepted, (long long)total);
+        fflush(stderr);
+    }
+    return started == n ? total : -1;
 }

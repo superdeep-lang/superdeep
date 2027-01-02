@@ -291,7 +291,9 @@ fn main() {
 
 `par_for(worker, shared, inout items)` calls a named, nongeneric function with signature `fn worker(i: int, shared: S, inout item: T)` once for each index of a buffer or vector. The second argument is read-only. Each worker receives exclusive access to its own element. The destination cannot overlap the shared argument. Workers finish before the caller proceeds. Empty collections do no work. The caller participates, and nested parallel calls run serially inside a worker.
 
-The compile-time setting `--workers N` limits concurrency to 1 through 32 workers per call. The default is 10. Use `worker_count()` to read this limit. Parallelism does not order external effects. To produce stable output, collect results by index and print them after joining. The [spectral norm example](../examples/spectral.sd) uses parallel rows above a size threshold.
+The compile-time setting `--workers N` limits concurrency to 1 through 32 workers per call. The default is 10. `worker_count()` reports this limit. For CPU-bound loops the runtime can use fewer workers. It caches the available CPU count on first use, using the calling thread's affinity on Linux when available and the online CPU count on macOS. Workers that may block on channels or network operations retain the configured limit.
+
+Parallelism does not order external effects. To produce stable output, collect results by index and print them after joining. The [spectral norm example](../examples/spectral.sd) uses parallel rows above a size threshold.
 
 ### Scoped lambdas
 
@@ -465,7 +467,7 @@ a retry check, property trials and an async timer.
 
 `deep check` runs the front end without generating code. `deep sdir` prints the typed Superdeep intermediate representation (SDIR). `deep explain` shows decisions made by the Superdeep compiler. `deep ir` writes pre-optimization LLVM IR. `deep asm` writes optimized host assembly. `deep run` and `deep build` use `-O0` by default and `-O3` with `--release`.
 
-The [Cargo build script](../build.rs) caches the host target and POSIX layout constants. The [compiler driver](../src/lib.rs) uses a single Clang invocation on a normal cache miss. With `--fast` it caches separate runtime and application objects. Use `--no-cache` with `build` or `run` to skip lookup and publication. Release builds target the current CPU. On x86-64, debug builds also enable native features for the selected vector instructions. Use `--workers 1` through `--workers 32` to set the worker count at compile time. The default is ten. `--no-pipeline` keeps ordinary loops and disables automatic parallel scans and input fusion. Explicit `par_for` calls remain enabled. [Runtime primitives](../src/runtime.ll) call the system library for I/O, memory and formatting. Parsing and type checking run on each invocation. Native execution has been validated on Linux x86-64 and previously on Apple Silicon.
+The [Cargo build script](../build.rs) caches the host target and POSIX layout constants. The [compiler driver](../src/lib.rs) uses a single Clang invocation on a normal cache miss. With `--fast` it caches separate runtime and application objects. Use `--no-cache` with `build` or `run` to skip lookup and publication. Release builds target the current CPU. On x86-64, debug builds also enable native features for the selected vector instructions. Use `--workers 1` through `--workers 32` to set the worker count at compile time. The default is ten. `--no-pipeline` keeps ordinary loops and disables automatic parallel scans and input fusion. Explicit `par_for` calls remain enabled. [Runtime primitives](../src/runtime.ll) call the system library for I/O, memory and formatting. See [native development builds](backends.md) for cache reuse and fallback rules.
 
 ### Machine-readable reports
 

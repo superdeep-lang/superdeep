@@ -116,6 +116,7 @@ fn generate_for(
             .any(|f| f.effects.asynchronous && (f.name == "main" || tests.contains(&f.name))),
         counters,
         wasm,
+        module: p,
         values: &p.values,
         proven: &p.proven,
         omitted: &p.omitted,
@@ -149,7 +150,6 @@ fn generate_for(
     .replace("$COUNTERS", &counters.to_string())
     .replace("$CONCURRENT", if parallel { "true" } else { "false" })
     .replace("$WORKERS", &workers.to_string())
-    .replace("$LAST_WORKER", &(workers - 1).to_string())
     .replace("$STRIPE_MIN", "8388608");
     if p.values
         .iter()
@@ -408,6 +408,7 @@ struct Emitter<'a> {
     reactor: bool,
     counters: usize,
     wasm: bool,
+    module: &'a Module<'a>,
     values: &'a [Value],
     omitted: &'a std::collections::HashSet<(&'static str, Id)>,
     proven: &'a std::collections::HashSet<Id>,

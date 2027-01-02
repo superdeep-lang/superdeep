@@ -257,6 +257,11 @@ const long ADDR_BYTES=sizeof(struct sockaddr_storage);
 const long PORT_OFFSET=offsetof(struct sockaddr_in, sin_port);
 const long GAI_SYSTEM=EAI_SYSTEM;
 const long PRIVATE_MAP=MAP_PRIVATE, READ_PROT=PROT_READ;
+const long SC_NPROCESSORS_ONLN=_SC_NPROCESSORS_ONLN;
+#ifdef __linux__
+#include <sched.h>
+_Static_assert(sizeof(cpu_set_t) == 128, "unexpected Linux cpu_set_t size");
+#endif
 "#,
         )
         .unwrap();
@@ -308,6 +313,7 @@ const long PRIVATE_MAP=MAP_PRIVATE, READ_PROT=PROT_READ;
         "GAI_SYSTEM",
         "PRIVATE_MAP",
         "READ_PROT",
+        "SC_NPROCESSORS_ONLN",
     ] {
         let line = ir
             .lines()
@@ -352,6 +358,60 @@ const long PRIVATE_MAP=MAP_PRIVATE, READ_PROT=PROT_READ;
         };
         rt = rt.replace(key, &name);
     }
+    let cpu_probe = if cfg!(target_os = "linux") {
+        r#"declare i32 @sched_getaffinity(i32, i64, ptr)
+define internal i64 @rt.detect_cpus() {
+entry:
+  %mask = alloca [16 x i64], align 8
+  call void @llvm.memset.p0.i64(ptr %mask, i8 0, i64 128, i1 false)
+  %rc = call i32 @sched_getaffinity(i32 0, i64 128, ptr %mask)
+  %ok = icmp eq i32 %rc, 0
+  br i1 %ok, label %count, label %fallback
+count:
+  %i = phi i64 [0, %entry], [%next, %count]
+  %sum = phi i64 [0, %entry], [%acc, %count]
+  %slot = getelementptr [16 x i64], ptr %mask, i64 0, i64 %i
+  %word = load i64, ptr %slot
+  %bits = call i64 @llvm.ctpop.i64(i64 %word)
+  %acc = add i64 %sum, %bits
+  %next = add i64 %i, 1
+  %more = icmp ult i64 %next, 16
+  br i1 %more, label %count, label %check
+check:
+  %any = icmp sgt i64 %acc, 0
+  br i1 %any, label %done, label %fallback
+done:
+  ret i64 %acc
+fallback:
+  %online = call i64 @sysconf(i32 $SC_NPROCESSORS_ONLN)
+  %valid = icmp sgt i64 %online, 0
+  %res = select i1 %valid, i64 %online, i64 1
+  ret i64 %res
+}"#
+    } else {
+        r#"define internal i64 @rt.detect_cpus() {
+entry:
+  %online = call i64 @sysconf(i32 $SC_NPROCESSORS_ONLN)
+  %valid = icmp sgt i64 %online, 0
+  %res = select i1 %valid, i64 %online, i64 1
+  ret i64 %res
+}"#
+    };
+    let sc_line = ir
+        .lines()
+        .find(|s| s.starts_with("@SC_NPROCESSORS_ONLN ="))
+        .unwrap();
+    let sc_value = sc_line
+        .split_once("constant i64 ")
+        .unwrap()
+        .1
+        .split(',')
+        .next()
+        .unwrap();
+    rt = rt.replace(
+        "$CPU_PROBE",
+        &cpu_probe.replace("$SC_NPROCESSORS_ONLN", sc_value),
+    );
     let dir = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     fs::write(dir.join("runtime.ll"), rt).unwrap();
     fs::write(dir.join("target.ll"), target).unwrap();
