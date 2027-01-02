@@ -426,7 +426,7 @@ fn coordinator(dest: &Path, campaign: bool) -> Result<(), String> {
         build_driver(path, source)
     };
     if let Some(entry) = cache::Entry::new(&Command::new("clang"), &key) {
-        return entry.build(dest, build_coordinator);
+        return entry.build_once(dest, build_coordinator);
     }
     build_coordinator(dest)
 }

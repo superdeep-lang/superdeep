@@ -86,6 +86,32 @@ impl Entry {
         (recorded == digest(&image).to_le_bytes()).then_some(image)
     }
 
+    // Expensive bundled programs can share a cold build across processes.
+    // Keep the lock beside the entry: publication replaces the directory,
+    // and unlinking a lock would let new callers bypass existing waiters.
+    pub fn build_once(
+        self,
+        out: &Path,
+        compile: impl FnOnce(&Path) -> Result<(), String>,
+    ) -> Result<(), String> {
+        if let Some(image) = self.hit() {
+            return install(out, &image).map_err(|e| e.to_string());
+        }
+        let _lock = fs::File::options()
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(self.dir.with_extension("lock"))
+            .and_then(|file| {
+                file.lock()?;
+                Ok(file)
+            })
+            .ok();
+        // Recheck the complete recipe and image after waiting. If the cache
+        // filesystem cannot lock, retain the normal atomic build path.
+        self.build(out, compile)
+    }
+
     // Publish a complete directory with one rename. Simultaneous builds can
     // race to populate an entry, but no reader observes a partial artifact.
     pub fn build(
@@ -144,4 +170,45 @@ pub(super) fn install(out: &Path, bytes: &[u8]) -> io::Result<()> {
         let _ = fs::remove_file(tmp);
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn failed_build_releases_lock_without_publishing_partial_image() {
+        let root = env::temp_dir().join(format!("sdeep-cache-test-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        let entry = || Entry {
+            dir: root.join("entry"),
+            recipe: b"fixture".to_vec(),
+        };
+        let out = root.join("runner");
+        let lock = || {
+            fs::File::options()
+                .write(true)
+                .open(root.join("entry.lock"))
+                .unwrap()
+        };
+        let result = entry().build_once(&out, |path| {
+            assert!(matches!(
+                lock().try_lock(),
+                Err(fs::TryLockError::WouldBlock)
+            ));
+            fs::write(path, b"unfinished").unwrap();
+            Err("build failed".into())
+        });
+        assert_eq!(result.unwrap_err(), "build failed");
+        assert!(!out.exists() && !entry().dir.exists());
+        lock().try_lock().unwrap();
+        entry()
+            .build_once(&out, |path| {
+                fs::write(path, b"complete").map_err(|e| e.to_string())
+            })
+            .unwrap();
+        assert_eq!(entry().hit().unwrap(), b"complete");
+        assert_eq!(fs::read(out).unwrap(), b"complete");
+        fs::remove_dir_all(root).unwrap();
+    }
 }

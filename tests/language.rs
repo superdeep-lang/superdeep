@@ -4328,6 +4328,43 @@ fn step23_sql_cli_and_proofs() {
 }
 
 #[test]
+fn qa_coordinator_is_built_once_for_concurrent_callers() {
+    use std::os::unix::fs::PermissionsExt;
+
+    // Listing skips compilation of the user's suite. Only the coordinator
+    // can invoke Clang, even when both CLI names share a cold cache.
+    let p = Project::new("fn test_ok() {}");
+    let shim = p.0.join("clang");
+    fs::write(
+        &shim,
+        "#!/bin/sh\necho invoked >> calls\nPATH=\"$REAL_PATH\" exec clang \"$@\"\n",
+    )
+    .unwrap();
+    fs::set_permissions(&shim, fs::Permissions::from_mode(0o755)).unwrap();
+    let path = env::var("PATH").unwrap();
+    let launch = |exe: &str| {
+        Command::new(exe)
+            .current_dir(&p.0)
+            .env("REAL_PATH", &path)
+            .env("PATH", format!("{}:{path}", p.0.display()))
+            .env("TMPDIR", &p.0)
+            .args(["qa", "main.sd", "--list", "--json"])
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap()
+    };
+    let children = [COMPILER, env!("CARGO_BIN_EXE_superdeep"), COMPILER].map(launch);
+    for child in children {
+        let report = ok(child.wait_with_output().unwrap());
+        assert!(report.contains("\"status\":\"listed\"") && report.contains("test_ok"));
+    }
+    let warm = ok(launch(COMPILER).wait_with_output().unwrap());
+    assert!(warm.contains("\"status\":\"listed\""));
+    assert_eq!(fs::read_to_string(p.0.join("calls")).unwrap(), "invoked\n");
+}
+
+#[test]
 fn step24_native_qa_gates_and_controls() {
     let result = Command::new("python3")
         .args(["-B", "tests/step24.py", COMPILER])
