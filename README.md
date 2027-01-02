@@ -137,7 +137,9 @@ deep qa tests/step24.sd --exact test_retry --require-event lost-response --json
 Superdeep and Blood 0.0.29 on one Apple M4 Max. Inspect both runs, download
 the paired samples or [recalculate the results](https://superdeep-lang.org/reproduce/)
 locally. The measured Superdeep [revision](https://github.com/superdeep-lang/superdeep/commit/5c3885c252290e1486ee57bdf52df207e15fab76)
-predates the new project starters. There are no Linux timings.
+predates the new project starters. The separate
+[Linux diagnostic study](https://superdeep-lang.org/benchmarks/linux/)
+is preliminary. Linux release validation remains on hold.
 
 Superdeep led on **19** workloads. **Blood led on 5** including inference,
 nested directory traversal, fresh and persistent HTTPS with eight clients,

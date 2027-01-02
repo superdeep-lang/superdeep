@@ -25,8 +25,9 @@ development milestones.
 
 The supported target is Apple Silicon macOS. Linux x86-64 remains
 experimental from source. Linux validation is incomplete due to unresolved
-sanitizer findings involving Node, Bun and OpenSSL. There are no Linux
-performance results for this alpha. Treat TLS and cryptography as unaudited.
+sanitizer findings involving Node, Bun and OpenSSL. The separate
+[Linux diagnostic study](https://superdeep-lang.org/benchmarks/linux/)
+does not establish release performance. Treat TLS and cryptography as unaudited.
 Do not use this alpha in production or with sensitive data.
 
 The
