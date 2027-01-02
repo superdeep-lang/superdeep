@@ -45,6 +45,11 @@ the [repair guide](../docs/repair.md) for the extended campaign and the
 [protocol guide](../docs/agent-tools.md#reproduction) for optional SDK tests.
 Record platform and tool versions, incomplete runs and all failures.
 
+For Linux x86-64 contributor diagnostics, see the [Node and Bun host
+checks](../docs/native.md#reproduce-the-linux-host-checks). Run
+`python3 -B tests/linux_sanitizers.py` to exercise the optional runner's
+failure handling. Keep the original sanitizer command above for validation.
+
 ## Committed candidate
 
 For the first alpha only, use a clean full clone. Supply the reviewed candidate

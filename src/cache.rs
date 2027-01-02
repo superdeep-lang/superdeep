@@ -15,6 +15,28 @@ pub struct Entry {
     pub(crate) recipe: Vec<u8>,
 }
 
+struct BuildLock(fs::File);
+
+impl BuildLock {
+    fn acquire(path: &Path) -> io::Result<Self> {
+        let file = fs::File::options()
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(path)?;
+        file.lock()?;
+        Ok(Self(file))
+    }
+}
+
+impl Drop for BuildLock {
+    fn drop(&mut self) {
+        // Closing our file alone can leave the lock held until a concurrent
+        // fork closes its inherited descriptor at exec.
+        let _ = self.0.unlock();
+    }
+}
+
 fn digest(data: &[u8]) -> u64 {
     let mut hash = DefaultHasher::new();
     data.hash(&mut hash);
@@ -97,16 +119,7 @@ impl Entry {
         if let Some(image) = self.hit() {
             return install(out, &image).map_err(|e| e.to_string());
         }
-        let _lock = fs::File::options()
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(self.dir.with_extension("lock"))
-            .and_then(|file| {
-                file.lock()?;
-                Ok(file)
-            })
-            .ok();
+        let _lock = BuildLock::acquire(&self.dir.with_extension("lock")).ok();
         // Recheck the complete recipe and image after waiting. If the cache
         // filesystem cannot lock, retain the normal atomic build path.
         self.build(out, compile)
@@ -210,5 +223,23 @@ mod tests {
         assert_eq!(entry().hit().unwrap(), b"complete");
         assert_eq!(fs::read(out).unwrap(), b"complete");
         fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn other_descriptor_does_not_extend_build_lock() {
+        let path = env::temp_dir().join(format!("sdeep-cache-lock-test-{}", std::process::id()));
+        let lock = BuildLock::acquire(&path).unwrap();
+        // A process starting on another thread can inherit the locked open
+        // file description between fork and exec. Keep a duplicate alive.
+        let inherited = lock.0.try_clone().unwrap();
+        let waiter = fs::File::options().write(true).open(&path).unwrap();
+        assert!(matches!(
+            waiter.try_lock(),
+            Err(fs::TryLockError::WouldBlock)
+        ));
+        drop(lock);
+        waiter.try_lock().unwrap();
+        drop(inherited);
+        fs::remove_file(path).unwrap();
     }
 }

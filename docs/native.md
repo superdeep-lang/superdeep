@@ -116,6 +116,28 @@ The Linux runner bundles the Bun fixture before starting the instrumented proces
 
 On macOS, `python3 bench/sanitize.py --python-asan` also runs the Python caller against the instrumented library. Use an interpreter that permits loading Clang's AddressSanitizer runtime at startup through `DYLD_INSERT_LIBRARIES`. This checks native accesses made during Python calls. The interpreter itself is a standard Python build.
 
+#### Reproduce the Linux host checks
+
+On Linux x86-64, the optional [contributor runner](../bench/linux_sanitizers.py) selects the audited Node distribution for its child processes. Leave Bun and Clang on `PATH`. Download [Node 22.24.0 for Linux x64](https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz) and check the archive against the [upstream checksums](https://nodejs.org/dist/v22.24.0/SHASUMS256.txt) before extracting it. From the source root after a release build, set `archive` to the downloaded file.
+
+```sh
+(
+    set -eu
+    archive="$HOME/Downloads/node-v22.24.0-linux-x64.tar.xz"
+    printf '%s  %s\n' d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2 "$archive" | sha256sum -c -
+    mkdir -p build
+    work=$(mktemp -d build/node-check.XXXXXX)
+    tar -xJf "$archive" -C "$work"
+    python3 -B bench/linux_sanitizers.py "$work/node-v22.24.0-linux-x64"
+)
+```
+
+The runner checks the executable, five headers and ABI 127. For each sanitizer it first starts Node and Bun without an addon, then runs the full existing suite. Both hosts must complete. A startup failure, missing caller, missing final check or nonzero exit fails that group even when a caller prints its success message. Use `--kind address` or `--kind thread` for a single group. Keep the results separate.
+
+If your validation plan includes standalone JavaScript workloads, pass each trusted script with `--host-check SCRIPT 'expected output line'`. Each runs on both hosts under the selected sanitizer with a 45-second timeout. Include worker and JIT checks when required. Bun can pass the addon and still report a race in a standalone worker. The summary counts only the extra checks supplied.
+
+Node 24.22.3 can report a 24-byte shutdown leak in OpenSSL's built-in compression methods even without loading a library from Superdeep. The Linux Node 22.24.0 distribution builds OpenSSL without compression. Its ASan result is separate from thread safety. TSan has reported races in standalone workers on both Node 22.24.0 and Bun 1.5.0. Continue to run the original checks with the required hosts for any candidate review.
+
 ## TypeScript with Bun
 
 In Bun 1.3.8, `bun:ffi` converts scalar `f64` NaN arguments to `0.0`, while scalar `f32` NaN, infinity and NaN elements in a `Float64Array` pass through unchanged.
